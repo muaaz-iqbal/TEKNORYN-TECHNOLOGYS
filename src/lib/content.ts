@@ -1,0 +1,511 @@
+export const company = "TEKNORYN TECHNOLOGIES";
+export const services = [
+  {
+    slug: "website-development",
+    title: "Website Development",
+    short: "Websites",
+    icon: "globe",
+    description: "Fast, thoughtful websites that turn visitors into customers.",
+    details:
+      "A clear, accessible website gives your business a useful home online. We plan the structure around what your visitors need, then build responsive pages with a maintainable content setup.",
+    deliverables: [
+      "Content and page-structure discovery",
+      "Responsive page design and development",
+      "Technical SEO and accessibility checks",
+      "Deployment and editing handover",
+    ],
+    fit: "Business websites, landing pages, and a first online presence.",
+  },
+  {
+    slug: "web-applications",
+    title: "Web Applications",
+    short: "Web Apps",
+    icon: "code",
+    description: "Purpose-built platforms for the way your business works.",
+    details:
+      "Bring a repeatable business process into a focused web application. We define user roles, data flows, and the smallest useful release before implementation.",
+    deliverables: [
+      "Requirements and acceptance criteria",
+      "Responsive interfaces and authenticated flows",
+      "Database and API integration",
+      "Testing, documentation, and handover",
+    ],
+    fit: "Client portals, booking tools, internal platforms, and workflow applications.",
+  },
+  {
+    slug: "mobile-applications",
+    title: "Mobile Applications",
+    short: "Mobile Apps",
+    icon: "phone",
+    description: "Practical mobile experiences, built around your users.",
+    details:
+      "We first check whether a responsive web app or an Android application best meets the need. Device features, offline behavior, store requirements, and platform support are agreed during discovery.",
+    deliverables: [
+      "Platform and device feasibility review",
+      "Mobile-first user experience",
+      "Agreed platform implementation",
+      "Device testing and release guidance",
+    ],
+    fit: "Mobile-first services and Android workflows. iOS feasibility is reviewed separately.",
+  },
+  {
+    slug: "ai-automation",
+    title: "AI & Automation",
+    short: "AI & Automation",
+    icon: "sparkles",
+    description: "Less repetitive work. More room for what matters.",
+    details:
+      "Connect a specific workflow to appropriate automation or AI tools, with clear human checkpoints. We review privacy, model costs, error handling, and fallback behavior before connecting live data.",
+    deliverables: [
+      "Workflow and privacy assessment",
+      "Provider integration for an agreed task",
+      "Human review and fallback controls",
+      "Usage-limit and evaluation guidance",
+    ],
+    fit: "Drafting, document workflows, internal assistants, and repetitive business tasks.",
+  },
+  {
+    slug: "custom-software",
+    title: "Custom Software",
+    short: "Custom Software",
+    icon: "layers",
+    description:
+      "The right tools for problems off-the-shelf software cannot solve.",
+    details:
+      "A custom build starts with a feasibility review, not a feature promise. We map constraints, integrations, maintainability, and risk to a realistic phased scope.",
+    deliverables: [
+      "Technical discovery and risk assessment",
+      "System and data-model design",
+      "Milestone-based implementation",
+      "Tests and operational documentation",
+    ],
+    fit: "Specialized operations with well-defined requirements and an accountable owner.",
+  },
+  {
+    slug: "e-commerce",
+    title: "E-commerce Solutions",
+    short: "E-commerce",
+    icon: "cart",
+    description: "Online storefronts that make buying feel effortless.",
+    details:
+      "Plan a useful catalogue, clear product pages, and a checkout compatible with your market. Payment-provider eligibility, order operations, and shipping integrations are reviewed before agreement.",
+    deliverables: [
+      "Catalogue and customer journey design",
+      "Responsive store implementation",
+      "Eligible checkout integration or manual flow",
+      "Order-management handover",
+    ],
+    fit: "Focused product stores and improvements to existing shopping experiences.",
+  },
+  {
+    slug: "chatbots",
+    title: "Chatbots",
+    short: "Chatbots",
+    icon: "message",
+    description: "Helpful conversations with a clear path to a human.",
+    details:
+      "A chatbot should know its boundaries. We define approved knowledge, escalation paths, privacy controls, and evaluation questions so automation stays useful.",
+    deliverables: [
+      "Conversation and escalation map",
+      "Approved knowledge integration",
+      "Clear AI disclosure",
+      "Testing against agreed scenarios",
+    ],
+    fit: "Frequently asked questions, guided discovery, and internal knowledge support.",
+  },
+  {
+    slug: "dashboards",
+    title: "Dashboards",
+    short: "Dashboards",
+    icon: "chart",
+    description: "Make business information clear and actionable.",
+    details:
+      "Turn agreed data sources into role-appropriate views. We prioritize decisions over decorative charts and distinguish real-time data from cached summaries.",
+    deliverables: [
+      "Metric and data-source definition",
+      "Role-based views",
+      "Filters and useful exports",
+      "Loading, empty, and error states",
+    ],
+    fit: "Operations, reporting, and team coordination.",
+  },
+  {
+    slug: "api-integrations",
+    title: "API Integrations",
+    short: "API Integrations",
+    icon: "workflow",
+    description: "Connect your tools without connecting unnecessary risk.",
+    details:
+      "Review official API capabilities, authentication, quotas, and webhooks before implementation. Integrations need observable failures and safe retries, not only a happy path.",
+    deliverables: [
+      "Provider capability assessment",
+      "Secret-safe integration",
+      "Validation and error handling",
+      "Integration documentation",
+    ],
+    fit: "Connecting existing business tools and approved external services.",
+  },
+  {
+    slug: "saas-mvp",
+    title: "SaaS MVP Development",
+    short: "SaaS MVPs",
+    icon: "rocket",
+    description: "Validate your idea with a small, useful first release.",
+    details:
+      "Reduce a large idea to one valuable user journey. We agree what is excluded and use milestones to learn before committing to a broader product.",
+    deliverables: [
+      "MVP scope and exclusions",
+      "Core journey implementation",
+      "Authentication and data foundation",
+      "Release and learning checklist",
+    ],
+    fit: "Founders validating a narrowly scoped software product.",
+  },
+  {
+    slug: "ui-ux-redesign",
+    title: "UI/UX Redesign",
+    short: "UI/UX Redesign",
+    icon: "palette",
+    description: "Clearer journeys, more consistent interfaces.",
+    details:
+      "We examine the existing journey, identify friction, and propose improvements that fit the technical constraints. A redesign does not need to discard working code.",
+    deliverables: [
+      "Existing experience review",
+      "Responsive interaction designs",
+      "Reusable interface patterns",
+      "Implementation or design handover as agreed",
+    ],
+    fit: "Existing products with usability, consistency, or mobile-layout issues.",
+  },
+  {
+    slug: "bug-fixing",
+    title: "Bug Fixing",
+    short: "Bug Fixing",
+    icon: "wrench",
+    description: "Understand the cause. Fix it. Check for regressions.",
+    details:
+      "We reproduce the issue, review relevant code and logs, and assess whether a fix is feasible. Access is limited to what is needed and production changes need approval.",
+    deliverables: [
+      "Issue reproduction and diagnosis",
+      "Agreed code correction",
+      "Regression checks",
+      "Summary of changes and remaining risks",
+    ],
+    fit: "Reproducible problems in a supported codebase.",
+  },
+  {
+    slug: "technical-consultation",
+    title: "Technical Consultation",
+    short: "Consultation",
+    icon: "compass",
+    description: "A practical second opinion before the next big decision.",
+    details:
+      "Discuss architecture, technical choices, feasibility, or an existing product. Advice is scoped to the evidence available and highlights uncertainty rather than guaranteeing outcomes.",
+    deliverables: [
+      "Focused discovery discussion",
+      "Review of supplied technical context",
+      "Options and trade-offs",
+      "Written next-step recommendations",
+    ],
+    fit: "Early product decisions, feasibility reviews, and implementation planning.",
+  },
+];
+export const steps = [
+  {
+    number: "01",
+    title: "We listen",
+    description:
+      "Tell us the problem, the people it affects, and what a better outcome looks like.",
+  },
+  {
+    number: "02",
+    title: "We plan",
+    description:
+      "Align on feasibility, scope, milestones, and a practical proposal. No surprises.",
+  },
+  {
+    number: "03",
+    title: "We build",
+    description:
+      "Design, develop, and test in focused stages, with you in the loop.",
+  },
+  {
+    number: "04",
+    title: "We deliver",
+    description:
+      "Review together, hand over the work, and agree on the support you need.",
+  },
+];
+export const projects = [
+  {
+    slug: "orbit-workspace",
+    name: "Orbit Workspace",
+    category: "Web Apps",
+    type: "Concept project",
+    description:
+      "A focused workspace concept for keeping projects, people, and progress in one place.",
+    color: "blue",
+    tags: ["Dashboard", "Web application"],
+    scope:
+      "Explore how a small team could organize milestones and review work without a cluttered interface.",
+    features: [
+      "A central project overview",
+      "Milestone and task organization",
+      "A clear activity timeline",
+    ],
+  },
+  {
+    slug: "flow-ai",
+    name: "Flow AI",
+    category: "AI & Automation",
+    type: "Concept project",
+    description:
+      "An automation concept that connects repetitive tasks with human review.",
+    color: "purple",
+    tags: ["Automation", "AI workflow"],
+    scope:
+      "Illustrate a workflow where an assistant drafts an output and a person approves the next step.",
+    features: [
+      "Explicit input and output stages",
+      "A human approval gate",
+      "Visible processing and failure states",
+    ],
+  },
+  {
+    slug: "forma-store",
+    name: "Forma Store",
+    category: "Websites",
+    type: "Concept project",
+    description:
+      "A minimal storefront concept with an easy-to-browse product experience.",
+    color: "mint",
+    tags: ["E-commerce", "Website"],
+    scope:
+      "Explore a clean product-discovery experience for a small home-goods catalogue.",
+    features: [
+      "Focused category navigation",
+      "Readable product information",
+      "Mobile-first catalogue layout",
+    ],
+  },
+];
+export const faqs = [
+  {
+    q: "I have an idea, but no technical brief. Can we still talk?",
+    a: "Yes. Start with the problem, who it affects, and the outcome you want. Discovery helps turn that into a practical scope. For unusual or larger requests, we first review feasibility.",
+  },
+  {
+    q: "How much will my project cost?",
+    a: "The quote depends on scope, integrations, design complexity, timeline, and support. We discuss your budget and provide an agreed PKR or USD proposal before work begins. No public starting rates are approved yet.",
+  },
+  {
+    q: "Do you work with clients outside Pakistan?",
+    a: "The service is intended for Pakistan and international clients. We agree communication methods, currency, timezone expectations, and payment arrangements during discovery.",
+  },
+  {
+    q: "Will AI be used on my project?",
+    a: "AI may assist research, drafts, code, or testing where appropriate. A human remains responsible for review. Private client files are not sent to third-party AI services without an agreed disclosure and permission.",
+  },
+  {
+    q: "Who owns the delivered work?",
+    a: "Ownership, third-party licences, payment conditions, and handover items are set out in the written service agreement before work starts. They are not assumed to be identical for every project.",
+  },
+  {
+    q: "Can I request confidentiality before sharing details?",
+    a: "You can indicate that you need an NDA in the project brief. Do not share sensitive files until confidentiality terms and a secure sharing method are agreed.",
+  },
+];
+export const articles = [
+  {
+    slug: "a-better-project-brief",
+    title: "A better project starts with a clearer brief.",
+    category: "Project planning",
+    read: "4 min read",
+    summary:
+      "You do not need a technical specification to start. You need a useful description of the problem.",
+    sections: [
+      [
+        "Start with the problem, not the tool",
+        "Describe what is difficult today. Who does the work, how often do they do it, and where does the process break? A clear example is more useful than a long feature list.",
+      ],
+      [
+        "Define the smallest useful outcome",
+        "Separate what the first release must do from ideas that can wait. Describe a real task a user should be able to complete and what would count as success.",
+      ],
+      [
+        "Share constraints early",
+        "Budget ranges, existing software, required integrations, and immovable dates change what is feasible. Tell the team which constraints are flexible and why the fixed ones matter.",
+      ],
+      [
+        "Protect confidential context",
+        "Begin with a redacted description. Agree confidentiality and a secure channel before sharing customer data, credentials, private source code, or internal documents.",
+      ],
+    ],
+  },
+  {
+    slug: "automation-with-human-review",
+    title: "Where automation helps. Where humans stay.",
+    category: "AI & automation",
+    read: "3 min read",
+    summary:
+      "A useful automation has a narrow job, a visible failure state, and someone accountable for the result.",
+    sections: [
+      [
+        "Choose a repeatable task",
+        "A good starting point has known inputs and an output you can check. Drafting an internal summary is different from approving a refund or publishing client work.",
+      ],
+      [
+        "Keep approval separate from generation",
+        "Let a tool prepare a draft, then ask a person to approve consequential steps. External messages, price changes, payments, and deployment need explicit authorization.",
+      ],
+      [
+        "Plan for uncertainty",
+        "Define timeouts, spending limits, retries, and a manual alternative. Measure behavior against real examples before making an automation part of a live workflow.",
+      ],
+    ],
+  },
+];
+export const policies = [
+  {
+    slug: "privacy",
+    title: "Privacy Policy",
+    sections: [
+      [
+        "Information and purpose",
+        "Collect only contact details, account identifiers, and project information needed to discuss or deliver a service. The business must finalize its lawful basis, retention schedule, and processor list before launch.",
+      ],
+      [
+        "Private by default",
+        "Project conversations, files, invoices, and account information must not be published. Public case studies require separate permission.",
+      ],
+      [
+        "Your requests",
+        "The official business contact must be configured before launch for access, correction, export, and deletion requests. Some records may need legal retention.",
+      ],
+    ],
+  },
+  {
+    slug: "terms",
+    title: "Terms of Service",
+    sections: [
+      [
+        "Scope of service",
+        "Work begins only under an agreed written scope. Deliverables, exclusions, price, currency, milestones, acceptance criteria, and support must be agreed in the service agreement.",
+      ],
+      [
+        "Responsible use",
+        "Do not submit unlawful material, malicious files, stolen credentials, or content you lack permission to share. Feasibility and provider restrictions may limit a request.",
+      ],
+      [
+        "Launch requirements",
+        "Applicable law, dispute resolution, liability, contact details, and consumer rights require qualified legal review before these terms are relied upon.",
+      ],
+    ],
+  },
+  {
+    slug: "cookies",
+    title: "Cookie Policy",
+    sections: [
+      [
+        "Current website",
+        "The public website does not add advertising or analytics trackers. An optional project brief is stored in this browser only after an explicit Save draft action.",
+      ],
+      [
+        "Essential account storage",
+        "Account routes use Firebase Authentication with essential browser session storage. Sign-in details are processed by Firebase; Google sign-in also involves Google’s identity services. The app does not enable Google Analytics. Any future non-essential tracking requires a separate privacy and consent review.",
+      ],
+      [
+        "Your control",
+        "You can clear a saved brief from the form. Clearing site data in your browser also removes locally stored drafts.",
+      ],
+    ],
+  },
+  {
+    slug: "refunds",
+    title: "Refund & Cancellation Policy",
+    sections: [
+      [
+        "Written agreement first",
+        "Cancellation notice, milestone billing, deposits, approved expenses, and any refund eligibility must be set out before payment. This draft does not impose a blanket no-refund rule.",
+      ],
+      [
+        "Review of a request",
+        "A cancellation or refund request should be reviewed against completed work, the signed scope, and applicable consumer law. No automated refund is issued by this website.",
+      ],
+    ],
+  },
+  {
+    slug: "service-agreement",
+    title: "Service Agreement",
+    sections: [
+      [
+        "Project schedule",
+        "The final agreement must identify both parties, deliverables, exclusions, dependencies, milestones, price and currency, taxes where relevant, and approval responsibilities.",
+      ],
+      [
+        "Acceptance and changes",
+        "Agree a review period, acceptance criteria, revision limits, and a written change-request process. Specify how late feedback and third-party delays affect the schedule.",
+      ],
+      [
+        "Handover and support",
+        "Document repositories, deployment access, credentials transfer, licences, warranty scope, and any separately priced maintenance.",
+      ],
+    ],
+  },
+  {
+    slug: "confidentiality",
+    title: "NDA & Confidentiality",
+    sections: [
+      [
+        "Before sharing",
+        "Request an NDA before submitting highly confidential information. Selecting the NDA option is a request, not an executed confidentiality agreement.",
+      ],
+      [
+        "Agreed protection",
+        "The signed document must define confidential material, permitted recipients and purpose, exclusions, security measures, retention, return or deletion, and legally required disclosure.",
+      ],
+    ],
+  },
+  {
+    slug: "ownership",
+    title: "IP & Handover",
+    sections: [
+      [
+        "Ownership in writing",
+        "The agreement must distinguish bespoke deliverables, pre-existing tools, open-source dependencies, third-party assets, and client-provided materials.",
+      ],
+      [
+        "Transfer conditions",
+        "Specify when rights transfer, any payment conditions, licence obligations, and what source files and documentation will be delivered. Client work is not public portfolio material by default.",
+      ],
+    ],
+  },
+  {
+    slug: "ai-disclosure",
+    title: "AI & Third-party Disclosure",
+    sections: [
+      [
+        "Human accountability",
+        "AI may assist planning, coding, drafting, and testing. Generated output requires review and does not replace responsibility for quality or approvals.",
+      ],
+      [
+        "Client data and consent",
+        "Before private information is sent to a provider, agree the purpose, data involved, provider, retention, and suitable permissions. No live AI provider is connected in this build.",
+      ],
+    ],
+  },
+  {
+    slug: "acceptable-use",
+    title: "Acceptable-use Policy",
+    sections: [
+      [
+        "Prohibited activity",
+        "Do not use this service to facilitate fraud, malware, harassment, privacy violations, unauthorized access, or illegal content.",
+      ],
+      [
+        "Safe collaboration",
+        "Share only material you are authorized to provide. Do not upload executables, secrets, identity documents, or payment card data through general intake. Abuse controls and reporting must be ready before enabling any community.",
+      ],
+    ],
+  },
+];

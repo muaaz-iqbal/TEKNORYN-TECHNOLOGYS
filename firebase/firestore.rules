@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Phase 1 lockdown baseline, NOT a functional portal ruleset.
+    // Replace only alongside emulator-tested Phase 2 access policies.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
