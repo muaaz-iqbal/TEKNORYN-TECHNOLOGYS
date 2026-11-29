@@ -9,3 +9,5 @@ test-results/
 .DS_Store
 # Google GitHub Actions short-lived generated credential files
 gha-creds-*.json
+# Local/CI generated Hosting config (contains no credentials)
+.firebase-hosting.generated.json

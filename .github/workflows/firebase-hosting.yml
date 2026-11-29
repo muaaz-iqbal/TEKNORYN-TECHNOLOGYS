@@ -22,7 +22,6 @@ jobs:
       name: firebase-production
     permissions:
       contents: read
-      id-token: write
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
@@ -32,8 +31,6 @@ jobs:
       NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ vars.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
       NEXT_PUBLIC_FIREBASE_APP_ID: ${{ vars.NEXT_PUBLIC_FIREBASE_APP_ID }}
       NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY: ${{ vars.NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY }}
-      WIF_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-      DEPLOY_SERVICE_ACCOUNT: ${{ vars.FIREBASE_DEPLOY_SERVICE_ACCOUNT }}
       TEST_BASE_URL: http://127.0.0.1:3100
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -61,14 +58,20 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           node scripts/wait-for-preview.mjs
           npm run test:e2e
+      - name: Prepare Hosting-only config with matching Auth CSP
+        run: node scripts/prepare-hosting-config.mjs
       - name: Install pinned Hosting CLI before authentication
         run: npm install --prefix "$RUNNER_TEMP/firebase-cli" --no-audit --no-fund --ignore-scripts firebase-tools@15.37.0
-      - name: Authenticate with short-lived Google credentials
+      # The private key is deliberately scoped to authentication steps, never the build.
+      - name: Validate service-account secret without printing it
+        run: node scripts/check-hosting-env.mjs --credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+      - name: Authenticate using the service-account JSON Actions secret
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
-          workload_identity_provider: ${{ env.WIF_PROVIDER }}
-          service_account: ${{ env.DEPLOY_SERVICE_ACCOUNT }}
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           project_id: teknoryn
           create_credentials_file: true
       - name: Publish Hosting only (never rules, functions, storage or SQL)
-        run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only hosting --project teknoryn --non-interactive'
+        run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only hosting --project teknoryn --config .firebase-hosting.generated.json --non-interactive'

@@ -2,7 +2,7 @@
 
 Updated 2026-11-29. Project ID supplied by founder: **`teknoryn`**.
 
-**New walkthroughs:** [Owner launch + keyless GitHub Hosting workflow](DEPLOYMENT.md) · [Find/verify UID + trusted admin setup](OWNER-UID.md). These include exact environment variables, manual release gates, ADC, dry-run/grant/revoke, and partial-failure handling. No remote setup has been performed.
+**New walkthroughs:** [Owner launch + JSON-secret GitHub Hosting workflow](DEPLOYMENT.md) · [Find/verify UID + trusted admin setup](OWNER-UID.md). These include exact environment variables, manual release gates, ADC, dry-run/grant/revoke, and partial-failure handling. No remote setup has been performed.
 
 ## Ab code mein kya connected hai?
 
@@ -96,14 +96,15 @@ npm test
 npm run build
 npm run test:export
 # Serve out/ locally and run the browser tests as described in README.
-firebase deploy --only hosting --project teknoryn
+node --env-file=.env.local scripts/prepare-hosting-config.mjs
+firebase deploy --only hosting --project teknoryn --config .firebase-hosting.generated.json
 ```
 
 **Use `--only hosting`. Do not run a broad `firebase deploy` against unreviewed database rules or future functions.** `.firebaserc` now selects the supplied project and `firebase.json` already points at `out/`. No paid Next.js framework integration, App Hosting, Cloud Run, SSR, API routes, server actions, or image optimization runtime is required for this export.
 
 After the CLI actually confirms deployment, open the Hosting URL it prints. Test nested public pages, custom 404, `/portal/`, reset/verification links, top-level Google popup, noindex and CSP headers. The known project naming suggests `teknoryn.web.app`; no claim is made that this build is currently hosted there.
 
-Hosting configuration now allows the specific Firebase Auth/optional App Check network/frame origins and uses `same-origin-allow-popups` for OAuth compatibility. Its CSP still allows Next.js inline hydration scripts. Test on actual Hosting; Arena's simple preview server does not apply these headers. Change the allowlist deliberately if adding a reviewed custom auth domain.
+Hosting configuration now allows the specific Firebase Auth/optional App Check network/frame origins and uses `same-origin-allow-popups` for OAuth compatibility. Its CSP still allows Next.js inline hydration scripts. Test on actual Hosting; Arena's simple preview server does not apply these headers. The deploy workflow now generates `.firebase-hosting.generated.json` with the exact validated build authDomain in CSP; custom hosts still need real Firebase/OAuth helper configuration. See `DEPLOYMENT.md` for the JSON Actions secret setup; no WIF variables are required.
 
 If CLI login is missing/expired, authenticate through the official browser flow on your machine. **Do not send OAuth tokens, passwords, service-account JSON or Firebase CLI login tokens in chat.**
 
