@@ -97,7 +97,7 @@ TEST_BASE_URL=http://127.0.0.1:3100 npm run test:e2e
 
 The provided runner uses npm-distributed Chromium/runtime libraries for this Linux x64 sandbox, avoiding a separate browser CDN download. Other supported OS/CI environments can install Playwright Chromium and use `npx playwright test` with the same base URL. `CHROMIUM_PATH` overrides the executable. Browser sandbox flags are test-only, not website settings. Serve `out/`; do not use `next start` for this static-export app.
 
-**Current local QA:** 25 unit tests + 19 Chromium browser tests passed, plus build/export, typecheck, lint, formatting and automated accessibility checks. Auth tests use **explicit network fixtures**, not real Firebase users/emails. Remote rules, live Google OAuth, email delivery, service-account IAM/key validity and actual Hosting headers remain unverified. [Full boundary →](docs/STATUS.md)
+**Current local QA:** 27 unit tests + 19 Chromium browser tests passed, plus build/export, typecheck, lint, formatting and automated accessibility checks. Auth tests use **explicit network fixtures**, not real Firebase users/emails. Remote rules, live Google OAuth, email delivery, service-account IAM/key validity and actual Hosting headers remain unverified. [Full boundary →](docs/STATUS.md)
 
 ## Go live without guessing
 
@@ -117,6 +117,8 @@ The provided runner uses npm-distributed Chromium/runtime libraries for this Lin
 | [`.github/workflows/firebase-hosting.yml`](.github/workflows/firebase-hosting.yml) | **Manual**, `main` only, typed project confirmation, protected `firebase-production` environment, service-account JSON Actions secret, Hosting-only deployment |
 
 These files do not configure GitHub reviewers or Google IAM by themselves. Follow the guide to set them up; never weaken trust restrictions or add broad Owner/Editor rights to CI. Store the full service-account key JSON in the **`FIREBASE_SERVICE_ACCOUNT_JSON` Actions Secret**, never an Actions variable, source file or chat. WIF variables and `FIREBASE_TOKEN` are not used. This requested private-key path is not keyless; protect/rotate the key. A passed build/skipped deploy is not a successful release.
+
+**Public config saved as Secrets?** The deploy workflow now reads each explicitly supported `NEXT_PUBLIC_*` name from Variables first, then a same-name Secret if the Variable is empty. These browser values remain **public in the built site** regardless of storage location. A nonempty but stale Variable wins over a corrected Secret—update/remove the duplicate. The private `FIREBASE_SERVICE_ACCOUNT_JSON` remains **Secret-only**, step-scoped and never bundled. The validation step reports names plus `set` / `not set`, not values. If a name is missing in both places, it still fails closed.
 
 **Fix for the earlier deploy errors:** this workflow no longer requires a WIF provider or one hardcoded service-account name. `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` must be a hostname only (normally `teknoryn.firebaseapp.com`); the generated Hosting config keeps CSP synchronized with the validated hostname. Custom hosts still require actual Firebase OAuth-helper configuration. [Exact setup and troubleshooting →](docs/DEPLOYMENT.md)
 

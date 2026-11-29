@@ -119,7 +119,8 @@ Repository → Settings → Environments → create/select **`firebase-productio
 1. Configure required reviewers and prevent self-approval where supported.
 2. Restrict deployment branches/tags to selected branch **`main` only**. Do not permit arbitrary tags or feature branches.
 3. Add `FIREBASE_SERVICE_ACCOUNT_JSON` under **Environment secrets**, as above.
-4. Under **Environment variables**, add only public configuration:
+4. Prefer **Environment variables** for the public configuration below. For compatibility, the updated workflow also accepts these **exact same names in Secrets** if the matching Variable is empty. You do not need to move already saved public identifiers just to satisfy the lookup. Values remain public in the built browser bundle either way.
+5. **Precedence:** a nonempty Variable wins over a same-name Secret. Review both environment and repository scopes if an old Variable hides a corrected Secret. Do not use aliases such as `FIREBASE_API_KEY` when the workflow expects `NEXT_PUBLIC_FIREBASE_API_KEY`. No names are guessed or auto-renamed. Only the seven public keys in the table can fall back; never the private JSON.
 
 | Variable                                 | Value/source                                                                                                                                                   |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -147,6 +148,12 @@ Other projects' `*.firebaseapp.com`/`*.web.app`, wildcard/preview hosts, schemes
 
 When using a custom authDomain, owner setup still includes Firebase Auth authorized domains and the OAuth redirect URI `https://YOUR_AUTH_HOST/__/auth/handler` where required by the provider. Do not point the helper at a nonexistent Next.js route. Test Google signin in a top-level tab. After any public-variable change: **rebuild and redeploy**. No private JSON goes into this generated config.
 
+### Checking “missing” without exposing credentials
+
+The validation step now lists each allowed public name with `set` or `not set`; it never prints values. Business email and App Check are optional, so `not set` for those two is not an error. If a required key is `not set`, check exact spelling and the environment/repository scope. If it is `set` but invalid, correct its value privately; check nonempty Variables before editing a fallback Secret.
+
+A secret-count badge (for example “11 secrets”) proves only a count, not that all expected public variable names or values exist. Never share a screenshot of revealed secret values. Service-account JSON or private-key material detected under a public name is refused before the build.
+
 ## 6 · Run, verify, roll back
 
 After the reviewed workflows reach `main`:
@@ -172,21 +179,21 @@ After the reviewed workflows reach `main`:
 
 ## Troubleshooting
 
-| Symptom                                                        | What to check                                                                                                                                                                                |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Invalid WIF_PROVIDER` / dedicated account error still appears | You ran the old workflow. Merge this update, select `main` and start a **new run**; re-running the old failed run can reuse old workflow code. WIF variables are no longer used.             |
-| `Missing FIREBASE_SERVICE_ACCOUNT_JSON`                        | Add the exact name under environment **Secrets** or repository Actions **Secrets**, not Variables. Confirm the environment is `firebase-production`.                                         |
-| JSON/key validation fails                                      | Paste the complete downloaded service-account JSON unchanged, not a file path/base64/browser config. Check project `teknoryn`. Errors deliberately never print the JSON.                     |
-| Key revoked/disabled or invalid JWT                            | Review the cloud account/key state and system time; create a policy-approved replacement key and update the authoritative secret. Local structural validation cannot test live key validity. |
-| Unexpected/invalid Auth domain                                 | Copy the web app's lowercase hostname only. The default is `teknoryn.firebaseapp.com`; custom domains require real helper/redirect setup and the updated generated config.                   |
-| Workflow missing                                               | The manual workflow must be on the default branch. Saved local files are not merged GitHub code.                                                                                             |
-| Deploy skipped                                                 | Select `main` and type exactly `teknoryn`.                                                                                                                                                   |
-| Missing public variables / origin rejected                     | Configure `firebase-production` variables; use the approved HTTPS origin with no trailing slash. A private JSON key does not replace browser config.                                         |
-| Approval not requested                                         | Environment protection is not configured/available; pause releases and fix protection first.                                                                                                 |
-| Firebase CLI permission denied                                 | Read the exact denied permission; inspect the JSON account's IAM and enabled APIs. Do not grant broad Owner/Editor or upgrade billing as a workaround.                                       |
-| Custom-domain popup/CSP failure                                | Confirm generated config was used, exact host serves Firebase helper, authorized domains/redirect URI are correct, and inspect actual Hosting headers.                                       |
-| Admin denied / no project, mail or upload feature              | Deploy credentials do not grant an app role or implement a backend. Follow the separate UID guide; unfinished features remain unavailable.                                                   |
-| Arena still says active after merge                            | GitHub merge and Arena session status are separate; refresh/reopen or contact Arena support for the badge.                                                                                   |
+| Symptom                                                        | What to check                                                                                                                                                                                                                                                      |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Invalid WIF_PROVIDER` / dedicated account error still appears | You ran the old workflow. Merge this update, select `main` and start a **new run**; re-running the old failed run can reuse old workflow code. WIF variables are no longer used.                                                                                   |
+| `Missing FIREBASE_SERVICE_ACCOUNT_JSON`                        | Add the exact name under environment **Secrets** or repository Actions **Secrets**, not Variables. Confirm the environment is `firebase-production`.                                                                                                               |
+| JSON/key validation fails                                      | Paste the complete downloaded service-account JSON unchanged, not a file path/base64/browser config. Check project `teknoryn`. Errors deliberately never print the JSON.                                                                                           |
+| Key revoked/disabled or invalid JWT                            | Review the cloud account/key state and system time; create a policy-approved replacement key and update the authoritative secret. Local structural validation cannot test live key validity.                                                                       |
+| Unexpected/invalid Auth domain                                 | Copy the web app's lowercase hostname only. The default is `teknoryn.firebaseapp.com`; custom domains require real helper/redirect setup and the updated generated config.                                                                                         |
+| Workflow missing                                               | The manual workflow must be on the default branch. Saved local files are not merged GitHub code.                                                                                                                                                                   |
+| Deploy skipped                                                 | Select `main` and type exactly `teknoryn`.                                                                                                                                                                                                                         |
+| Missing public variables / origin rejected                     | Use the exact names in `firebase-production` Variables or Secrets (public-only fallback). A nonempty Variable takes precedence; remove/update stale duplicates. Check validation's name-only `set/not set` report. A private JSON does not replace browser config. |
+| Approval not requested                                         | Environment protection is not configured/available; pause releases and fix protection first.                                                                                                                                                                       |
+| Firebase CLI permission denied                                 | Read the exact denied permission; inspect the JSON account's IAM and enabled APIs. Do not grant broad Owner/Editor or upgrade billing as a workaround.                                                                                                             |
+| Custom-domain popup/CSP failure                                | Confirm generated config was used, exact host serves Firebase helper, authorized domains/redirect URI are correct, and inspect actual Hosting headers.                                                                                                             |
+| Admin denied / no project, mail or upload feature              | Deploy credentials do not grant an app role or implement a backend. Follow the separate UID guide; unfinished features remain unavailable.                                                                                                                         |
+| Arena still says active after merge                            | GitHub merge and Arena session status are separate; refresh/reopen or contact Arena support for the badge.                                                                                                                                                         |
 
 ## References
 
