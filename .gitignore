@@ -7,3 +7,5 @@ playwright-report/
 test-results/
 *.tsbuildinfo
 .DS_Store
+# Google GitHub Actions short-lived generated credential files
+gha-creds-*.json

@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { DecorativeArt } from "@/components/decorative-art";
+import { CraftStudio } from "@/features/experience/craft-studio";
+import { MotionToggle } from "@/features/experience/motion";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -51,7 +54,8 @@ export default function Home() {
         />
       )}
       <section className="hero">
-        <div className="hero-ambient" />
+        <DecorativeArt name="vision-ribbon" className="hero-art" eager />
+        <div className="hero-ambient" aria-hidden="true" />
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="hero-pill">
@@ -107,6 +111,7 @@ export default function Home() {
             Your idea is a good place to start.
             <ArrowDownIcon />
           </span>
+          <MotionToggle />
         </div>
       </section>
       <section className="capability-strip" aria-label="Our capabilities">
@@ -224,6 +229,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <CraftStudio />
       <section className="section container">
         <div className="section-top">
           <div>
