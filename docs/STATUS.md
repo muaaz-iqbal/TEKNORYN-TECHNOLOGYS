@@ -4,7 +4,7 @@ Updated 2026-11-29. Branch: `arena/56907ca2-teknoryn-technologys`.
 
 ## Delivery scope
 
-Phase 0/1 public site remains working. The current iteration adds **visual polish, generated artwork, controllable decorative motion, interactive design principles, a redesigned README and owner UID/keyless Hosting workflow guides** on top of the completed Phase 2 Firebase Authentication foundation. It does not complete the entire client platform, data permissions, email automation, AI, or production launch.
+Phase 0/1 public site remains working. The current iteration adds **visual polish, generated artwork, controllable decorative motion, interactive design principles, a redesigned README and owner UID/Hosting workflow guides** on top of the completed Phase 2 Firebase Authentication foundation. It does not complete the entire client platform, data permissions, email automation, AI, or production launch.
 
 **Start with [DEPLOYMENT.md](DEPLOYMENT.md) and [OWNER-UID.md](OWNER-UID.md)** for the detailed launch/workflow/UID walkthroughs, or [FIREBASE-SETUP.md](FIREBASE-SETUP.md) for the exact console steps, Firebase Hosting deploy command, email/AI/SQL cost decisions and UID bootstrap process. The earlier Phase 1-only report is retained as `PHASE-1-STATUS.md` for history; its old “no Auth SDK” statements do not describe the current build.
 
@@ -15,10 +15,17 @@ Phase 0/1 public site remains working. The current iteration adds **visual polis
 - Interactive Clarity/Structure/Care buttons with native keyboard support, pressed states and a polite content region. Not fake live backend activity.
 - Redesigned README with actual screenshots and explicit implementation/launch boundaries; expanded deployment, owner UID and design documentation; generated asset provenance.
 - `.github/workflows/ci.yml`: read-only PR/main/manual quality checks with explicit Auth fixtures; no cloud credentials.
-- `.github/workflows/firebase-hosting.yml`: manual `main`-only Hosting deploy with typed project confirmation, named production environment and keyless WIF. Pinned actions/CLI, config guard, tests before auth, no rules/functions/backend deployment. **Prepared, not run on GitHub.** Required reviewers/branch protection/WIF/IAM must be configured by owner; YAML does not configure them automatically.
+- `.github/workflows/firebase-hosting.yml`: manual `main`-only Hosting deploy with typed project confirmation, named production environment and full service-account JSON via the `FIREBASE_SERVICE_ACCOUNT_JSON` Actions Secret (replaces WIF at owner request). Pinned actions/CLI, public config and private JSON guards, tests before credential access, no rules/functions/backend deployment. Owner reported the earlier workflow failed validation; no successful deployment is verified by the agent. Reviewers/branch protection/secret/IAM remain owner setup.
 - Removed the unnecessary root route loading boundary after no-JavaScript testing exposed hidden streamed homepage/catalogue content. Public pages now render directly in the static HTML; export checks reject hidden streamed segments, and browser tests cover home/services/work/about plus service detail with JavaScript off. Account-specific loading/error states are retained.
-- Workflow YAML parsing, pinned action references, embedded Bash syntax and deployment safety assertions checked locally; actual GitHub execution/WIF exchange remains pending.
-- Production configuration guard and unit coverage for missing/unsafe origin, incorrect project/auth domain/identity and non-main deployment. Generated Google credential file pattern ignored.
+- Workflow YAML parsing, pinned action references, embedded Bash syntax and deployment safety assertions checked locally; updated workflow authentication and actual Hosting deploy remain unverified.
+- Production configuration guard and unit coverage for missing/unsafe origin, incorrect project/malformed Auth domain/invalid private JSON and non-main deployment. Generated Google credential file pattern ignored.
+
+## Deployment correction requested by owner
+
+- Removed WIF provider/deploy-account variables and OIDC token permission; authentication uses an Actions **Secret**, not a public variable or browser configuration. Secret access is limited to validation/auth steps after build/test/CLI install. No real key has been received, generated, stored or printed by the agent.
+- Private JSON validation checks service-account type, project/email, Google token endpoint and usable RSA key shape without echoing any input. This is not live key/IAM validation. Valid `teknoryn` service-account names are accepted; a dedicated least-privilege deploy account is still strongly recommended.
+- Auth host validation supports this project's default/Hosting domains and syntactically safe custom hostnames. It rejects schemes, paths, wildcards, injection and other projects' managed hosts. Generated Hosting-only config keeps exact Auth CSP origins synchronized; custom hostname/OAuth helper ownership/setup is not automatically verified.
+- Updated all active setup docs to describe the JSON-secret path and rotation risks; keyless WIF is no longer described as active. Database rules and static Next.js architecture are unchanged.
 
 ## Retained Phase 2 functionality implemented
 
@@ -40,7 +47,7 @@ Phase 0/1 public site remains working. The current iteration adds **visual polis
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Production static build          | Pass with local browser identifiers and separately with the CI's explicit test-only identifiers                                                                                                                              |
 | Static export checks             | 44 HTML documents, 1,866 local references (1,864 in CI-fixture build); one H1/title/description, no hidden streamed segments, private-route noindex                                                                          |
-| Unit tests                       | 22 pass: Hosting deployment guard, config validation, claim strictness, safe auth error mapping, template escaping, plus retained brief/storage/SEO tests                                                                    |
+| Unit tests                       | 25 pass: Hosting deployment/Auth-CSP/private-JSON guards, config validation, claim strictness, safe auth error mapping, template escaping, plus retained brief/storage/SEO tests                                             |
 | Browser tests                    | 19 pass against production static preview: 12 public/brief/motion/artwork checks + 7 explicit Firebase network-fixture checks                                                                                                |
 | Auth fixture coverage            | Signup, verification request, profile update, sign-out, invalid signin, reset, reset-quota failure, partial signup/email failure, standard-user admin denial, strict admin claim recognition, mobile/automated accessibility |
 | Accessibility/visual checks      | Automated axe A/AA-tagged checks pass on tested public/account layouts; desktop 1440px and mobile 390px homepage/craft and retained signin screenshots reviewed; motion and mobile artwork checks pass                       |
@@ -81,7 +88,7 @@ No Java executable is available here; Firestore/RTDB emulator/rules tests have n
 1. Confirm the support address spelling.
 2. Complete Authentication provider/domain/template setup from `FIREBASE-SETUP.md`.
 3. Perform real signup/verification/reset/Google tests on an authorized top-level host, then supply/verify your own UID out of band.
-4. Follow `DEPLOYMENT.md` for a reviewed local Hosting-only release or configure the protected keyless GitHub workflow. No workflow/remote IAM verification is claimed yet.
+4. Follow `DEPLOYMENT.md` for a reviewed local Hosting-only release or configure the protected JSON-secret GitHub workflow. No workflow/remote IAM verification is claimed yet.
 5. Complete the database membership/rules/emulator gate before enabling durable private client records. Approve any email/AI/backend costs separately.
 
 ## GitHub/Arena merge state

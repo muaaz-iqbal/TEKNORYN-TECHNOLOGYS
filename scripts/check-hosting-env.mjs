@@ -1,6 +1,20 @@
-// Production must fail closed; the ordinary local build still supports blank public config.
-// Print variable NAMES only, never configuration/credential contents.
+// Production must fail closed; local public builds still support blank config.
+// Print variable NAMES / fixed diagnostics only, never credential contents.
 import { pathToFileURL } from "node:url";
+import { createPrivateKey } from "node:crypto";
+
+export function validAuthDomain(domain) {
+  if (typeof domain !== "string" || domain.length > 253) return false;
+  if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(domain))
+    return false;
+  if (/(^|\.)(localhost|e2b\.app|example\.(com|org|net))$/.test(domain))
+    return false;
+  // Firebase-managed hosts must belong to the fixed deployment project.
+  if (/(^|\.)(firebaseapp\.com|web\.app)$/.test(domain))
+    return ["teknoryn.firebaseapp.com", "teknoryn.web.app"].includes(domain);
+  // Custom hostname ownership / Firebase OAuth helper setup is an owner console task.
+  return true;
+}
 export function hostingConfigErrors(env) {
   const errors = [];
   for (const key of [
@@ -9,8 +23,6 @@ export function hostingConfigErrors(env) {
     "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN",
     "NEXT_PUBLIC_FIREBASE_PROJECT_ID",
     "NEXT_PUBLIC_FIREBASE_APP_ID",
-    "WIF_PROVIDER",
-    "DEPLOY_SERVICE_ACCOUNT",
   ]) {
     if (!env[key]?.trim()) errors.push(`Missing ${key}`);
     else if (env[key] !== env[key].trim()) errors.push(`Whitespace in ${key}`);
@@ -24,33 +36,18 @@ export function hostingConfigErrors(env) {
       /(^|\.)(localhost|e2b\.app|example\.(com|org|net))$/.test(url.hostname) ||
       /^\d+(\.\d+){3}$/.test(url.hostname) ||
       url.port
-    ) {
+    )
       errors.push(
         "NEXT_PUBLIC_SITE_URL must be an approved HTTPS production origin, without trailing slash/path",
       );
-    }
   } catch {
     errors.push("Invalid NEXT_PUBLIC_SITE_URL");
   }
   if (env.NEXT_PUBLIC_FIREBASE_PROJECT_ID !== "teknoryn")
     errors.push("Unexpected Firebase project (expected teknoryn)");
-  if (env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN !== "teknoryn.firebaseapp.com")
+  if (!validAuthDomain(env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN))
     errors.push(
-      "Unexpected auth domain; update reviewed CSP and validation together before changing it",
-    );
-  if (
-    !/^projects\/\d+\/locations\/global\/workloadIdentityPools\/[a-z0-9-]+\/providers\/[a-z0-9-]+$/.test(
-      env.WIF_PROVIDER || "",
-    )
-  )
-    errors.push("Invalid WIF_PROVIDER resource name");
-  if (
-    !/^[a-z][a-z0-9-]{4,28}[a-z0-9]@teknoryn\.iam\.gserviceaccount\.com$/.test(
-      env.DEPLOY_SERVICE_ACCOUNT || "",
-    )
-  )
-    errors.push(
-      "DEPLOY_SERVICE_ACCOUNT must be a dedicated teknoryn service account",
+      "Invalid NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: use the exact lowercase Firebase Auth hostname, without https://, slash or port; Firebase-managed hosts must belong to teknoryn",
     );
   if (
     env.NEXT_PUBLIC_BUSINESS_EMAIL &&
@@ -61,16 +58,87 @@ export function hostingConfigErrors(env) {
     errors.push("Only main may deploy production");
   return errors;
 }
+
+export function serviceAccountErrors(raw) {
+  // Parse errors may include source snippets: never print the caught exception.
+  if (typeof raw !== "string" || !raw.trim())
+    return ["Missing FIREBASE_SERVICE_ACCOUNT_JSON Actions secret"];
+  let credentials;
+  try {
+    credentials = JSON.parse(raw);
+  } catch {
+    return [
+      "FIREBASE_SERVICE_ACCOUNT_JSON must contain the entire JSON object, not a filename, base64 value or quoted JSON string",
+    ];
+  }
+  if (
+    !credentials ||
+    typeof credentials !== "object" ||
+    Array.isArray(credentials)
+  )
+    return [
+      "FIREBASE_SERVICE_ACCOUNT_JSON must be a service-account JSON object",
+    ];
+  const errors = [];
+  if (credentials.type !== "service_account")
+    errors.push(
+      "Secret must be a service_account key, not browser Firebase configuration or user credentials",
+    );
+  if (credentials.project_id !== "teknoryn")
+    errors.push("Service-account key must belong to project teknoryn");
+  if (
+    typeof credentials.client_email !== "string" ||
+    !/^[a-z][a-z0-9-]{4,28}[a-z0-9]@teknoryn\.iam\.gserviceaccount\.com$/.test(
+      credentials.client_email,
+    )
+  )
+    errors.push("Service-account client_email must belong to teknoryn");
+  if (
+    credentials.universe_domain !== undefined &&
+    credentials.universe_domain !== "googleapis.com"
+  )
+    errors.push(
+      "Unexpected service-account universe_domain (expected googleapis.com)",
+    );
+  if (credentials.token_uri !== "https://oauth2.googleapis.com/token")
+    errors.push(
+      "Unexpected service-account token_uri (must be Google's OAuth endpoint)",
+    );
+  if (
+    typeof credentials.private_key_id !== "string" ||
+    !credentials.private_key_id.trim()
+  )
+    errors.push("Service-account private_key_id is missing");
+  try {
+    if (typeof credentials.private_key !== "string") throw new Error();
+    const key = createPrivateKey(credentials.private_key);
+    if (
+      key.asymmetricKeyType !== "rsa" ||
+      (key.asymmetricKeyDetails?.modulusLength || 0) < 2048
+    )
+      throw new Error();
+  } catch {
+    errors.push(
+      "Service-account private_key is missing, malformed or not a supported RSA key; paste the unchanged complete JSON into the Actions secret",
+    );
+  }
+  return errors;
+}
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  const errors = hostingConfigErrors(process.env);
+  const credentialsMode = process.argv.includes("--credentials");
+  const errors = credentialsMode
+    ? serviceAccountErrors(process.env.FIREBASE_SERVICE_ACCOUNT_JSON)
+    : hostingConfigErrors(process.env);
   if (errors.length) {
     console.error(errors.join("\n"));
     process.exitCode = 1;
   } else
     console.log(
-      "Hosting configuration checks passed; no deployment performed.",
+      credentialsMode
+        ? "Service-account secret structure checked locally; IAM/key validity not verified."
+        : "Hosting configuration checks passed; no deployment performed.",
     );
 }

@@ -39,7 +39,7 @@ A responsive website for **TEKNORYN TECHNOLOGIES**, founded by **Muaaz Iqbal**, 
 | SEO                | Pre-rendered public HTML (visible without JavaScript), metadata, conditional canonicals/social/schema/sitemap; private routes noindex; no ranking guarantee              |
 | Database/storage   | Firestore/RTDB deny-all baseline; no app data reads/writes; upload adapter deliberately unavailable                                                                      |
 | Payments/AI/mail   | Not live. No invented banking, paid model calls, welcome-email success or payment confirmation                                                                           |
-| Hosting automation | Quality-check YAML + manual main-only keyless Hosting deploy YAML prepared; cloud trust/environment setup and first deploy still owner actions                           |
+| Hosting automation | Quality-check YAML + manual main-only service-account JSON-secret Hosting deploy YAML; secret/IAM/environment setup and live verification remain owner actions           |
 
 Legal pages are **review-required drafts**, not legal advice. Community and analytics stay off.
 
@@ -97,7 +97,7 @@ TEST_BASE_URL=http://127.0.0.1:3100 npm run test:e2e
 
 The provided runner uses npm-distributed Chromium/runtime libraries for this Linux x64 sandbox, avoiding a separate browser CDN download. Other supported OS/CI environments can install Playwright Chromium and use `npx playwright test` with the same base URL. `CHROMIUM_PATH` overrides the executable. Browser sandbox flags are test-only, not website settings. Serve `out/`; do not use `next start` for this static-export app.
 
-**Current local QA:** 22 unit tests + 19 Chromium browser tests passed, plus build/export, typecheck, lint, formatting and automated accessibility checks. Auth tests use **explicit network fixtures**, not real Firebase users/emails. Remote rules, live Google OAuth, email delivery, WIF IAM and actual Hosting headers remain unverified. [Full boundary →](docs/STATUS.md)
+**Current local QA:** 25 unit tests + 19 Chromium browser tests passed, plus build/export, typecheck, lint, formatting and automated accessibility checks. Auth tests use **explicit network fixtures**, not real Firebase users/emails. Remote rules, live Google OAuth, email delivery, service-account IAM/key validity and actual Hosting headers remain unverified. [Full boundary →](docs/STATUS.md)
 
 ## Go live without guessing
 
@@ -111,17 +111,20 @@ The provided runner uses npm-distributed Chromium/runtime libraries for this Lin
 
 ### Included GitHub workflow YAML
 
-| File                                                                               | Behavior                                                                                                                                                  |
-| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`.github/workflows/ci.yml`](.github/workflows/ci.yml)                             | PR/main/manual quality checks, fake public test identifiers, no deploy/cloud credentials                                                                  |
-| [`.github/workflows/firebase-hosting.yml`](.github/workflows/firebase-hosting.yml) | **Manual**, `main` only, typed project confirmation, protected `firebase-production` environment, short-lived WIF authentication, Hosting-only deployment |
+| File                                                                               | Behavior                                                                                                                                                       |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml)                             | PR/main/manual quality checks, fake public test identifiers, no deploy/cloud credentials                                                                       |
+| [`.github/workflows/firebase-hosting.yml`](.github/workflows/firebase-hosting.yml) | **Manual**, `main` only, typed project confirmation, protected `firebase-production` environment, service-account JSON Actions secret, Hosting-only deployment |
 
-These files do not configure GitHub reviewers or Google IAM by themselves. Follow the guide to set them up; never weaken trust restrictions or add broad Owner/Editor rights to CI. No long-lived `FIREBASE_TOKEN` or service-account key is required. A passed build/skipped deploy is not a successful release.
+These files do not configure GitHub reviewers or Google IAM by themselves. Follow the guide to set them up; never weaken trust restrictions or add broad Owner/Editor rights to CI. Store the full service-account key JSON in the **`FIREBASE_SERVICE_ACCOUNT_JSON` Actions Secret**, never an Actions variable, source file or chat. WIF variables and `FIREBASE_TOKEN` are not used. This requested private-key path is not keyless; protect/rotate the key. A passed build/skipped deploy is not a successful release.
+
+**Fix for the earlier deploy errors:** this workflow no longer requires a WIF provider or one hardcoded service-account name. `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` must be a hostname only (normally `teknoryn.firebaseapp.com`); the generated Hosting config keeps CSP synchronized with the validated hostname. Custom hosts still require actual Firebase OAuth-helper configuration. [Exact setup and troubleshooting →](docs/DEPLOYMENT.md)
 
 For an approved local release, after authenticating through the normal Firebase CLI browser flow:
 
 ```sh
-npx --yes firebase-tools@15.37.0 deploy --only hosting --project teknoryn
+node --env-file=.env.local scripts/prepare-hosting-config.mjs
+npx --yes firebase-tools@15.37.0 deploy --only hosting --project teknoryn --config .firebase-hosting.generated.json
 ```
 
 **Never blindly run broad `firebase deploy`.** Current database rules deny all; do not overwrite live database rules without review. No billing upgrade, paid resource, SQL trial, Extension install or deployment has been performed by the agent.
@@ -142,7 +145,7 @@ public/art/               Responsive generated decorative WebP derivatives
 assets/source/            Supplied source logos
 assets/generated/         Original generated artwork + provenance notes
 firebase/                 Deny-all baseline database rules and future indexes
-.github/workflows/        Read-only CI + manual keyless Hosting deploy
+.github/workflows/        Read-only CI + manual JSON-secret Hosting deploy
 scripts/                  Export/config checks, browser runner, local admin bootstrap
 tests/                    Units + production-export browser flows
 docs/                     Setup, security, design, launch and honest delivery status
@@ -150,17 +153,17 @@ docs/                     Setup, security, design, launch and honest delivery st
 
 ## Documentation library
 
-| Guide                                                  | Use it for                                                                                 |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| [Owner launch & GitHub deployment](docs/DEPLOYMENT.md) | Step-by-step WIF, IAM boundaries, environment variables, release/rollback, troubleshooting |
-| [Owner UID & admin](docs/OWNER-UID.md)                 | Find/verify UID, local ADC, dry-run, explicit grant/revoke, partial-failure handling       |
-| [Firebase setup](docs/FIREBASE-SETUP.md)               | Providers, email templates, Spark/AI/SQL/Genkit cost and implementation boundaries         |
-| [Current delivery report](docs/STATUS.md)              | Verified tests and what is still blocked                                                   |
-| [Data & security](docs/DATA-AND-SECURITY.md)           | Future membership model, rules and trusted backend gates                                   |
-| [Storage/provider plan](docs/STORAGE-AND-PROVIDERS.md) | Public/private upload boundary and disabled integration                                    |
-| [SEO & launch](docs/SEO-AND-LAUNCH.md)                 | Metadata, costs, backups and launch review                                                 |
-| [Design foundation](docs/DESIGN-SYSTEM.md)             | Original brand, accessibility and visual constraints                                       |
-| [Phase 0 audit](docs/PHASE-0-AUDIT.md)                 | Original roadmap and implementation gates                                                  |
+| Guide                                                  | Use it for                                                                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| [Owner launch & GitHub deployment](docs/DEPLOYMENT.md) | Step-by-step JSON secret setup, IAM boundaries, public variables/Auth CSP, release/rollback, troubleshooting |
+| [Owner UID & admin](docs/OWNER-UID.md)                 | Find/verify UID, local ADC, dry-run, explicit grant/revoke, partial-failure handling                         |
+| [Firebase setup](docs/FIREBASE-SETUP.md)               | Providers, email templates, Spark/AI/SQL/Genkit cost and implementation boundaries                           |
+| [Current delivery report](docs/STATUS.md)              | Verified tests and what is still blocked                                                                     |
+| [Data & security](docs/DATA-AND-SECURITY.md)           | Future membership model, rules and trusted backend gates                                                     |
+| [Storage/provider plan](docs/STORAGE-AND-PROVIDERS.md) | Public/private upload boundary and disabled integration                                                      |
+| [SEO & launch](docs/SEO-AND-LAUNCH.md)                 | Metadata, costs, backups and launch review                                                                   |
+| [Design foundation](docs/DESIGN-SYSTEM.md)             | Original brand, accessibility and visual constraints                                                         |
+| [Phase 0 audit](docs/PHASE-0-AUDIT.md)                 | Original roadmap and implementation gates                                                                    |
 
 ## Important operating notes
 
