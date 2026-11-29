@@ -195,6 +195,25 @@ test("public content is available without JavaScript", async ({ browser }) => {
   await expect(
     page.getByRole("link", { name: "Discuss your project" }),
   ).toHaveAttribute("href", "/start-project/");
+  await page.goto(`${process.env.TEST_BASE_URL || "http://127.0.0.1:3000"}/`);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Real possibilities.",
+  );
+  await expect(page.locator(".motion-toggle")).toBeHidden();
+  expect(
+    await page
+      .locator(".hero-art img")
+      .evaluate((el) => getComputedStyle(el).animationName),
+  ).toBe("none");
+  await expect(page.locator("#craft-principle")).toContainText(
+    "First, make the problem clear.",
+  );
+  for (const route of ["/services/", "/work/", "/about/"]) {
+    await page.goto(
+      `${process.env.TEST_BASE_URL || "http://127.0.0.1:3000"}${route}`,
+    );
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
   await context.close();
 });
 
@@ -221,6 +240,116 @@ test("detail pages and narrow mobile brief pass automated accessibility checks",
   }
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/start-project/");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(
+    results.violations,
+    JSON.stringify(results.violations, null, 2),
+  ).toEqual([]);
+});
+
+test("design principles are interactive and decorative motion can be paused", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  const pause = page.getByRole("button", {
+    name: "Pause decorative animations",
+    exact: true,
+  });
+  await expect(pause).toBeVisible();
+  await pause.click();
+  await expect(page.locator(".experience-shell")).toHaveAttribute(
+    "data-motion",
+    "paused",
+  );
+  await expect(
+    page.getByRole("button", {
+      name: "Play decorative animations",
+      exact: true,
+    }),
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(
+    await page
+      .locator(".hero-art img")
+      .evaluate((el) => getComputedStyle(el).animationPlayState),
+  ).toBe("paused");
+  await page.getByRole("button", { name: "Structure", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Structure", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#craft-principle")).toContainText(
+    "A strong foundation, by design.",
+  );
+  await page.getByRole("button", { name: "Care", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#craft-principle")).toContainText(
+    "The small details are the work.",
+  );
+  await page
+    .getByRole("button", { name: "Play decorative animations", exact: true })
+    .click();
+  await expect(page.locator(".experience-shell")).toHaveAttribute(
+    "data-motion",
+    "playing",
+  );
+  expect(errors).toEqual([]);
+});
+test("system reduced-motion preference overrides animation, including live changes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const control = page.getByRole("button", {
+    name: "Decorative animations disabled by your reduced-motion preference",
+  });
+  await expect(control).toBeDisabled();
+  await expect(page.locator(".experience-shell")).toHaveAttribute(
+    "data-motion",
+    "paused",
+  );
+  expect(
+    await page
+      .locator(".hero-art img")
+      .evaluate((el) => getComputedStyle(el).animationName),
+  ).toBe("none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(
+    page.getByRole("button", {
+      name: "Pause decorative animations",
+      exact: true,
+    }),
+  ).toBeEnabled();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(control).toBeDisabled();
+});
+test("new artwork loads on narrow screens and design controls pass accessibility checks", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  await page.locator(".craft-studio").scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "Structure", exact: true }).click();
+  for (const selector of [".hero-art img", ".craft-art-panel img"]) {
+    await expect(page.locator(selector)).toHaveJSProperty("complete", true);
+    expect(
+      await page
+        .locator(selector)
+        .evaluate((el) => (el as HTMLImageElement).naturalWidth),
+    ).toBeGreaterThan(0);
+    expect(
+      await page
+        .locator(selector)
+        .evaluate((el) => (el as HTMLImageElement).currentSrc),
+    ).toContain("-small.webp");
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBeTruthy();
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
     .analyze();

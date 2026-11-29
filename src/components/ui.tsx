@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DecorativeArt } from "./decorative-art";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -76,6 +77,7 @@ export function PageHeading({
 }) {
   return (
     <div className="page-heading">
+      <DecorativeArt name="vision-ribbon" className="heading-art" />
       <div className="container">
         <Eyebrow>{label}</Eyebrow>
         <h1>{title}</h1>
@@ -95,6 +97,7 @@ export function CheckItem({ children }: { children: React.ReactNode }) {
 export function CTA() {
   return (
     <section className="container cta-section">
+      <DecorativeArt name="vision-ribbon" className="cta-art" />
       <div className="cta-orbit" aria-hidden="true" />
       <div>
         <Eyebrow>YOUR NEXT CHAPTER</Eyebrow>

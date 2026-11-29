@@ -4,11 +4,23 @@ Updated 2026-11-29. Branch: `arena/56907ca2-teknoryn-technologys`.
 
 ## Delivery scope
 
-Phase 0/1 public site remains working. This iteration adds **Phase 2 Firebase Authentication foundation** and a detailed owner setup guide. It does not complete the entire client platform, data permissions, email automation, AI, or production launch.
+Phase 0/1 public site remains working. The current iteration adds **visual polish, generated artwork, controllable decorative motion, interactive design principles, a redesigned README and owner UID/keyless Hosting workflow guides** on top of the completed Phase 2 Firebase Authentication foundation. It does not complete the entire client platform, data permissions, email automation, AI, or production launch.
 
-**Start with [FIREBASE-SETUP.md](FIREBASE-SETUP.md)** for the exact console steps, Firebase Hosting deploy command, email/AI/SQL cost decisions and UID bootstrap process. The earlier Phase 1-only report is retained as `PHASE-1-STATUS.md` for history; its old “no Auth SDK” statements do not describe the current build.
+**Start with [DEPLOYMENT.md](DEPLOYMENT.md) and [OWNER-UID.md](OWNER-UID.md)** for the detailed launch/workflow/UID walkthroughs, or [FIREBASE-SETUP.md](FIREBASE-SETUP.md) for the exact console steps, Firebase Hosting deploy command, email/AI/SQL cost decisions and UID bootstrap process. The earlier Phase 1-only report is retained as `PHASE-1-STATUS.md` for history; its old “no Auth SDK” statements do not describe the current build.
 
-## New functionality implemented
+## New visual/documentation/workflow delivery
+
+- Two original AI-generated abstract decorative images, optimized to mobile/desktop WebP (four derivatives total about 75 KiB). Hero, shared headings, CTA and a new craft/design-principle section use the artwork; supplied brand unchanged. No invented trust/activity metrics or client imagery.
+- CSS artwork/label/orbit/process-line motion, pause/play, dynamic OS reduced-motion override and no-JavaScript CSS fallback. Memory-only preference; no tracker or animation library.
+- Interactive Clarity/Structure/Care buttons with native keyboard support, pressed states and a polite content region. Not fake live backend activity.
+- Redesigned README with actual screenshots and explicit implementation/launch boundaries; expanded deployment, owner UID and design documentation; generated asset provenance.
+- `.github/workflows/ci.yml`: read-only PR/main/manual quality checks with explicit Auth fixtures; no cloud credentials.
+- `.github/workflows/firebase-hosting.yml`: manual `main`-only Hosting deploy with typed project confirmation, named production environment and keyless WIF. Pinned actions/CLI, config guard, tests before auth, no rules/functions/backend deployment. **Prepared, not run on GitHub.** Required reviewers/branch protection/WIF/IAM must be configured by owner; YAML does not configure them automatically.
+- Removed the unnecessary root route loading boundary after no-JavaScript testing exposed hidden streamed homepage/catalogue content. Public pages now render directly in the static HTML; export checks reject hidden streamed segments, and browser tests cover home/services/work/about plus service detail with JavaScript off. Account-specific loading/error states are retained.
+- Workflow YAML parsing, pinned action references, embedded Bash syntax and deployment safety assertions checked locally; actual GitHub execution/WIF exchange remains pending.
+- Production configuration guard and unit coverage for missing/unsafe origin, incorrect project/auth domain/identity and non-main deployment. Generated Google credential file pattern ignored.
+
+## Retained Phase 2 functionality implemented
 
 - Firebase modular browser SDK, lazily initialized on `/portal/` and `/admin/` only, consuming founder-supplied web configuration through ignored `.env.local`. No provider/admin secrets in browser configuration or Git. `.env.example` stays blank; new build environments must configure the identifiers themselves.
 - Real SDK operations: email/password signup and signin, Google popup signin, email verification request, refresh of verification/ID-token claims, password reset, session-only persistence, display-name update and sign-out.
@@ -26,12 +38,12 @@ Phase 0/1 public site remains working. This iteration adds **Phase 2 Firebase Au
 
 | Check                            | Result                                                                                                                                                                                                                       |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Production static build          | Pass with the supplied browser identifiers in local build environment                                                                                                                                                        |
-| Static export checks             | 44 HTML documents, 1,802 local references; one H1/title/description, private-route noindex                                                                                                                                   |
-| Unit tests                       | 20 pass: config validation, claim strictness, safe auth error mapping, template escaping, plus retained brief/storage/SEO tests                                                                                              |
-| Browser tests                    | 16 pass against production static preview: 9 public/local-brief checks + 7 explicit Firebase network-fixture checks                                                                                                          |
+| Production static build          | Pass with local browser identifiers and separately with the CI's explicit test-only identifiers                                                                                                                              |
+| Static export checks             | 44 HTML documents, 1,866 local references (1,864 in CI-fixture build); one H1/title/description, no hidden streamed segments, private-route noindex                                                                          |
+| Unit tests                       | 22 pass: Hosting deployment guard, config validation, claim strictness, safe auth error mapping, template escaping, plus retained brief/storage/SEO tests                                                                    |
+| Browser tests                    | 19 pass against production static preview: 12 public/brief/motion/artwork checks + 7 explicit Firebase network-fixture checks                                                                                                |
 | Auth fixture coverage            | Signup, verification request, profile update, sign-out, invalid signin, reset, reset-quota failure, partial signup/email failure, standard-user admin denial, strict admin claim recognition, mobile/automated accessibility |
-| Accessibility/visual checks      | Automated axe A/AA-tagged checks pass on tested public/account layouts; desktop 1440px and mobile 390px signin screenshots reviewed                                                                                          |
+| Accessibility/visual checks      | Automated axe A/AA-tagged checks pass on tested public/account layouts; desktop 1440px and mobile 390px homepage/craft and retained signin screenshots reviewed; motion and mobile artwork checks pass                       |
 | TypeScript / ESLint / formatting | Pass at final verification                                                                                                                                                                                                   |
 | Dependency audit                 | 0 known vulnerabilities reported after compatible SDK pinning and patched gRPC override                                                                                                                                      |
 
@@ -69,5 +81,9 @@ No Java executable is available here; Firestore/RTDB emulator/rules tests have n
 1. Confirm the support address spelling.
 2. Complete Authentication provider/domain/template setup from `FIREBASE-SETUP.md`.
 3. Perform real signup/verification/reset/Google tests on an authorized top-level host, then supply/verify your own UID out of band.
-4. From the owner's authenticated machine, review the export and deploy **only hosting** with `firebase deploy --only hosting --project teknoryn`.
+4. Follow `DEPLOYMENT.md` for a reviewed local Hosting-only release or configure the protected keyless GitHub workflow. No workflow/remote IAM verification is claimed yet.
 5. Complete the database membership/rules/emulator gate before enabling durable private client records. Approve any email/AI/backend costs separately.
+
+## GitHub/Arena merge state
+
+PR [#1](https://github.com/muaaz-iqbal/TEKNORYN-TECHNOLOGYS/pull/1) was confirmed **MERGED** at `2026-11-29T16:56:30Z` (merge commit `60935d6b91612dc3d76d99abef141e61279de46d`). Arena's active session label is independent; the agent cannot change or refresh its UI state. Current new changes stay on the assigned active branch; they are not part of that already merged PR.

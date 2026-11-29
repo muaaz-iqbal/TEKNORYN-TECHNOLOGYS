@@ -2,6 +2,8 @@
 
 Updated 2026-11-29. Project ID supplied by founder: **`teknoryn`**.
 
+**New walkthroughs:** [Owner launch + keyless GitHub Hosting workflow](DEPLOYMENT.md) · [Find/verify UID + trusted admin setup](OWNER-UID.md). These include exact environment variables, manual release gates, ADC, dry-run/grant/revoke, and partial-failure handling. No remote setup has been performed.
+
 ## Ab code mein kya connected hai?
 
 - Next.js `output: "export"` → `out/` → **Firebase Hosting** (not App Hosting).

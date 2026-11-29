@@ -1,14 +1,51 @@
-# TEKNORYN TECHNOLOGIES
+<div align="center">
+  <img src="public/brand/wordmark.webp" alt="TEKNORYN TECHNOLOGIES" width="300" />
+  <h1>Build Intelligent. Solve Better.</h1>
+  <p>Thoughtful digital experiences. Clear scope. Human-led technology.</p>
+  <p><strong>Next.js 16 · React 19 · TypeScript · Firebase Auth · Static Hosting</strong></p>
+  <p>
+    <a href="#start-locally">Quick start</a> ·
+    <a href="docs/DEPLOYMENT.md">Go live step by step</a> ·
+    <a href="docs/OWNER-UID.md">Owner UID guide</a> ·
+    <a href="docs/STATUS.md">Delivery status</a>
+  </p>
+</div>
 
-**Build Intelligent. Solve Better.**
+![Actual TEKNORYN homepage screenshot: original brand, dimensional interface concept, and scoped services](docs/previews/home.webp)
 
-Founder: Muaaz Iqbal. Initial market: Pakistan + international.
+> **An honest foundation, not a pretend finished platform.** Public website + local project brief + real Firebase Auth integration are implemented. Production Hosting, provider/domain verification, durable projects/chat, private uploads, payment operations, AI and custom email delivery are **not live**. [See exactly what is verified →](docs/STATUS.md)
 
-A working Next.js / React / TypeScript static website foundation using the founder's supplied brand assets. **Phase 0/1 is built, and Phase 2 now includes a real Firebase Auth account foundation**. This is not the entire nine-phase client platform. Real integrations are not silently simulated.
+## Designed with intention
 
-## Run locally
+A responsive website for **TEKNORYN TECHNOLOGIES**, founded by **Muaaz Iqbal**, serving Pakistan and international enquiries. The supplied dimensional T and wordmark stay intact. Navy, electric blue and cyan; considered spacing, useful content and restrained depth—not a wall of glowing effects.
 
-Requirements: Node.js 22.17+ (Node 22 recommended), npm.
+- **Original visuals:** custom HTML/CSS product concepts plus AI-generated abstract ribbon/layer artwork. Decorative illustrations are not client work, office photos or proof of delivery.
+- **Visible, controllable motion:** gently drifting artwork, floating interface annotations, a process-line highlight and a slow orbital detail. Pause/play control, live OS reduced-motion support and no-JavaScript motion fallback. No fake users, reviews, live traffic or trust counters.
+- **A small interactive design study:** switch between Clarity, Structure and Care using keyboard-accessible controls.
+- **Lightweight by design:** responsive 720/1440px WebP artwork, lazy-loaded secondary images, no video autoplay or animation library. Four artwork derivatives total approximately **75 KiB**; phones request the smaller versions.
+- **Accessible foundations:** semantic headings, visible focus, mobile navigation, real error/loading/empty states and automated axe checks. Automated checks are not a complete accessibility certification.
+
+![Actual interactive design-study section with abstract layered artwork and principle controls](docs/previews/craft.webp)
+
+## What works—and what does not
+
+| Area               | Current reality                                                                                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Public website     | Homepage, 13 service detail pages, company/founder/process/contact/FAQ pages, 2 original planning articles, policy drafts                                                |
+| Work gallery       | Search/filter + 3 clearly labelled original **concepts**, not client case studies                                                                                        |
+| Project brief      | Four-step local validation, optional local save/load/clear, explicit PKR/USD, NDA request and **NOT-SUBMITTED** JSON download; nothing is emailed/submitted/uploaded     |
+| Accounts           | Real Firebase email/password + Google popup SDK integration, verification/reset requests, session-only auth, profile name, sign-out; live provider checks still required |
+| Admin identity     | Verified email + trusted boolean `admin: true` claim; no browser self-promotion, fabricated data or operational CRUD                                                     |
+| SEO                | Pre-rendered public HTML (visible without JavaScript), metadata, conditional canonicals/social/schema/sitemap; private routes noindex; no ranking guarantee              |
+| Database/storage   | Firestore/RTDB deny-all baseline; no app data reads/writes; upload adapter deliberately unavailable                                                                      |
+| Payments/AI/mail   | Not live. No invented banking, paid model calls, welcome-email success or payment confirmation                                                                           |
+| Hosting automation | Quality-check YAML + manual main-only keyless Hosting deploy YAML prepared; cloud trust/environment setup and first deploy still owner actions                           |
+
+Legal pages are **review-required drafts**, not legal advice. Community and analytics stay off.
+
+## Start locally
+
+**Requirements:** Node.js **22.17+** (Node 22 recommended), npm. Python 3 is optional for serving the export.
 
 ```sh
 npm ci
@@ -16,113 +53,127 @@ test -f .env.local || cp .env.example .env.local
 npm run dev
 ```
 
-Open the displayed port. The server binds to `0.0.0.0` and allows Arena's `*.e2b.app` preview hosts plus local development origins. The browser has no localhost API dependencies. No credentials are required to explore the public site. Account features use the four browser config values in `.env.local`; the current session is configured from the founder-supplied web app identifiers. See the [step-by-step Firebase setup guide](docs/FIREBASE-SETUP.md).
+Open the displayed address. The dev server binds to `0.0.0.0`, supports Arena preview origins, and makes no browser calls to a localhost-only backend. Public pages work without Firebase config. The portal explains when config is missing rather than pretending to authenticate.
 
-### Build and verify
+### Configure only what you need
+
+| Variable                                 | Purpose                                                                                                                                              |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                   | Approved HTTPS production origin, no trailing slash. **Leave blank for preview:** noindex, blocked robots, empty sitemap. Rebuild after changing it. |
+| `NEXT_PUBLIC_BUSINESS_EMAIL`             | Optional owner-confirmed contact. Mailto only—not automated mail delivery. Currently unconfirmed.                                                    |
+| `NEXT_PUBLIC_FIREBASE_API_KEY`           | Firebase web app's public `apiKey`                                                                                                                   |
+| `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`       | Firebase web app's `authDomain`                                                                                                                      |
+| `NEXT_PUBLIC_FIREBASE_PROJECT_ID`        | Firebase project ID                                                                                                                                  |
+| `NEXT_PUBLIC_FIREBASE_APP_ID`            | Firebase web `appId`                                                                                                                                 |
+| `NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY` | Optional, only after real domain registration/testing. Not configured/enforced by default.                                                           |
+
+Find the four Auth identifiers in Firebase Console → Project settings → Your apps → web config. They are intentionally public browser identifiers, **not** admin credentials. New build environments must configure them themselves; `.env.local` is ignored. Static Next.js embeds `NEXT_PUBLIC_*` at **build time**, not at Hosting runtime.
+
+Never place ImgBB/HF/SMTP/AI keys, service-account JSON, refresh tokens or passwords in `NEXT_PUBLIC_*`, Git, a public document, or chat. A future backend requires a separate approved secret store. `NEXT_PUBLIC_FIREBASE_DATABASE_URL` is reserved and not consumed yet.
+
+## Verify the production export
 
 ```sh
+npm run format:check
 npm run lint
 npm run typecheck
 npm test
 npm run build
 npm run test:export
-npm audit
+npm audit --audit-level=moderate
 ```
 
-Static files are exported to `out/`. To test **the production export**, start a separate static server:
+Serve the resulting `out/` in one terminal:
 
 ```sh
 python3 -m http.server 3100 --bind 0.0.0.0 --directory out
-# In another terminal:
+```
+
+Then test in another terminal:
+
+```sh
 TEST_BASE_URL=http://127.0.0.1:3100 npm run test:e2e
 ```
 
-`npm run test:e2e` uses an npm-distributed headless Chromium and extracts its runtime libraries into temporary storage for this restricted Linux x64 sandbox. It does not download a browser from an unapproved CDN. Other operating systems/CI can use installed Playwright browsers directly with `npx playwright test` (install the matching browser/dependencies first). `CHROMIUM_PATH` can override the executable. It defaults to port 3000 unless `TEST_BASE_URL` is set. No dev/test browser sandbox flags affect the built website.
+The provided runner uses npm-distributed Chromium/runtime libraries for this Linux x64 sandbox, avoiding a separate browser CDN download. Other supported OS/CI environments can install Playwright Chromium and use `npx playwright test` with the same base URL. `CHROMIUM_PATH` overrides the executable. Browser sandbox flags are test-only, not website settings. Serve `out/`; do not use `next start` for this static-export app.
 
-`npm run format` / `npm run format:check` manage source formatting. Generated outputs and dependency directories are ignored.
+**Current local QA:** 22 unit tests + 19 Chromium browser tests passed, plus build/export, typecheck, lint, formatting and automated accessibility checks. Auth tests use **explicit network fixtures**, not real Firebase users/emails. Remote rules, live Google OAuth, email delivery, WIF IAM and actual Hosting headers remain unverified. [Full boundary →](docs/STATUS.md)
 
-## Working features
+## Go live without guessing
 
-- Branded responsive homepage, services catalogue + 13 scoped detail pages.
-- About, minimal approved founder profile, process, contact and FAQ pages.
-- Searchable/filterable gallery + 3 **concept** detail pages; original HTML/CSS interface studies, not client claims.
-- Explicit PKR/USD proposal selector without invented prices, exchange rates, or payment accounts.
-- Two original planning articles and 9 clearly marked legal-review-required policy drafts.
-- Four-step **local** project brief: native validation, redacted context, explicit currency, NDA request, review, optional local save/load/clear, JSON download. No submit, upload, email, backend write, or reference ID is claimed.
-- Real Firebase email/password signup/signin, Google popup integration, verification/reset requests, session-only persistence, display-name settings and sign-out. Console setup and live provider checks remain.
-- Branded account welcome and a verified-email/custom-claim admin identity gate. No fake project data, self-assigned roles, or claim that operational admin tools are ready.
-- Pre-rendered public HTML, unique metadata, conditional canonical/OG/schema/sitemap generation, private-route noindex, useful 404, supplied app/favicon assets.
-- Unit tests, static export link/heading checks, browser flow and axe accessibility tests.
+### Recommended order
 
-## Not configured / not implemented
+1. **Enable and test Auth:** [Firebase Console/provider/email guide](docs/FIREBASE-SETUP.md).
+2. **Publish a reviewed static release:** [Detailed local + GitHub Hosting guide](docs/DEPLOYMENT.md).
+3. **Find and independently verify your UID:** [Owner/admin walkthrough](docs/OWNER-UID.md).
+4. **Complete real-host smoke checks:** OAuth, verification/reset links, CSP, direct routes and indexing metadata.
+5. Only then consider the next backend phase: membership/rules/emulator tests before durable private data.
 
-Firebase Authentication integration is implemented but provider enablement/authorized hosts/live OAuth and email checks require the owner. Optional App Check initialization is implemented but not configured or enforced. Firestore/RTDB access, live enquiries, actual project membership authorization, project dashboards, chat, uploads, scanning, admin CRUD/CMS, quotes/invoices, payment verification, AI agents, community, custom welcome/notification emails, external monitoring/backups, production hosting/domain, and Google Search Console verification/indexing are **not live**. The storage adapter is deliberately disabled; database rules deny all client requests. They are scaffolds, not completed integrations.
+### Included GitHub workflow YAML
 
-## Configuration and privacy
+| File                                                                               | Behavior                                                                                                                                                  |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml)                             | PR/main/manual quality checks, fake public test identifiers, no deploy/cloud credentials                                                                  |
+| [`.github/workflows/firebase-hosting.yml`](.github/workflows/firebase-hosting.yml) | **Manual**, `main` only, typed project confirmation, protected `firebase-production` environment, short-lived WIF authentication, Hosting-only deployment |
 
-`.env.example` contains names and blank placeholders only. Do not paste secrets into chat or Git. Put provider credentials in a future trusted backend's secret store—not `NEXT_PUBLIC_*`, browser storage, a public Firestore document, or URL parameters.
+These files do not configure GitHub reviewers or Google IAM by themselves. Follow the guide to set them up; never weaken trust restrictions or add broad Owner/Editor rights to CI. No long-lived `FIREBASE_TOKEN` or service-account key is required. A passed build/skipped deploy is not a successful release.
 
-- `NEXT_PUBLIC_SITE_URL`: real approved HTTPS origin only. Unset keeps preview noindex, blocks robots, and omits canonical URLs and sitemap entries. Rebuild after changing it. No placeholder production domain is shipped.
-- `NEXT_PUBLIC_BUSINESS_EMAIL`: founder-approved official contact only; enables a mailto link, not automated email delivery.
-- Firebase browser IDs now initialize Auth only on account routes. The web API identifier is intentionally public in a browser bundle; it is not an admin/provider secret. Provider tokens remain backend-only unused placeholders. No Cloud Storage or Analytics module is imported, and there is no paid Functions setup.
-- Local draft data is unencrypted in the visitor's browser **only when Save is clicked**. Never include secrets; avoid shared devices, clear drafts, and inspect exports before sharing. Nothing is automatically transmitted to TEKNORYN.
+For an approved local release, after authenticating through the normal Firebase CLI browser flow:
 
-## Structure
-
-```text
-src/app/                 Next.js static routes, metadata, sitemap, robots
-src/components/          Shared brand/UI and interactive feature components
-src/lib/content.ts       Reviewed local public catalogue/content (Phase 1 source)
-src/lib/intake.ts        Local brief types, parsing and validation
-src/lib/providers/       Provider contract and explicit disabled storage adapter
-src/lib/firebase/        Browser initialization, config validation, error/claim policies
-src/features/account/    Auth observer, real account actions and branded workspace
-src/lib/email/           Escaped welcome template renderer (not a mail sender)
-public/brand/            Optimized derivatives of supplied logos
-assets/source/           Original supplied files used by this build
-firebase/                Deny-all baseline rules, empty future indexes
-scripts/                 Export verification and sandbox browser runner
-tests/                   Unit and browser tests
-docs/                    Audit, implementation gates, security, SEO and status
+```sh
+npx --yes firebase-tools@15.37.0 deploy --only hosting --project teknoryn
 ```
 
-No existing app was migrated; the original repository had only this README. npm lockfile is the dependency source of truth. No commit/push/deploy is required to preserve Arena changes.
+**Never blindly run broad `firebase deploy`.** Current database rules deny all; do not overwrite live database rules without review. No billing upgrade, paid resource, SQL trial, Extension install or deployment has been performed by the agent.
 
-## Setup and deployment guides
+## Project map
 
-- [Current Firebase Spark/Auth/Hosting/email/AI/SQL setup guide](docs/FIREBASE-SETUP.md)
-- [Phase 0 audit and phased task checklist](docs/PHASE-0-AUDIT.md)
-- [Firestore schema, RTDB boundary, Firebase/admin setup and access model](docs/DATA-AND-SECURITY.md)
-- [Storage/backend/provider implementation plan and constraints](docs/STORAGE-AND-PROVIDERS.md)
-- [SEO, Firebase Hosting deployment, costs, backups and launch review](docs/SEO-AND-LAUNCH.md)
-- [Design foundation](docs/DESIGN-SYSTEM.md)
-- [Current status and QA report](docs/STATUS.md)
+```text
+src/app/                  Static routes, layout, metadata, sitemap, robots
+src/components/           Shared brand/UI, concept illustrations, responsive artwork
+src/features/account/     Real Firebase Auth observer/actions and own-user identity
+src/features/experience/  Motion preference/control and interactive design study
+src/lib/firebase/         Lazy browser init, config/error/strict-claim policies
+src/lib/intake.ts         Local brief validation and export
+src/lib/providers/        Explicit disabled storage adapter, future contracts
+src/lib/email/            Escaped welcome template—not a mail sender
+public/brand/             Optimized supplied brand assets
+public/art/               Responsive generated decorative WebP derivatives
+assets/source/            Supplied source logos
+assets/generated/         Original generated artwork + provenance notes
+firebase/                 Deny-all baseline database rules and future indexes
+.github/workflows/        Read-only CI + manual keyless Hosting deploy
+scripts/                  Export/config checks, browser runner, local admin bootstrap
+tests/                    Units + production-export browser flows
+docs/                     Setup, security, design, launch and honest delivery status
+```
 
-**Deployment has not been executed.** `firebase.json` is configured for static Firebase Hosting, not App Hosting. Use `--only hosting` after founder approval. Do not blindly deploy the deny-all baseline over an existing live application. Do not upgrade to Blaze or create chargeable resources without explicit approval.
+## Documentation library
 
-### Troubleshooting
+| Guide                                                  | Use it for                                                                                 |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| [Owner launch & GitHub deployment](docs/DEPLOYMENT.md) | Step-by-step WIF, IAM boundaries, environment variables, release/rollback, troubleshooting |
+| [Owner UID & admin](docs/OWNER-UID.md)                 | Find/verify UID, local ADC, dry-run, explicit grant/revoke, partial-failure handling       |
+| [Firebase setup](docs/FIREBASE-SETUP.md)               | Providers, email templates, Spark/AI/SQL/Genkit cost and implementation boundaries         |
+| [Current delivery report](docs/STATUS.md)              | Verified tests and what is still blocked                                                   |
+| [Data & security](docs/DATA-AND-SECURITY.md)           | Future membership model, rules and trusted backend gates                                   |
+| [Storage/provider plan](docs/STORAGE-AND-PROVIDERS.md) | Public/private upload boundary and disabled integration                                    |
+| [SEO & launch](docs/SEO-AND-LAUNCH.md)                 | Metadata, costs, backups and launch review                                                 |
+| [Design foundation](docs/DESIGN-SYSTEM.md)             | Original brand, accessibility and visual constraints                                       |
+| [Phase 0 audit](docs/PHASE-0-AUDIT.md)                 | Original roadmap and implementation gates                                                  |
 
-| Symptom                                       | Explanation / next step                                                                                                     |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Search engines are blocked / sitemap is empty | Intentional with no production origin. Configure the approved URL, rebuild, inspect SEO output, then verify Search Console. |
-| Contact email / WhatsApp absent               | Not configured; no invented contact is displayed.                                                                           |
-| Portal/admin cannot sign in                   | Check browser env values, enable providers and exact authorized hosts; see `docs/FIREBASE-SETUP.md`.                        |
-| Upload unavailable / `NOT_CONFIGURED`         | Backend/provider integration not implemented; do not put a token in frontend env to bypass it.                              |
-| Saved draft unavailable                       | Browser storage may be blocked/cleared. No server copy exists; data remains in the active form until navigation.            |
-| Dev HMR or clicks appear stalled              | Restart dev after changing `allowedDevOrigins`; use the matching hostname. Test production with `out/` on a separate port.  |
-| Browser binary/CDN install fails              | Use the provided sandbox runner on Linux x64 or install browsers/dependencies in supported CI.                              |
-| Static-host nested route is 404               | Serve the exported directory with index-file and trailing-slash support; do not use `next start` with static export.        |
+## Important operating notes
 
-## Essential founder inputs for the next gate
+- **Contact address is unresolved.** The supplied spelling `MEZANORA.MARKET@GMAL.COM` has not been silently changed to a Gmail address. Confirm before publishing/sender setup.
+- **Local briefs are unencrypted device storage only when Save is clicked.** Avoid secrets/shared devices, clear drafts and inspect JSON before sharing. Nothing is automatically transmitted.
+- **An admin UID is not authorization.** Only a trusted reviewed role assignment can set a custom claim; a backend must still enforce every privileged operation.
+- **Spark-first is not unlimited free.** Check current plan/quotas; no paid resources without explicit approval. See the setup guide before AI/SQL/email decisions.
+- **PR merge ≠ Arena session badge.** PR #1 was confirmed merged on 29 November 2026. A stale active session label does not undo that merge; refresh/reopen or contact Arena support.
+- **Dependencies:** Firebase 12.10.0 + narrowly scoped app/compat overrides retain Node 22 compatibility; patched gRPC override addresses the prior advisory. Review them together; do not `npm audit fix --force` into an incompatible SDK. Admin SDK is a dev-only owner tool, never imported into browser code.
 
-1. Confirm whether the intended support address is `mezanora.market@gmail.com`; the supplied spelling `MEZANORA.MARKET@GMAL.COM` is not silently corrected. Hosting project is `teknoryn`; approve the public launch/domain.
-2. Approved extended founder biography/portrait/public links (optional—none will be scraped).
-3. Confirmed launch-ready services and any approved PKR/USD starting rates.
-4. Firebase browser configuration is supplied for this session; reconfigure it for new builds. Obtain the **verified admin UID only after the account exists**. A UID is an identifier, not a secret. Assign admin custom claims from a trusted environment; never accept a role from the browser.
-5. Legal review and, later, approved storage/backend/provider accounts with credentials configured privately through secret stores.
+---
 
-## Dependency compatibility
-
-Firebase browser SDK is pinned to 12.10.0 for the Node 22 build environment. Narrow `@firebase/app`/compat overrides keep it on the matching Node-compatible app runtime; the Admin SDK database-compat subtree is pinned for the same reason. The gRPC dependency is overridden to a patched compatible 1.14.x release. Review/upgrade these together, rerun Auth and future database tests, and recheck `npm audit`—do not force the latest Node-24-only runtime into the Node 22 build. Admin SDK is a dev dependency for the trusted local bootstrap only and is never imported by browser code.
-
-Auth browser tests use explicit network fixtures, not production users/emails. Configure a test build with the four browser identifiers to run them; no admin/provider secrets are required. See the setup guide for exact verification limits.
+<div align="center">
+  <strong>Clear conversations. Thoughtful engineering. No invented proof.</strong><br/>
+  <sub>TEKNORYN TECHNOLOGIES · Public website and account foundation · Work continues in reviewed, deployable phases.</sub>
+</div>
