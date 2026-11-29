@@ -1,0 +1,231 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+test("home navigation, FAQ and concepts are useful", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Real possibilities.",
+  );
+  await page
+    .getByText("I have an idea, but no technical brief. Can we still talk?")
+    .click();
+  await expect(page.locator("details").first()).toHaveAttribute("open", "");
+  await page
+    .getByRole("link", { name: "Explore Our Work", exact: true })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "An idea of what’s possible.",
+  );
+  await page
+    .getByRole("button", { name: "AI & Automation", exact: true })
+    .click();
+  await expect(page.getByRole("status")).toHaveText("1 concept project");
+  await page.getByRole("textbox", { name: "Search concepts" }).fill("no match");
+  await expect(
+    page.getByRole("heading", { name: "No concepts match that search." }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page.getByRole("status")).toHaveText("3 concept projects");
+});
+test("currency is explicit and no prices are fabricated", async ({ page }) => {
+  await page.goto("/pricing/");
+  await page.getByRole("button", { name: "USD", exact: true }).click();
+  await expect(
+    page.getByText("Proposal in USD · No fixed public rate"),
+  ).toHaveCount(3);
+  await page.getByRole("link", { name: "Request a quote" }).first().click();
+  await page
+    .getByLabel("What problem are you trying to solve?")
+    .fill("We need a useful dashboard for our small operations team.");
+  await page
+    .getByLabel("What would a useful outcome look like?")
+    .fill("A shared and clear list of tasks.");
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(page.getByLabel("Preferred quote currency")).toHaveValue("USD");
+});
+test("local brief validates, saves, restores and downloads without submission", async ({
+  page,
+}) => {
+  const externalWrites: string[] = [];
+  page.on("request", (r) => {
+    if (
+      ["POST", "PUT", "PATCH", "DELETE"].includes(r.method()) &&
+      !r.url().includes("/_next/")
+    )
+      externalWrites.push(r.url());
+  });
+  await page.goto("/start-project/");
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Tell us about your idea." }),
+  ).toBeVisible();
+  await page
+    .getByLabel("What problem are you trying to solve?")
+    .fill("We need a useful dashboard for our small operations team.");
+  await page
+    .getByLabel("What would a useful outcome look like?")
+    .fill("A shared and clear list of tasks.");
+  await page.getByRole("button", { name: "Save local draft" }).click();
+  await expect(page.getByRole("status").last()).toContainText(
+    "Nothing has been sent.",
+  );
+  await page.reload();
+  await page.getByRole("button", { name: "Load saved draft" }).click();
+  await expect(
+    page.getByLabel("What problem are you trying to solve?"),
+  ).toHaveValue(/dashboard/);
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(page.getByText("Private attachments unavailable")).toBeVisible();
+  await expect(page.locator("input[type=file]")).toHaveCount(0);
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByLabel("Your name").fill("Example client");
+  await page.getByLabel("Contact email").fill("client@example.com");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Review brief" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your idea, organized." }),
+  ).toBeVisible();
+  const event = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Download brief", exact: true })
+    .click();
+  const download = await event;
+  expect(download.suggestedFilename()).toContain("NOT-SUBMITTED");
+  expect(externalWrites).toEqual([]);
+  await page.getByRole("button", { name: "Clear draft & form" }).click();
+  expect(
+    await page.evaluate(() => localStorage.getItem("teknoryn:brief:v1")),
+  ).toBeNull();
+});
+test("private routes fail closed without login or privileged controls", async ({
+  page,
+}) => {
+  for (const route of ["/portal/", "/admin/"]) {
+    await page.goto(route);
+    await expect(page.locator("meta[name=robots]")).toHaveAttribute(
+      "content",
+      "noindex, nofollow",
+    );
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByText("Your identity", { exact: true })).toHaveCount(
+      0,
+    );
+    await expect(
+      page.getByText("Administrator identity confirmed.", { exact: true }),
+    ).toHaveCount(0);
+    // A configured build now offers real Firebase sign-in; a config-free build retains its gate.
+    await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(
+      "Checking your account…",
+    );
+  }
+});
+test("mobile navigation and critical layouts do not overflow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page
+    .getByRole("navigation", { name: "Mobile navigation" })
+    .getByRole("link", { name: "Our Work" })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "An idea of what’s possible.",
+  );
+  for (const route of [
+    "/",
+    "/services/",
+    "/pricing/",
+    "/work/",
+    "/start-project/",
+    "/founder/",
+  ]) {
+    await page.goto(route);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBeTruthy();
+  }
+});
+test("public pages meet automated WCAG A/AA checks", async ({ page }) => {
+  for (const route of ["/", "/services/", "/work/", "/start-project/"]) {
+    await page.goto(route);
+    const a = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(a.violations, JSON.stringify(a.violations, null, 2)).toEqual([]);
+  }
+});
+
+test("corrupted drafts fail safely and offline editing remains honest", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/start-project/");
+  await page.evaluate(() =>
+    localStorage.setItem("teknoryn:brief:v1", '{"role":"admin"}'),
+  );
+  await page.getByRole("button", { name: "Load saved draft" }).click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: "The saved draft" }),
+  ).toContainText("could not be read");
+  await context.setOffline(true);
+  await expect(page.getByText("You’re offline.")).toBeVisible();
+  await page
+    .getByLabel("What problem are you trying to solve?")
+    .fill("A useful description prepared while the browser is offline.");
+  await page.getByRole("button", { name: "Save local draft" }).click();
+  await expect(page.getByRole("status").last()).toContainText(
+    "Nothing has been sent.",
+  );
+  await context.setOffline(false);
+  await page.getByRole("button", { name: "Clear draft & form" }).click();
+});
+
+test("public content is available without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(
+    `${process.env.TEST_BASE_URL || "http://127.0.0.1:3000"}/services/website-development/`,
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Website Development",
+  );
+  await expect(page.getByText("Start with the outcome.")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Discuss your project" }),
+  ).toHaveAttribute("href", "/start-project/");
+  await context.close();
+});
+
+test("detail pages and narrow mobile brief pass automated accessibility checks", async ({
+  page,
+}) => {
+  for (const route of [
+    "/founder/",
+    "/contact/",
+    "/pricing/",
+    "/services/web-applications/",
+    "/work/orbit-workspace/",
+    "/policies/privacy/",
+    "/portal/",
+  ]) {
+    await page.goto(route);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(
+      results.violations,
+      JSON.stringify(results.violations, null, 2),
+    ).toEqual([]);
+  }
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/start-project/");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(
+    results.violations,
+    JSON.stringify(results.violations, null, 2),
+  ).toEqual([]);
+});
