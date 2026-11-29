@@ -3,6 +3,20 @@
 import { pathToFileURL } from "node:url";
 import { createPrivateKey } from "node:crypto";
 
+export const publicConfigKeys = [
+  "NEXT_PUBLIC_SITE_URL",
+  "NEXT_PUBLIC_FIREBASE_API_KEY",
+  "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN",
+  "NEXT_PUBLIC_FIREBASE_PROJECT_ID",
+  "NEXT_PUBLIC_FIREBASE_APP_ID",
+  "NEXT_PUBLIC_BUSINESS_EMAIL",
+  "NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY",
+];
+export function publicConfigPresence(env) {
+  return publicConfigKeys
+    .map((key) => `${key}: ${env[key]?.trim() ? "set" : "not set"}`)
+    .join("\n");
+}
 export function validAuthDomain(domain) {
   if (typeof domain !== "string" || domain.length > 253) return false;
   if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(domain))
@@ -26,6 +40,19 @@ export function hostingConfigErrors(env) {
   ]) {
     if (!env[key]?.trim()) errors.push(`Missing ${key}`);
     else if (env[key] !== env[key].trim()) errors.push(`Whitespace in ${key}`);
+  }
+  // Prevent a service-account JSON/key accidentally being bundled as a public value.
+  for (const key of publicConfigKeys) {
+    const value = env[key] || "";
+    if (
+      /private[_-]?key|-----BEGIN|["']type["']\s*:\s*["']service_account/i.test(
+        value,
+      )
+    ) {
+      errors.push(
+        `Refused credential material in ${key}; private credentials belong only in FIREBASE_SERVICE_ACCOUNT_JSON`,
+      );
+    }
   }
   try {
     const url = new URL(env.NEXT_PUBLIC_SITE_URL);
@@ -129,6 +156,15 @@ if (
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   const credentialsMode = process.argv.includes("--credentials");
+  if (!credentialsMode) {
+    console.log(
+      "Public configuration presence (values are never printed):\n" +
+        publicConfigPresence(process.env),
+    );
+    console.log(
+      "Public config accepts exact-name Variables, or Secrets as fallback. A nonempty Variable takes precedence. Business email / App Check are optional.",
+    );
+  }
   const errors = credentialsMode
     ? serviceAccountErrors(process.env.FIREBASE_SERVICE_ACCOUNT_JSON)
     : hostingConfigErrors(process.env);

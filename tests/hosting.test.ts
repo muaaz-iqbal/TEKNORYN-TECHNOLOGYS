@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 import {
   hostingConfigErrors,
   serviceAccountErrors,
+  publicConfigKeys,
+  publicConfigPresence,
 } from "../scripts/check-hosting-env.mjs";
 import { prepareHostingConfig } from "../scripts/prepare-hosting-config.mjs";
 const config = {
@@ -192,4 +194,50 @@ test("service-account validation fails closed and never echoes malformed secret 
     assert.ok(!(result.stdout + result.stderr).includes(marker));
     assert.ok(!(result.stdout + result.stderr).includes(privateKey));
   }
+});
+
+test("public config diagnostics never echo values and refuse misplaced private credentials", () => {
+  const marker = "sensitive-presence-marker";
+  const report = publicConfigPresence({
+    ...config,
+    NEXT_PUBLIC_FIREBASE_API_KEY: marker,
+  });
+  assert.ok(report.includes("NEXT_PUBLIC_FIREBASE_API_KEY: set"));
+  assert.ok(!report.includes(marker));
+  assert.ok(publicConfigPresence({}).includes("NEXT_PUBLIC_SITE_URL: not set"));
+  for (const key of publicConfigKeys) {
+    for (const value of [
+      JSON.stringify(account),
+      "-----BEGIN" + " PRIVATE KEY-----\n" + marker,
+    ]) {
+      const errors = hostingConfigErrors({ ...config, [key]: value });
+      assert.ok(
+        errors.some((item: string) =>
+          item.includes("Refused credential material in " + key),
+        ),
+      );
+      assert.ok(!errors.join(" ").includes(marker));
+      assert.ok(!errors.join(" ").includes(privateKey));
+    }
+  }
+});
+test("deployment maps only approved public keys from Variables then Secrets; JSON stays step-scoped", () => {
+  const workflow = readFileSync(
+    new URL("../.github/workflows/firebase-hosting.yml", import.meta.url),
+    "utf8",
+  );
+  const envBlock = workflow.split("    env:\n")[1].split("    steps:")[0];
+  for (const key of publicConfigKeys)
+    assert.ok(
+      envBlock.includes(
+        key + ": ${{ vars." + key + " || secrets." + key + " }}",
+      ),
+    );
+  assert.ok(!envBlock.includes("FIREBASE_SERVICE_ACCOUNT_JSON"));
+  assert.ok(
+    workflow.includes(
+      "credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}",
+    ),
+  );
+  assert.ok(!workflow.includes("vars.FIREBASE_SERVICE_ACCOUNT_JSON"));
 });

@@ -22,10 +22,17 @@ Phase 0/1 public site remains working. The current iteration adds **visual polis
 
 ## Deployment correction requested by owner
 
-- Removed WIF provider/deploy-account variables and OIDC token permission; authentication uses an Actions **Secret**, not a public variable or browser configuration. Secret access is limited to validation/auth steps after build/test/CLI install. No real key has been received, generated, stored or printed by the agent.
+- Removed WIF provider/deploy-account variables and OIDC token permission; authentication uses an Actions **Secret**, not a public variable or browser configuration. Private JSON access is limited to validation/auth steps after build/test/CLI install. No real key has been received, generated, stored or printed by the agent.
 - Private JSON validation checks service-account type, project/email, Google token endpoint and usable RSA key shape without echoing any input. This is not live key/IAM validation. Valid `teknoryn` service-account names are accepted; a dedicated least-privilege deploy account is still strongly recommended.
 - Auth host validation supports this project's default/Hosting domains and syntactically safe custom hostnames. It rejects schemes, paths, wildcards, injection and other projects' managed hosts. Generated Hosting-only config keeps exact Auth CSP origins synchronized; custom hostname/OAuth helper ownership/setup is not automatically verified.
 - Updated all active setup docs to describe the JSON-secret path and rotation risks; keyless WIF is no longer described as active. Database rules and static Next.js architecture are unchanged.
+
+## Public config lookup correction
+
+- Checked run `46293408223`: GitHub reports failure in **Validate public build config and deployment identifiers**, before Firebase authentication/deploy. PR #3 is merged. Environment metadata listing is blocked by integration permissions; the log-download host is inaccessible here. Exact saved variable/secret names and values were not verified.
+- Screenshot shows 11 environment secrets, not the contents/presence of the expected Variables. Updated only the seven explicit public config mappings to `vars.NAME || secrets.NAME`. A nonempty Variable wins; same-name Secrets are a compatibility fallback, not private browser configuration.
+- Added name-only `set/not set` public-config diagnostics and rejection of misplaced private JSON/key material before the workflow build. Private deploy JSON stays step-scoped, Secret-only. Missing required config still fails closed.
+- Unit regression checks cover the fallback whitelist/private-key isolation and sanitized presence diagnostics. No remote settings, secret values, IAM or live deployment were changed.
 
 ## Retained Phase 2 functionality implemented
 
@@ -47,7 +54,7 @@ Phase 0/1 public site remains working. The current iteration adds **visual polis
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Production static build          | Pass with local browser identifiers and separately with the CI's explicit test-only identifiers                                                                                                                              |
 | Static export checks             | 44 HTML documents, 1,866 local references (1,864 in CI-fixture build); one H1/title/description, no hidden streamed segments, private-route noindex                                                                          |
-| Unit tests                       | 25 pass: Hosting deployment/Auth-CSP/private-JSON guards, config validation, claim strictness, safe auth error mapping, template escaping, plus retained brief/storage/SEO tests                                             |
+| Unit tests                       | 27 pass: Hosting deployment/Auth-CSP/private-JSON guards, config validation, claim strictness, safe auth error mapping, template escaping, plus retained brief/storage/SEO tests                                             |
 | Browser tests                    | 19 pass against production static preview: 12 public/brief/motion/artwork checks + 7 explicit Firebase network-fixture checks                                                                                                |
 | Auth fixture coverage            | Signup, verification request, profile update, sign-out, invalid signin, reset, reset-quota failure, partial signup/email failure, standard-user admin denial, strict admin claim recognition, mobile/automated accessibility |
 | Accessibility/visual checks      | Automated axe A/AA-tagged checks pass on tested public/account layouts; desktop 1440px and mobile 390px homepage/craft and retained signin screenshots reviewed; motion and mobile artwork checks pass                       |
