@@ -71,6 +71,7 @@ export function Header() {
         >
           {[
             ...links,
+            ["AI Help", "/ai-help/"],
             ["Client Portal", "/portal"],
             ["Start a Project", "/start-project"],
           ].map(([label, url]) => (

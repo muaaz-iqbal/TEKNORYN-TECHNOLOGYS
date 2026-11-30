@@ -49,6 +49,7 @@ export function Footer() {
         <div>
           <h3>Good to know</h3>
           <Link href="/faq">FAQs</Link>
+          <Link href="/ai-help/">AI Help & planning</Link>
           <Link href="/policies/privacy">Privacy Policy</Link>
           <Link href="/policies/terms">Terms of Service</Link>
           <Link href="/policies">All Policies</Link>

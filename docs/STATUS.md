@@ -2,6 +2,16 @@
 
 Updated 2026-11-29. Branch: `arena/56907ca2-teknoryn-technologys`.
 
+## Studio 0.2 upgrade — current branch
+
+New **10 distinct original banner artworks** (20 responsive WebP variants, under 340 KiB combined), interactive ten-direction Possibility Studio, service/public banners, AI Help feature section and pause/reduced-motion/no-JS/mobile coverage. Package 0.2.0, same approved brand. Optional real `firebase/ai` + Gemini Developer backend adapter with text-only input, consent, app sign-in gate, App Check token requirement, bounded context/output and cancellation. **Live inference is OFF by default**; no provider/model/enforcement/quota/free-tier or real answer is claimed. Written planning guides do not use a model. Genkit/autonomous agent runtimes are not implemented/deployed. [Details, limits and activation](STUDIO-AI-RELEASE.md).
+
+Latest local checks: **41 unit/contract tests, 24 Chromium tests, lint/typecheck/build**, 45 HTML / 1,965 references. Browser AI coverage is default-off/guides/no-request, not enabled production inference. Current-head CI must still complete before release.
+
+Credential cleanup: a renamed tracked upstream env file was removed from the current index, blank `.env.example` restored, private values never echoed/copied. If values were real, owner must revoke/rotate and audit; Git history is not erased. No key rotation claimed. See SECURITY.md.
+
+Readonly owner lookup succeeded in workflow run **46406466335**: the supplied UID matches the expected enabled verified-email account. No role change. Production environment now has a required owner reviewer and protected-branch deployment policy (rechecked); prior HTTP403 setting-write failure did not change it—the owner configured it. Production rules/index/admin/new-site changes remain separate explicit approved workflows.
+
 ## Current release: real enquiries, private text chat and owner workflow
 
 Code is implemented for verified-account enquiry transmission, an owner/admin private inbox, append-only text chat, admin status changes, strict rate-limited Firestore rules, and a protected manual owner-admin workflow. **The new enquiry rules, cloud index and real owner claim have not been deployed/granted by the agent.** Previous public Hosting publish step succeeded in [run 46294465124](https://github.com/muaaz-iqbal/TEKNORYN-TECHNOLOGYS/actions/runs/46294465124); that does not establish this new release is live.
@@ -42,7 +52,7 @@ The minimal local sandbox has no Java/emulator download access; real rules tests
 
 ## Still not implemented / not enabled
 
-Private attachments/scanning/download backend, project group/milestone management, RTDB presence/typing, payment/quote/invoice verification, operational CMS, AI flows, community, automated welcome/chat emails, monitoring/retention/export automation and legal certification. No fake prices, banking, records, client proof, delivery guarantees or fully-complete-company claim. Legal copy remains review-required.
+Private attachments/scanning/download backend, project group/milestone management, RTDB presence/typing, payment/quote/invoice verification, operational CMS, Genkit/autonomous AI agents, community, automated welcome/chat emails, monitoring/retention/export automation and legal certification. No fake prices, banking, records, client proof, delivery guarantees or fully-complete-company claim. Legal copy remains review-required.
 
 Existing RTDB rules stay deny-all. Unknown Firestore collections including mail, roles, projects and auditLogs deny browser access—even for app admins. Trusted Admin SDK audit writes bypass client rules and still require IAM. Cooldowns are not complete anti-bot/rate protection; monitor Spark quotas and review App Check before enforcement. No paid service, extension, Cloud Storage, SQL instance, trial or billing upgrade was initiated.
 

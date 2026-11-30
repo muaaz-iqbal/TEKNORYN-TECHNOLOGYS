@@ -6,7 +6,9 @@ import {
   browserSessionPersistence,
   type Auth,
 } from "firebase/auth";
+import type { AppCheck } from "firebase/app-check";
 import { webConfig } from "./config";
+let appCheck: AppCheck | undefined;
 let authPromise: Promise<Auth> | undefined;
 /** Called only by account routes in a browser. No Analytics or Storage initialization. */
 export function getClientAuth(): Promise<Auth> {
@@ -23,7 +25,7 @@ export function getClientAuth(): Promise<Auth> {
       if (siteKey) {
         const { initializeAppCheck, ReCaptchaEnterpriseProvider } =
           await import("firebase/app-check");
-        initializeAppCheck(app, {
+        appCheck ||= initializeAppCheck(app, {
           provider: new ReCaptchaEnterpriseProvider(siteKey),
           isTokenAutoRefreshEnabled: true,
         });
@@ -39,4 +41,11 @@ export function getClientAuth(): Promise<Auth> {
     });
   }
   return authPromise;
+}
+
+/** App Check is shared with Auth/AI; never initialize a second instance or use a debug token. */
+export async function getClientAppCheck(): Promise<AppCheck> {
+  await getClientAuth();
+  if (!appCheck) throw new Error("App Check is not configured.");
+  return appCheck;
 }

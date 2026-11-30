@@ -11,6 +11,8 @@ export const publicConfigKeys = [
   "NEXT_PUBLIC_FIREBASE_APP_ID",
   "NEXT_PUBLIC_BUSINESS_EMAIL",
   "NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY",
+  "NEXT_PUBLIC_FIREBASE_AI_ENABLED",
+  "NEXT_PUBLIC_FIREBASE_AI_MODEL",
 ];
 export function publicConfigPresence(env) {
   return publicConfigKeys
@@ -81,6 +83,24 @@ export function hostingConfigErrors(env) {
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(env.NEXT_PUBLIC_BUSINESS_EMAIL)
   )
     errors.push("Invalid NEXT_PUBLIC_BUSINESS_EMAIL");
+  if (
+    env.NEXT_PUBLIC_FIREBASE_AI_ENABLED &&
+    !["false", "true"].includes(env.NEXT_PUBLIC_FIREBASE_AI_ENABLED)
+  )
+    errors.push("NEXT_PUBLIC_FIREBASE_AI_ENABLED must be true or false");
+  if (
+    env.NEXT_PUBLIC_FIREBASE_AI_ENABLED === "true" &&
+    (!env.NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY ||
+      !/^gemini-[a-z0-9][a-z0-9.-]{2,70}$/.test(
+        env.NEXT_PUBLIC_FIREBASE_AI_MODEL || "",
+      ) ||
+      /live|image|audio|tts|vision|preview|experimental|latest/.test(
+        env.NEXT_PUBLIC_FIREBASE_AI_MODEL || "",
+      ))
+  )
+    errors.push(
+      "Enabled AI requires App Check and an explicit supported stable text model; review provider, quotas and privacy before launch",
+    );
   if (env.GITHUB_ACTIONS === "true" && env.GITHUB_REF !== "refs/heads/main")
     errors.push("Only main may deploy production");
   return errors;

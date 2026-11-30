@@ -11,3 +11,6 @@ test-results/
 gha-creds-*.json
 # Local/CI generated Hosting config (contains no credentials)
 .firebase-hosting.generated.json
+
+# Temporary original generations/test scratch; publish only optimized reviewed assets
+.arena/

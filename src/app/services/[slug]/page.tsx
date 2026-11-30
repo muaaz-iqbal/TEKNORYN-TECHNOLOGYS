@@ -1,3 +1,4 @@
+import { serviceBanner } from "@/lib/banners";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight, Info } from "lucide-react";
@@ -79,6 +80,7 @@ export default async function Service({
         />
       )}
       <PageHeading
+        art={serviceBanner(s.slug)}
         label="OUR SERVICES"
         title={s.title}
         description={s.description}
