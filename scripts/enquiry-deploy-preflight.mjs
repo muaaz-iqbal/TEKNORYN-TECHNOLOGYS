@@ -2,6 +2,8 @@
 import { initializeApp, applicationDefault } from "firebase-admin/app";
 import { getFirestore, FieldValue } from "firebase-admin/firestore";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { assertKnownRulesSource } from "./rules-release-policy.mjs";
 async function main() {
   const credential = applicationDefault();
   initializeApp({ projectId: "teknoryn", credential });
@@ -27,6 +29,13 @@ async function main() {
         `https://firebaserules.googleapis.com/v1/${release.rulesetName}`,
       )
     : null;
+  assertKnownRulesSource(
+    rules?.source || null,
+    readFileSync(
+      new URL("../firebase/firestore.rules", import.meta.url),
+      "utf8",
+    ),
+  );
   // Protected rollback source, not a public artifact/log. Fail if backup cannot be stored.
   await getFirestore()
     .collection("auditLogs")
@@ -47,7 +56,7 @@ async function main() {
 }
 main().catch(() => {
   console.error(
-    "Enquiry deployment preflight refused. Confirm an EXISTING native (default) Firestore database, rules read/deploy IAM and protected audit write access. Back up/review unrelated collections before approving replacement rules. No success is assumed; no billing upgrade or database creation attempted.",
+    "Enquiry deployment preflight refused. Confirm an EXISTING native (default) Firestore database, rules read/deploy IAM and protected audit write access. Unrecognized existing rules are NOT overwritten: reconcile/review them independently before release. No success is assumed; no billing upgrade or database creation attempted.",
   );
   process.exitCode = 1;
 });

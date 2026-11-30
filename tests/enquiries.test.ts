@@ -1,3 +1,4 @@
+import { assertKnownRulesSource } from "../scripts/rules-release-policy.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -56,4 +57,32 @@ test("admin grant requires matching verified enabled identity; revoke preserves 
     ),
     true,
   );
+});
+
+test("rules release refuses unknown production rules before any mutation", () => {
+  const intended =
+    "rules_version = '2'; service cloud.firestore { match /databases/{database}/documents { match /enquiries/{id} { allow read: if false; } } }";
+  assert.doesNotThrow(() => assertKnownRulesSource(null, intended));
+  assert.doesNotThrow(() =>
+    assertKnownRulesSource({ files: [{ content: intended }] }, intended),
+  );
+  assert.doesNotThrow(() =>
+    assertKnownRulesSource(
+      {
+        files: [
+          {
+            content:
+              "rules_version = '2'; service cloud.firestore {match /databases/{database}/documents { // baseline\n match /{document=**} {allow read, write: if false;} }}",
+          },
+        ],
+      },
+      intended,
+    ),
+  );
+  for (const source of [
+    { files: [] },
+    { files: [{ content: "allow read, write: if true;" }] },
+    { files: [{ content: intended }, { content: intended }] },
+  ])
+    assert.throws(() => assertKnownRulesSource(source, intended));
 });

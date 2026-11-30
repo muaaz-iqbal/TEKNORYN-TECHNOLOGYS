@@ -97,7 +97,7 @@ TEST_BASE_URL=http://127.0.0.1:3100 npm run test:e2e
 
 The provided runner uses npm-distributed Chromium/runtime libraries for this Linux x64 sandbox, avoiding a separate browser CDN download. Other supported OS/CI environments can install Playwright Chromium and use `npx playwright test` with the same base URL. `CHROMIUM_PATH` overrides the executable. Browser sandbox flags are test-only, not website settings. Serve `out/`; do not use `next start` for this static-export app.
 
-**Current local QA:** 31 unit tests + 21 Chromium browser tests passed, plus build/export, typecheck, lint, formatting and automated accessibility checks. Auth tests use **explicit network fixtures**, not real Firebase users/emails. Twelve real Firestore rules-emulator tests also passed in GitHub CI (isolated `demo-teknoryn`, no production credentials). Live enquiry rules/IAM/index readiness, Google OAuth, email delivery and actual Hosting headers still require production checks. [Full boundary →](docs/STATUS.md)
+**Current local QA:** 32 unit tests + 21 Chromium browser tests passed, plus build/export, typecheck, lint, formatting and automated accessibility checks. Auth tests use **explicit network fixtures**, not real Firebase users/emails. Twelve real Firestore rules-emulator tests also passed in GitHub CI (isolated `demo-teknoryn`, no production credentials). Live enquiry rules/IAM/index readiness, Google OAuth, email delivery and actual Hosting headers still require production checks. [Full boundary →](docs/STATUS.md)
 
 ## Go live without guessing
 

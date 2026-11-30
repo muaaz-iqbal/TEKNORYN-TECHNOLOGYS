@@ -352,9 +352,14 @@ function EnquiryThread({ entry, admin }: { entry: Entry; admin: boolean }) {
               disabled={pending || status === entry.data.status}
               onClick={async () => {
                 if (locked.current) return;
+                if (!navigator.onLine) {
+                  setError("You are offline. Connect before changing status.");
+                  return;
+                }
                 locked.current = true;
                 setPending(true);
                 setError("");
+                setNotice("Waiting for Firebase to confirm the status change.");
                 try {
                   await changeStatus(entry.id, status as EnquiryStatus);
                   setNotice("Firebase confirmed the status change.");
