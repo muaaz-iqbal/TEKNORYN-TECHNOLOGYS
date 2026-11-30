@@ -53,7 +53,7 @@ for (const file of files) {
     links++;
   }
 }
-for (const url of ["admin", "portal", "start-project"])
+for (const url of ["admin", "portal", "start-project", "ai-help"])
   assert.match(
     await readFile(path.join(root, url, "index.html"), "utf8"),
     /name="robots" content="noindex, nofollow"/,

@@ -41,6 +41,12 @@ test("sitemap includes public catalogue and excludes all private workflow routes
     urls.includes("https://teknoryn.web.app/services/website-development/"),
   );
   assert.ok(urls.includes("https://teknoryn.web.app/contact/"));
-  for (const route of ["/portal/", "/admin/", "/start-project/", "/api/"])
+  for (const route of [
+    "/portal/",
+    "/admin/",
+    "/start-project/",
+    "/ai-help/",
+    "/api/",
+  ])
     assert.ok(!urls.some((url) => url.includes(route)));
 });

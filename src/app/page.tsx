@@ -1,3 +1,5 @@
+import { PossibilityStudio } from "@/features/experience/possibility-studio";
+import { BannerArt } from "@/components/banner-art";
 import Link from "next/link";
 import { DecorativeArt } from "@/components/decorative-art";
 import { CraftStudio } from "@/features/experience/craft-studio";
@@ -142,6 +144,7 @@ export default function Home() {
           </span>
         </div>
       </section>
+      <PossibilityStudio />
       <section className="section container services-section">
         <div className="section-top">
           <div>
@@ -332,6 +335,30 @@ export default function Home() {
           <TextLink href="/faq">View all FAQs</TextLink>
         </div>
         <FAQList limit={4} />
+      </section>
+      <section className="container ai-home-banner">
+        <BannerArt name="intelligence" />
+        <div className="ai-home-copy">
+          <Eyebrow>AI HELP · HUMAN JUDGEMENT</Eyebrow>
+          <h2>
+            A clearer idea.
+            <br />
+            <span>A more considered next step.</span>
+          </h2>
+          <p>
+            Explore practical planning guides and the optional AI assistant. No
+            private project access, no autonomous actions, and a person for the
+            important decisions.
+          </p>
+          <Link href="/ai-help/" className="button">
+            Explore AI Help
+            <Sparkles size={16} />
+          </Link>
+          <small>
+            Live AI depends on owner-approved configuration. No model answer is
+            simulated.
+          </small>
+        </div>
       </section>
       <CTA />
     </>

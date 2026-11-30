@@ -15,6 +15,10 @@
 
 > **A real, staged implementation—not pretend completion.** The earlier public site was successfully published through Firebase Hosting. This release adds real verified-account **enquiry submission, owner/admin inbox, private text chat and protected manual admin-role workflow**. These new features require the reviewed Firestore deployment; live production enquiry/admin smoke checks are still separate. Private uploads, payments, AI and automated email remain unavailable. [Simple release steps →](docs/ENQUIRIES-LAUNCH.md)
 
+## Studio 0.2 upgrade
+
+Ten original dimensional banner artworks (20 responsive WebP files, under 340 KiB combined), an interactive Possibility Studio, premium service/public banners, pause/reduced-motion controls and an optional **Firebase AI Logic Help** page. Written planning guides work now; live AI defaults **OFF** pending real provider/model/App Check/quota/privacy validation. No fake AI replies, private-record context or autonomous agent tools. [Release and activation guide →](docs/STUDIO-AI-RELEASE.md)
+
 ## Designed with intention
 
 A responsive website for **TEKNORYN TECHNOLOGIES**, founded by **Muaaz Iqbal**, serving Pakistan and international enquiries. The supplied dimensional T and wordmark stay intact. Navy, electric blue and cyan; considered spacing, useful content and restrained depth—not a wall of glowing effects.
@@ -38,7 +42,7 @@ A responsive website for **TEKNORYN TECHNOLOGIES**, founded by **Muaaz Iqbal**, 
 | Admin inbox      | Verified boolean admin claim, private 25-per-page enquiries, status changes and owner/admin latest-50 text conversation; no self-promotion or fake records                     |
 | Database/storage | Strict enquiry/message ownership/schema/cooldown rules with emulator coverage; RTDB remains denied and private uploads remain unavailable                                      |
 | SEO              | Public pre-rendered pages, sitemap/robots/canonicals for approved origin; private routes noindex; regression coverage excludes private URLs                                    |
-| Payments/AI/mail | Not live; no invented banking, custom-email success or AI calls                                                                                                                |
+| Payments/AI/mail | Payments/custom mail not live. AI Help adapter implemented but live inference OFF by default; no invented banking, email or AI success                                         |
 | Workflows        | Manual protected Hosting + optional tested enquiry rules/index creation; separate manual verify/grant/revoke owner-admin action using existing JSON secret                     |
 
 Legal pages are **review-required drafts**, not legal advice. Community and analytics stay off.
@@ -97,7 +101,7 @@ TEST_BASE_URL=http://127.0.0.1:3100 npm run test:e2e
 
 The provided runner uses npm-distributed Chromium/runtime libraries for this Linux x64 sandbox, avoiding a separate browser CDN download. Other supported OS/CI environments can install Playwright Chromium and use `npx playwright test` with the same base URL. `CHROMIUM_PATH` overrides the executable. Browser sandbox flags are test-only, not website settings. Serve `out/`; do not use `next start` for this static-export app.
 
-**Current local QA:** 32 unit tests + 21 Chromium browser tests passed, plus build/export, typecheck, lint, formatting and automated accessibility checks. Auth tests use **explicit network fixtures**, not real Firebase users/emails. Twelve real Firestore rules-emulator tests also passed in GitHub CI (isolated `demo-teknoryn`, no production credentials). Live enquiry rules/IAM/index readiness, Google OAuth, email delivery and actual Hosting headers still require production checks. [Full boundary →](docs/STATUS.md)
+**Current local QA:** 41 unit tests + 24 Chromium browser tests passed, plus build/export, typecheck, lint, formatting and automated accessibility checks. Auth tests use **explicit network fixtures**, not real Firebase users/emails. Twelve real Firestore rules-emulator tests also passed in GitHub CI (isolated `demo-teknoryn`, no production credentials). Live enquiry rules/IAM/index readiness, Google OAuth, email delivery and actual Hosting headers still require production checks. [Full boundary →](docs/STATUS.md)
 
 ## Go live without guessing
 

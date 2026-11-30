@@ -41,7 +41,7 @@ export function MotionExperience({ children }: { children: ReactNode }) {
     </MotionContext.Provider>
   );
 }
-export function MotionToggle() {
+export function MotionToggle({ scope }: { scope?: "page" }) {
   const motion = useContext(MotionContext);
   if (!motion) return null;
   const Icon = motion.reduced ? Accessibility : motion.paused ? Play : Pause;
@@ -53,11 +53,12 @@ export function MotionToggle() {
       disabled={motion.reduced}
       aria-pressed={motion.paused}
       aria-label={
-        motion.reduced
+        (scope ? "Page motion: " : "") +
+        (motion.reduced
           ? "Decorative animations disabled by your reduced-motion preference"
           : motion.paused
             ? "Play decorative animations"
-            : "Pause decorative animations"
+            : "Pause decorative animations")
       }
     >
       <Icon size={12} />

@@ -379,6 +379,10 @@ export const policies = [
         "Project conversations, files, invoices, and account information must not be published. Public case studies require separate permission.",
       ],
       [
+        "Optional AI Help",
+        "Written planning guides do not contact an AI model. If live AI is owner-enabled, you must explicitly consent before asking; your question and limited recent AI turns are processed by Google/Firebase under applicable provider terms. This assistant cannot read private project records or take actions. The app keeps its transcript in page memory only, not its database or localStorage. Clearing this page does not delete provider-held records. Keep confidential and personal information out of prompts.",
+      ],
+      [
         "Your requests",
         "Contact mezanora.market@gmail.com for access, correction, export or deletion requests. Clearing a browser draft does not delete a submitted Firestore enquiry or message. Deletion/export requests require identity verification and owner handling; no automatic retention/deletion service is promised. Some records may need legal retention.",
       ],
@@ -490,7 +494,7 @@ export const policies = [
       ],
       [
         "Client data and consent",
-        "Before private information is sent to a provider, agree the purpose, data involved, provider, retention, and suitable permissions. No live AI provider is connected in this build.",
+        "Before private information is sent to a provider, agree the purpose, data involved, provider, retention, and suitable permissions. The optional AI Help integration uses Firebase AI Logic with the Gemini Developer API only after owner activation and explicit prompt consent. It is off by default. Only the typed question and up to six recent conversation messages are sent; no private enquiry, chat, account profile or files are automatically included. Do not send private information or secrets. The app does not save these transcripts, but the provider’s applicable processing and retention terms still apply; clearing the page does not erase provider records. AI answers are not binding prices, project acceptance or professional advice.",
       ],
     ],
   },

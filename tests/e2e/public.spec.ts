@@ -199,7 +199,8 @@ test("public content is available without JavaScript", async ({ browser }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Real possibilities.",
   );
-  await expect(page.locator(".motion-toggle")).toBeHidden();
+  for (const toggle of await page.locator(".motion-toggle").all())
+    await expect(toggle).toBeHidden();
   expect(
     await page
       .locator(".hero-art img")
@@ -255,7 +256,7 @@ test("design principles are interactive and decorative motion can be paused", as
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
-  const pause = page.getByRole("button", {
+  const pause = page.locator(".hero").getByRole("button", {
     name: "Pause decorative animations",
     exact: true,
   });
@@ -266,7 +267,7 @@ test("design principles are interactive and decorative motion can be paused", as
     "paused",
   );
   await expect(
-    page.getByRole("button", {
+    page.locator(".hero").getByRole("button", {
       name: "Play decorative animations",
       exact: true,
     }),
@@ -289,6 +290,7 @@ test("design principles are interactive and decorative motion can be paused", as
     "The small details are the work.",
   );
   await page
+    .locator(".hero")
     .getByRole("button", { name: "Play decorative animations", exact: true })
     .click();
   await expect(page.locator(".experience-shell")).toHaveAttribute(
@@ -302,7 +304,7 @@ test("system reduced-motion preference overrides animation, including live chang
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const control = page.getByRole("button", {
+  const control = page.locator(".hero").getByRole("button", {
     name: "Decorative animations disabled by your reduced-motion preference",
   });
   await expect(control).toBeDisabled();
@@ -317,7 +319,7 @@ test("system reduced-motion preference overrides animation, including live chang
   ).toBe("none");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(
-    page.getByRole("button", {
+    page.locator(".hero").getByRole("button", {
       name: "Pause decorative animations",
       exact: true,
     }),
@@ -392,4 +394,132 @@ test("confirmed contact and secure-submit gate replace the old unavailable notic
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
     .analyze();
   expect(scan.violations, JSON.stringify(scan.violations, null, 2)).toEqual([]);
+});
+
+test("ten-direction art studio is interactive and never auto-advances", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const studio = page.locator(".possibility-studio");
+  await expect(
+    studio.getByRole("heading", { name: "A sharper digital presence." }),
+  ).toBeVisible();
+  const chips = studio
+    .getByRole("group", { name: "Choose a direction" })
+    .getByRole("button");
+  await expect(chips).toHaveCount(10);
+  for (let index = 0; index < 10; index++) {
+    await chips.nth(index).click();
+    await expect(chips.nth(index)).toHaveAttribute("aria-pressed", "true");
+    const image = studio.locator(".banner-art img");
+    await expect(image).toBeVisible();
+    await expect(image).toHaveJSProperty("complete", true);
+    expect(
+      await image.evaluate((img: HTMLImageElement) => img.naturalWidth),
+    ).toBeGreaterThan(0);
+  }
+  await studio.getByRole("button", { name: "Next direction" }).click();
+  await expect(chips.first()).toHaveAttribute("aria-pressed", "true");
+  await studio.getByRole("button", { name: "Previous direction" }).click();
+  await expect(chips.last()).toHaveAttribute("aria-pressed", "true");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(
+    await studio
+      .locator(".banner-art img")
+      .evaluate((el) => getComputedStyle(el).animationName),
+  ).toBe("none");
+});
+
+test("AI Help gates requests, written guides work, and no model request is sent without verified consent", async ({
+  page,
+}) => {
+  const modelRequests: string[] = [];
+  // Explicit gate-only fixture: no production account, attestation or model request.
+  for (const url of [
+    "https://identitytoolkit.googleapis.com/**",
+    "https://securetoken.googleapis.com/**",
+    "https://firebaseappcheck.googleapis.com/**",
+    "https://content-firebaseappcheck.googleapis.com/**",
+    "https://www.google.com/recaptcha/**",
+    "https://www.gstatic.com/recaptcha/**",
+  ])
+    await page.route(url, (route) => route.abort());
+  await page.route("https://firebasevertexai.googleapis.com/**", (route) => {
+    modelRequests.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto("/ai-help/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Good questions. Better beginnings.",
+  );
+  if (process.env.NEXT_PUBLIC_FIREBASE_AI_ENABLED === "true") {
+    await expect(
+      page.getByText("AI configured · not a human", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Ask AI", exact: true }),
+    ).toBeDisabled();
+    await page
+      .getByLabel("Your planning question", { exact: true })
+      .fill("Help me plan a simple website.");
+    await page.locator(".ai-composer input[type=checkbox]").check();
+    await expect(
+      page.getByRole("button", { name: "Ask AI", exact: true }),
+    ).toBeDisabled();
+  } else {
+    await expect(page.getByText("Live AI off", { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Ask AI", exact: true }),
+    ).toHaveCount(0);
+  }
+  await page
+    .getByRole("button", { name: "Explore useful AI", exact: true })
+    .click();
+  await expect(page.locator(".ai-guide-detail")).toContainText(
+    "public or synthetic examples",
+  );
+  await page
+    .getByRole("button", { name: "Keep the scope manageable", exact: true })
+    .click();
+  await expect(page.locator(".ai-guide-detail")).toContainText(
+    "written PKR or USD proposal",
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/,
+  );
+  expect(await page.locator("input[type=file]").count()).toBe(0);
+  expect(modelRequests).toEqual([]);
+  for (const width of [360, 390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    ).toBe(true);
+    const scan = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(scan.violations, JSON.stringify(scan.violations, null, 2)).toEqual(
+      [],
+    );
+  }
+});
+
+test("service banner loads responsively and its motion can be paused", async ({
+  page,
+}) => {
+  await page.goto("/services/api-integrations/");
+  const img = page.locator(".heading-banner img");
+  await expect(img).toBeVisible();
+  await expect(img).toHaveJSProperty("complete", true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await img.evaluate((el) => getComputedStyle(el).animationName)).toBe(
+    "none",
+  );
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expect(img).toHaveJSProperty("complete", true);
+  expect(await img.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain(
+    "-small.webp",
+  );
 });

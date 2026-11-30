@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { MotionToggle } from "@/features/experience/motion";
+import { BannerArt } from "./banner-art";
+import type { BannerId } from "@/lib/banners";
 import { DecorativeArt } from "./decorative-art";
 import {
   ArrowUpRight,
@@ -70,18 +73,33 @@ export function PageHeading({
   label,
   title,
   description,
+  art,
 }: {
   label: string;
   title: string;
   description: string;
+  art?: BannerId;
 }) {
   return (
-    <div className="page-heading">
-      <DecorativeArt name="vision-ribbon" className="heading-art" />
+    <div className={`page-heading ${art ? "banner-heading" : ""}`}>
+      {art ? (
+        <>
+          <BannerArt name={art} className="heading-banner" eager />
+          <div className="banner-heading-shade" aria-hidden="true" />
+          <div className="banner-heading-orbit" aria-hidden="true" />
+        </>
+      ) : (
+        <DecorativeArt name="vision-ribbon" className="heading-art" />
+      )}
       <div className="container">
         <Eyebrow>{label}</Eyebrow>
         <h1>{title}</h1>
         <p>{description}</p>
+        {art && (
+          <div className="banner-motion-control">
+            <MotionToggle scope="page" />
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { pageBanners } from "@/lib/banners";
 import { businessEmail } from "@/lib/enquiries";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -113,7 +114,7 @@ export default async function PublicPage({
   if (!info) notFound();
   return (
     <>
-      <PageHeading {...info} />
+      <PageHeading {...info} art={pageBanners[page]} />
       <div className="container page-content">
         {page === "services" && (
           <>
