@@ -1,10 +1,11 @@
+import { AuthProvider } from "@/features/account/auth-provider";
 import { Suspense } from "react";
 import { PageHeading } from "@/components/ui";
 import { IntakeForm } from "@/components/intake-form";
 import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "Start a Project — Brief Builder",
-  "Organize your project idea, goals, budget, and contact details into a private local brief. Live submission is not configured.",
+  "Prepare a project brief and submit it securely with a verified account. Follow up in your private enquiry conversation.",
   "/start-project",
   true,
 );
@@ -24,7 +25,9 @@ export default function StartProject() {
             </div>
           }
         >
-          <IntakeForm />
+          <AuthProvider>
+            <IntakeForm />
+          </AuthProvider>
         </Suspense>
       </div>
     </>

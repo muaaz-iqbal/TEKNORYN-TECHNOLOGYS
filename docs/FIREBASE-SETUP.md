@@ -2,18 +2,18 @@
 
 Updated 2026-11-29. Project ID supplied by founder: **`teknoryn`**.
 
-**New walkthroughs:** [Owner launch + JSON-secret GitHub Hosting workflow](DEPLOYMENT.md) · [Find/verify UID + trusted admin setup](OWNER-UID.md). These include exact environment variables, manual release gates, ADC, dry-run/grant/revoke, and partial-failure handling. No remote setup has been performed.
+**New walkthroughs:** [Owner launch + JSON-secret GitHub Hosting workflow](DEPLOYMENT.md) · [Find/verify UID + trusted admin setup](OWNER-UID.md). These include exact environment variables, manual release gates, ADC, dry-run/grant/revoke, and partial-failure handling. Prior public Hosting deployment succeeded; the new enquiry/admin release has its own live gate. See [ENQUIRIES-LAUNCH.md](ENQUIRIES-LAUNCH.md).
 
 ## Ab code mein kya connected hai?
 
 - Next.js `output: "export"` → `out/` → **Firebase Hosting** (not App Hosting).
 - `/portal/`: real Firebase email/password signup/signin, Google popup signin, verification request/refresh, password reset, session-only persistence, display-name update, sign-out.
 - Signup ke baad branded **in-app welcome**. Yeh welcome email bhejne ka claim nahi karta.
-- `/admin/`: verified email + strict `admin: true` custom claim recognition. No first-user-admin or email-address shortcut. Operational admin CRUD is not built yet.
+- `/admin/`: verified email + strict `admin: true` custom claim recognition. No first-user-admin or email-address shortcut. The new enquiry inbox/status/chat implementation is rule-protected after its database deployment; unrelated CRUD is not built.
 - Firebase browser IDs supplied for this session are in ignored `.env.local`; `.env.example` stays blank. Re-enter web configuration in any new build environment. The browser web API key is a public app identifier, **not** a server credential and **not** authorization. Database rules/custom claims remain essential.
 - No `getAnalytics`, measurement collection, Storage SDK, AI request, SMTP send, Functions deployment, SQL instance, or Extension installation is triggered by this app.
 
-**Live console state, current plan, production email delivery and Google OAuth are not verified from this sandbox.** Standard Firebase CLI/ADC credential files were not present. Web configuration does not grant deployment/admin access. No deployment or role grant was performed.
+**Live console state, current plan, production email delivery and Google OAuth are not verified from this sandbox.** Standard Firebase CLI/ADC credential files were not present. Web configuration does not grant deployment/admin access. A prior public Hosting publish step succeeded; the agent has not performed the new enquiry deployment or a real role grant.
 
 ## 1. Firebase Console — pehle yeh karein
 
@@ -41,21 +41,13 @@ Authentication → Templates:
 
 Official [Auth email limits](https://firebase.google.com/docs/auth/limits) currently list Spark examples of 1,000 address-verification emails/day and 150 password-reset emails/day, with other anti-abuse limits. Recheck immediately before launch. The one-minute resend button cooldown is UX only, not server-side rate limiting.
 
-**Support address needs confirmation:** founder wrote `MEZANORA.MARKET@GMAL.COM`. Is `mezanora.market@gmail.com` intended? Nothing has been silently corrected or published. A support mailbox/Reply-To is not automatically an authorized SMTP From address. Do not put Gmail passwords or app passwords in this frontend or chat.
+**Support address confirmed by the owner:** `mezanora.market@gmail.com` is now the code fallback. A support mailbox/Reply-To is not automatically an authorized SMTP From address. Do not put Gmail passwords or app passwords in this frontend or chat.
 
 ### Firestore / Realtime Database
 
 Do **not** open test-mode rules to “make login work.” Firebase Authentication does not need a Firestore database to create an account. This iteration stores name/email identity in Firebase Auth only.
 
-The repository's database rules continue to **deny all**. No application database read/write/listener is enabled. The schema blueprint is in `DATA-AND-SECURITY.md`.
-
-Before durable project intake/presence:
-
-1. Review whether a database already exists; back up and preserve any real data/rules. Choose required locations deliberately; do not recreate resources casually.
-2. Implement owner/member access policies, immutable fields, separate internal notes and privileged operations, and test them in the emulators.
-3. Supply the actual RTDB URL from the console rather than guessing a region/domain. Typing/presence authorization must not assume RTDB can read Firestore membership.
-4. Deploy tested rules explicitly only after review. Do not deploy the current deny-all baseline over a working live app without understanding the impact.
-5. Keep all private data services unavailable until this security gate passes. No financial/mail/roles collection may accept arbitrary browser writes.
+The current release replaces the earlier Firestore lockdown with strict **enquiry/owner-admin text conversation** rules, including atomic cooldowns and bounded queries. All unrelated client collections and RTDB remain denied. Do not use test mode. See [ENQUIRIES-LAUNCH.md](ENQUIRIES-LAUNCH.md) for the existing native default database, protected backup/index/rules deployment, real-emulator coverage and owner workflow. This does not implement full project group membership or private files.
 
 ## 2. Build configuration
 
@@ -123,12 +115,12 @@ node scripts/admin-claims.mjs --project teknoryn --uid "$VERIFIED_OWNER_UID"
 Explicit grant, only after checking the target UID and obtaining founder approval:
 
 ```sh
-node scripts/admin-claims.mjs --project teknoryn --uid "$VERIFIED_OWNER_UID" --apply --confirm-uid "$VERIFIED_OWNER_UID"
+node scripts/admin-claims.mjs --project teknoryn --uid "$VERIFIED_OWNER_UID" --expected-email "$VERIFIED_OWNER_EMAIL" --apply --confirm-uid "$VERIFIED_OWNER_UID"
 ```
 
-Revoke with the same command plus `--revoke`. The script preserves unrelated claims, requires an enabled verified account for grant, attempts token revocation and an audit record, and exits nonzero if follow-up steps fail. A claim change is not rolled back automatically if auditing fails: review the account immediately and record the change in a protected audit log. Existing project owner credentials—not a signup field—are the authority. The audit actor label is `trusted-owner-bootstrap` with `local-adc` source; retain the actual operator/approval in your protected owner change record/Cloud audit trail.
+Revoke with the same command plus `--revoke`. The script preserves unrelated claims, requires an enabled verified account for grant, attempts token revocation and an audit record, and exits nonzero if follow-up steps fail. A claim change is not rolled back automatically if auditing fails: review the account immediately and record the change in a protected audit log. Existing project owner credentials—not a signup field—are the authority. A protected audit request is required before Auth mutation; the actor/run are recorded from the protected workflow or trusted local owner. Post-mutation failures remain explicit.
 
-The script has not been applied to a real user. UID is not supplied. User must sign in again after role changes. The client recognizing a claim is not a server-side permission grant: all future database/backend actions must independently enforce verified claims and least privilege. Operational admin CRUD is still unavailable.
+The script has not been applied to a real user. A UID was supplied in the conversation; verify its email match live rather than hardcoding it into public authorization. User must sign in again after role changes. The client recognizing a claim is not a server-side permission grant: all future database/backend actions must independently enforce verified claims and least privilege. The new protected enquiry inbox/status/chat is available after database deployment; unrelated admin CRUD is not.
 
 ## 5. Welcome and notification emails
 
@@ -147,17 +139,17 @@ The [Trigger Email extension docs](https://firebase.google.com/docs/extensions/o
 
 ## 6. AI Logic, Genkit and SQL — kya enable karna hai?
 
-| Product                                              | Spark-first decision                                                    | Required before enabling                                                                                                                                                                     |
-| ---------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Firebase Hosting static export                       | Use this for the frontend                                               | Console permissions, approved launch, correct build, quota review                                                                                                                            |
-| Firebase Authentication                              | Implemented, console setup required                                     | Google/email providers, authorized hosts, real email/OAuth smoke checks                                                                                                                      |
-| Firestore / RTDB                                     | Keep intended durable/transient architecture; current client access OFF | Real resources/locations, membership design, rules and emulator tests, limits                                                                                                                |
-| Firebase AI Logic                                    | OFF; optional Gemini Developer API free-tier path exists                | Owner enables provider in console, current model/free-tier eligibility, App Check, quotas, privacy/consent, model evaluations and spend controls; no private documents without permission    |
-| Genkit                                               | OFF; toolkit, not a free hosted server                                  | Secure separate runtime for privileged flows/model secrets, authorization, budgets/evaluations; local tools do not make Hosting run backend code                                             |
-| SQL Connect / former Data Connect documentation path | OFF; no permanent-free SQL assumption                                   | Current docs describe a limited 90-day Spark trial, then archive/access loss without Blaze and later deletion; approve data migration/backup and long-term costs **before** starting a trial |
-| Firebase Extensions                                  | Not installed                                                           | Blaze requirement and current lifecycle/deprecation review; avoid founding new production mail on it                                                                                         |
-| Firebase Cloud Storage                               | Not used                                                                | Blaze required; keep the intended ImgBB/private-HF provider design instead                                                                                                                   |
-| Analytics                                            | OFF                                                                     | Founder approval, actual need, consent/privacy review and deliberate implementation; a measurement ID does not constitute consent                                                            |
+| Product                                              | Spark-first decision                                                                                           | Required before enabling                                                                                                                                                                     |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Firebase Hosting static export                       | Use this for the frontend                                                                                      | Console permissions, approved launch, correct build, quota review                                                                                                                            |
+| Firebase Authentication                              | Implemented, console setup required                                                                            | Google/email providers, authorized hosts, real email/OAuth smoke checks                                                                                                                      |
+| Firestore / RTDB                                     | Keep intended durable/transient architecture; new enquiry-only client access after tested deployment; RTDB OFF | Real resources/locations, membership design, rules and emulator tests, limits                                                                                                                |
+| Firebase AI Logic                                    | OFF; optional Gemini Developer API free-tier path exists                                                       | Owner enables provider in console, current model/free-tier eligibility, App Check, quotas, privacy/consent, model evaluations and spend controls; no private documents without permission    |
+| Genkit                                               | OFF; toolkit, not a free hosted server                                                                         | Secure separate runtime for privileged flows/model secrets, authorization, budgets/evaluations; local tools do not make Hosting run backend code                                             |
+| SQL Connect / former Data Connect documentation path | OFF; no permanent-free SQL assumption                                                                          | Current docs describe a limited 90-day Spark trial, then archive/access loss without Blaze and later deletion; approve data migration/backup and long-term costs **before** starting a trial |
+| Firebase Extensions                                  | Not installed                                                                                                  | Blaze requirement and current lifecycle/deprecation review; avoid founding new production mail on it                                                                                         |
+| Firebase Cloud Storage                               | Not used                                                                                                       | Blaze required; keep the intended ImgBB/private-HF provider design instead                                                                                                                   |
+| Analytics                                            | OFF                                                                                                            | Founder approval, actual need, consent/privacy review and deliberate implementation; a measurement ID does not constitute consent                                                            |
 
 Official live docs checked on 2026-11-29:
 
@@ -176,7 +168,7 @@ Official live docs checked on 2026-11-29:
 - [ ] Supply/verify real owner UID; apply admin claim only from trusted environment.
 - [ ] Review App Check setup, web key API restrictions and current plan without upgrading.
 - [ ] Finish legal/public service approval before opening commercial intake.
-- [ ] Implement/test Firestore membership and RTDB rules before enabling durable client data.
+- [ ] Follow ENQUIRIES-LAUNCH.md for tested enquiry-only Firestore deployment; full project membership/RTDB remains a later gate.
 - [ ] Deploy Hosting from an authenticated owner machine, then validate real headers, links and SEO.
 
-Browser tests in this repository use explicit intercepted Firebase responses to exercise the **real browser SDK + UI** without creating production users or sending emails. These are not successful live-provider, OAuth, deliverability, Firestore/RTDB emulator, or backend authorization tests. No Java runtime is installed in this sandbox, so database emulator/rules tests have not been run and database access remains deny-all.
+Browser tests in this repository use explicit intercepted Firebase responses to exercise the **real browser SDK + UI** without creating production users or sending emails. These are not successful live-provider, OAuth, deliverability, Firestore/RTDB emulator, or backend authorization tests. The local sandbox has no Java runtime, but 12 actual Firestore rules-emulator tests passed on the GitHub runner in run 46403928173 using an isolated demo project. Production enquiry rules still require the explicit release gate; RTDB/unrelated collections remain denied.

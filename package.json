@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "test:export": "node scripts/check-export.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:rules": "node --test tests/rules/*.test.mjs"
   },
   "dependencies": {
     "firebase": "12.10.0",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@firebase/rules-unit-testing": "5.0.2",
     "@playwright/test": "^1.56.0",
     "@sparticuz/chromium": "^158.0.0",
     "@types/node": "^22.0.0",

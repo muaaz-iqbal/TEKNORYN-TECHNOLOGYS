@@ -7,6 +7,10 @@ on:
         description: "Type teknoryn to approve publishing Hosting only"
         required: true
         type: string
+      deploy_enquiries:
+        description: "Deploy tested enquiry rules/indexes too; replaces Firestore rules after a protected backup. Review unrelated collections first."
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -50,6 +54,14 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm audit --audit-level=moderate
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install pinned Hosting and rules CLI before authentication
+        run: npm install --prefix "$RUNNER_TEMP/firebase-cli" --no-audit --no-fund --ignore-scripts firebase-tools@15.37.0
+      - name: Require isolated rules tests before any credentials are created
+        run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" emulators:exec --config firebase/emulators.json --only firestore --project demo-teknoryn --non-interactive "npm run test:rules"'
       - run: npm run build
       - run: npm run test:export
       - name: Test this exact export before credentials are created
@@ -62,8 +74,6 @@ jobs:
           npm run test:e2e
       - name: Prepare Hosting-only config with matching Auth CSP
         run: node scripts/prepare-hosting-config.mjs
-      - name: Install pinned Hosting CLI before authentication
-        run: npm install --prefix "$RUNNER_TEMP/firebase-cli" --no-audit --no-fund --ignore-scripts firebase-tools@15.37.0
       # The private key is deliberately scoped to authentication steps, never the build.
       - name: Validate service-account secret without printing it
         run: node scripts/check-hosting-env.mjs --credentials
@@ -75,5 +85,14 @@ jobs:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           project_id: teknoryn
           create_credentials_file: true
+      - name: Verify existing database and protect rollback rules source
+        if: inputs.deploy_enquiries
+        run: node scripts/enquiry-deploy-preflight.mjs
+      - name: Ensure only the specific enquiry index (never delete existing indexes)
+        if: inputs.deploy_enquiries
+        run: node scripts/ensure-enquiry-index.mjs
+      - name: Deploy only tested Firestore enquiry rules
+        if: inputs.deploy_enquiries
+        run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only firestore:rules --project teknoryn --non-interactive'
       - name: Publish Hosting only (never rules, functions, storage or SQL)
         run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only hosting --project teknoryn --config .firebase-hosting.generated.json --non-interactive'

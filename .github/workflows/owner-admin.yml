@@ -1,0 +1,67 @@
+name: Owner admin access (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Verify identity first, or explicitly grant/revoke an application admin claim"
+        type: choice
+        options: [verify, grant, revoke]
+        default: verify
+        required: true
+      uid:
+        description: "Exact real Firebase Auth UID (never a password or token)"
+        required: true
+        type: string
+      expected_email:
+        description: "Email that must match this UID in Firebase Auth"
+        required: true
+        type: string
+      confirm_uid:
+        description: "For grant/revoke, type the exact same UID again; verify may leave blank"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: owner-admin-change
+  cancel-in-progress: false
+jobs:
+  owner:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: firebase-production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Validate service-account secret structure
+        run: node scripts/check-hosting-env.mjs --credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          project_id: teknoryn
+          create_credentials_file: true
+      - name: Verify UID and email; apply only the explicitly requested operation
+        env:
+          OWNER_OPERATION: ${{ inputs.operation }}
+          OWNER_UID: ${{ inputs.uid }}
+          OWNER_EMAIL: ${{ inputs.expected_email }}
+          OWNER_CONFIRM_UID: ${{ inputs.confirm_uid }}
+        shell: bash
+        run: |
+          args=(--project teknoryn --uid "$OWNER_UID" --expected-email "$OWNER_EMAIL")
+          case "$OWNER_OPERATION" in
+            verify) args+=(--check) ;;
+            grant) args+=(--apply --confirm-uid "$OWNER_CONFIRM_UID") ;;
+            revoke) args+=(--revoke --apply --confirm-uid "$OWNER_CONFIRM_UID") ;;
+            *) echo 'Unsupported owner operation'; exit 1 ;;
+          esac
+          node scripts/admin-claims.mjs "${args[@]}"

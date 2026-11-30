@@ -53,9 +53,9 @@ test("malformed and oversized drafts are rejected", () => {
   ])
     assert.throws(() => parseDraft(value));
 });
-test("download clearly marks the draft as not submitted and creates no reference", () => {
+test("download clearly marks the local copy as not a receipt and creates no reference", () => {
   const data = JSON.parse(briefExport(good));
-  assert.match(data.documentType, /NOT SUBMITTED/);
+  assert.match(data.documentType, /NOT A SUBMISSION RECEIPT/);
   assert.equal(data.referenceId, undefined);
   assert.equal(data.company, "TEKNORYN TECHNOLOGIES");
 });

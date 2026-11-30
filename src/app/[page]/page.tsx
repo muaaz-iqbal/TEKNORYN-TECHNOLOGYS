@@ -1,3 +1,4 @@
+import { businessEmail } from "@/lib/enquiries";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -378,20 +379,10 @@ export default async function PublicPage({
                 Prepare a project brief
               </ButtonLink>
               <div className="contact-options">
-                {process.env.NEXT_PUBLIC_BUSINESS_EMAIL &&
-                /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-                  process.env.NEXT_PUBLIC_BUSINESS_EMAIL,
-                ) ? (
-                  <a href={`mailto:${process.env.NEXT_PUBLIC_BUSINESS_EMAIL}`}>
-                    <Mail size={17} />
-                    {process.env.NEXT_PUBLIC_BUSINESS_EMAIL}
-                  </a>
-                ) : (
-                  <span>
-                    <Mail size={17} /> Official business email awaiting
-                    configuration.
-                  </span>
-                )}
+                <a href={`mailto:${businessEmail}`}>
+                  <Mail size={17} />
+                  {businessEmail}
+                </a>
                 <span>
                   <Globe2 size={17} /> Pakistan + international project
                   enquiries
@@ -402,7 +393,7 @@ export default async function PublicPage({
               </div>
               <p className="contact-response">
                 Response times and a preferred communication channel will be
-                agreed when enquiries are enabled. No immediate-response
+                agreed during your enquiry discussion. No immediate-response
                 guarantee is made.
               </p>
             </div>
@@ -423,9 +414,10 @@ export default async function PublicPage({
               <div className="notice" style={{ marginBottom: 0 }}>
                 <Info size={18} />
                 <p>
-                  Live enquiry delivery is not configured. You can prepare and
-                  download a local brief; it will not be sent to TEKNORYN
-                  automatically.
+                  Prepare and review a brief, then explicitly submit it with
+                  your verified account. Follow up in your portal’s private
+                  conversation. Save/Download do not submit anything; no
+                  automatic email or attachment upload is promised.
                 </p>
               </div>
             </aside>

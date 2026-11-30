@@ -372,7 +372,7 @@ export const policies = [
     sections: [
       [
         "Information and purpose",
-        "Collect only contact details, account identifiers, and project information needed to discuss or deliver a service. The business must finalize its lawful basis, retention schedule, and processor list before launch.",
+        "Account identity is processed by Firebase Authentication. If you explicitly submit a reviewed enquiry, its account UID/email, contact details, project brief, server timestamps, status and subsequent text conversation are stored in Cloud Firestore. Enquiry content is accessible to its verified owner and verified administrators under access rules. Local Save/Download alone do not submit anything. The business must finalize lawful basis, retention and processor terms through legal review.",
       ],
       [
         "Private by default",
@@ -380,7 +380,7 @@ export const policies = [
       ],
       [
         "Your requests",
-        "The official business contact must be configured before launch for access, correction, export, and deletion requests. Some records may need legal retention.",
+        "Contact mezanora.market@gmail.com for access, correction, export or deletion requests. Clearing a browser draft does not delete a submitted Firestore enquiry or message. Deletion/export requests require identity verification and owner handling; no automatic retention/deletion service is promised. Some records may need legal retention.",
       ],
     ],
   },
@@ -408,7 +408,7 @@ export const policies = [
     sections: [
       [
         "Current website",
-        "The public website does not add advertising or analytics trackers. An optional project brief is stored in this browser only after an explicit Save draft action.",
+        "The website does not add advertising or analytics trackers. Save draft optionally stores a brief in localStorage; Download prepares a local file. Explicit secure submission is separate and stores the enquiry in Firestore. Private enquiry/chat listeners use memory-only Firestore caching rather than persistent offline database storage.",
       ],
       [
         "Essential account storage",

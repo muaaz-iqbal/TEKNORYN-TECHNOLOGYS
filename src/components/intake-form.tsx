@@ -23,6 +23,7 @@ import {
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
+import { SubmitBrief } from "@/features/enquiries/submit-brief";
 import { services } from "@/lib/content";
 import {
   emptyBrief,
@@ -126,10 +127,12 @@ export function IntakeForm() {
     const href = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = href;
-    a.download = "teknoryn-project-brief-NOT-SUBMITTED.json";
+    a.download = "teknoryn-project-brief-LOCAL-COPY.json";
     a.click();
     URL.revokeObjectURL(href);
-    announce("Brief download prepared. It has NOT been submitted to TEKNORYN.");
+    announce(
+      "Local file prepared. Downloading does not submit or cancel an enquiry; check your portal for submission status.",
+    );
   }
   function text(
     key: keyof Brief,
@@ -191,10 +194,11 @@ export function IntakeForm() {
       <div className="notice">
         <Info size={20} />
         <p>
-          <strong>Prepare a brief, not a live submission.</strong> Enquiry
-          delivery and private uploads are not configured yet. Your entries stay
-          in this page unless you choose Save draft or Download. No reference ID
-          is issued and nothing is sent to TEKNORYN.
+          <strong>Your next project starts here.</strong> Prepare and review
+          your brief, then choose secure submission with a verified account. A
+          reference is issued only after Firebase confirms storage.
+          Save/Download remain local-only options. Private attachments and
+          automated email delivery are not included.
         </p>
       </div>
       <div className="form-shell">
@@ -449,8 +453,9 @@ export function IntakeForm() {
                       ))}
                     </select>
                     <small>
-                      These details are collected into your local brief, not
-                      transmitted.
+                      These details stay on this page until you explicitly
+                      submit the reviewed brief. Save and Download remain
+                      local-only.
                     </small>
                   </div>
                   <div className="checkbox-field">
@@ -462,8 +467,8 @@ export function IntakeForm() {
                       onChange={(e) => setConsent(e.target.checked)}
                     />
                     <label htmlFor="brief-consent">
-                      I understand this is a local brief only, it has not been
-                      sent, and the{" "}
+                      I understand that preparation/download alone do not send
+                      this brief, and the{" "}
                       <Link className="text-link" href="/policies/privacy">
                         privacy policy is a draft
                       </Link>
@@ -511,13 +516,14 @@ export function IntakeForm() {
                 Your idea, organized.
               </h2>
               <p className="form-subtitle">
-                Local brief · Not submitted · No reference ID
+                Review copy · Submit below, or save/download locally
               </p>
               <div className="notice notice-warning">
                 <Info size={19} />
                 <p>
-                  This is a downloadable draft, not an enquiry confirmation.
-                  Live delivery is unavailable.
+                  Review your details below. Downloading is local only; use
+                  Submit enquiry securely to send the reviewed brief. No
+                  submission is confirmed until Firebase acknowledges it.
                 </p>
               </div>
               <dl>
@@ -549,6 +555,10 @@ export function IntakeForm() {
                   </div>
                 ))}
               </dl>
+              <SubmitBrief
+                brief={brief}
+                valid={consent && validateBrief(brief).length === 0}
+              />
               <div className="review-actions">
                 <button className="button" onClick={download}>
                   <Download size={16} />
@@ -569,7 +579,9 @@ export function IntakeForm() {
                   <Save size={12} />
                   Save local draft
                 </button>
-                <span className="field-error">Live submission unavailable</span>
+                <Link className="text-link" href="/portal/">
+                  View your enquiry inbox →
+                </Link>
               </div>
             </div>
           )}

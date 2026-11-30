@@ -10,6 +10,9 @@ type FixtureOptions = {
   failReset?: boolean;
 };
 async function fixtureFirebase(page: Page, options: FixtureOptions = {}) {
+  await page.route("https://firestore.googleapis.com/**", (route) =>
+    route.abort(),
+  );
   let displayName = "Test Client";
   const uid = "test-fixture-user";
   const email = "fixture@example.com";
@@ -234,9 +237,12 @@ test("verified boolean admin claim is recognized without inventing admin data (f
     page.getByRole("heading", { name: "Administrator identity confirmed." }),
   ).toBeVisible();
   await expect(
-    page.getByText("Operational admin features are not implemented yet", {
-      exact: false,
-    }),
+    page.getByText(
+      "The private enquiry inbox below is protected by Firestore rules",
+      {
+        exact: false,
+      },
+    ),
   ).toBeVisible();
 });
 test("verification failure after account creation keeps the account and reports partial failure (fixtures)", async ({
@@ -337,4 +343,26 @@ test("password reset quota failure does not display an email success (fixtures)"
       .getByRole("status")
       .filter({ hasText: "If an eligible account exists" }),
   ).toHaveCount(0);
+});
+
+test("verified user gets a real inbox connection state, never sample records (fixtures)", async ({
+  page,
+}) => {
+  await fixtureFirebase(page, { verified: true });
+  await page.goto("/portal/");
+  await login(page);
+  await expect(
+    page.getByRole("heading", { name: "From an idea to a conversation." }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Connecting to your private inbox…"),
+  ).toBeVisible();
+  await expect(page.locator(".enquiry-card")).toHaveCount(0);
+  await expect(
+    page.getByText("Enquiry saved in Firebase.", { exact: true }),
+  ).toHaveCount(0);
+  const scan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(scan.violations, JSON.stringify(scan.violations, null, 2)).toEqual([]);
 });

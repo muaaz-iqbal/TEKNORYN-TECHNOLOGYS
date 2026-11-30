@@ -1,3 +1,4 @@
+import { businessEmail } from "@/lib/enquiries";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Globe2 } from "lucide-react";
@@ -36,6 +37,10 @@ export function Footer() {
           <Link href="/about">About TEKNORYN</Link>
           <Link href="/founder">Meet the Founder</Link>
           <Link href="/insights">Insights</Link>
+          <a href={`mailto:${businessEmail}`}>
+            Email TEKNORYN
+            <ArrowUpRight size={12} />
+          </a>
           <Link href="/contact">
             Contact
             <ArrowUpRight size={12} />
