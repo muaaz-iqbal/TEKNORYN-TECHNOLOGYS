@@ -2,7 +2,7 @@
 
 > **Status: prepared, not deployed.** These are owner-run setup instructions, not a claim that IAM, GitHub environments, live providers or billing have been changed. Last reviewed: 29 November 2026.
 
-**Architecture:** Next.js static export → `out/` → Firebase **Hosting**. Browser Firebase Auth is the only connected application service. No App Hosting, SSR, API route, Server Action, paid backend or Next.js image server is required.
+**Architecture:** Next.js static export → `out/` → Firebase **Hosting**. Firebase Auth and the new rule-protected enquiry/chat Firestore integration are browser services. The new enquiry release has its own opt-in database deploy gate. No App Hosting, SSR, API route, Server Action, paid backend or Next.js image server is required.
 
 [README](../README.md) · [Firebase providers, email, AI & SQL](FIREBASE-SETUP.md) · [Detailed owner UID guide](OWNER-UID.md) · [Current status](STATUS.md)
 
@@ -22,8 +22,8 @@
 - [ ] Confirm project `teknoryn`, current Spark plan and available Hosting quotas in the console. Do not accept a billing upgrade to fix an unrelated error.
 - [ ] Confirm the public hostname and legal copy. The default Hosting name must actually be available in this project; do not infer launch from a URL in these instructions.
 - [ ] Follow [Firebase setup §1](FIREBASE-SETUP.md#1-firebase-console--pehle-yeh-karein): enable Email/Password + Google, exact authorized domains, email templates and abuse controls.
-- [ ] Confirm official contact email. The supplied `MEZANORA.MARKET@GMAL.COM` remains unresolved; leave business email blank rather than guessing.
-- [ ] Understand that briefs are local downloads, uploads/chat/projects/payments/AI/custom mail are unavailable, and `/admin/` is an identity gate—not an operational console.
+- [ ] Owner confirmed `mezanora.market@gmail.com`; it is now the default contact. Review any env override.
+- [ ] Understand that local save/download differ from explicit verified enquiry submission; current inbox/text chat requires the new secure database release. Uploads/project milestones/payments/AI/custom mail remain unavailable.
 - [ ] Protect `main` with review and require **Quality checks / quality** where your GitHub plan/settings permit. Do not run unreviewed PR code with deploy permissions.
 
 ## 2 · First deployment from the owner's machine
@@ -76,7 +76,7 @@ Runs on pull requests, pushes to `main`, and manual dispatch. Read-only reposito
 
 ### [Deploy Firebase Hosting (manual)](../.github/workflows/firebase-hosting.yml)
 
-Runs **only when an owner manually dispatches it from `main` and types `teknoryn`**. Uses the `firebase-production` environment. Rebuilds/tests the export, generates Hosting-only configuration with matching Auth CSP, installs the pinned CLI, then authenticates using the **full service-account JSON from a GitHub Actions Secret**. The secret is available only to its validation and authentication steps, not the build or browser. Publishes **Hosting only**. No UID/role updates, databases, AI/email or billing changes. Releases are serialized.
+Runs **only when an owner manually dispatches it from `main` and types `teknoryn`**. Uses the `firebase-production` environment. Rebuilds/tests the export, generates Hosting-only configuration with matching Auth CSP, installs the pinned CLI, then authenticates using the **full service-account JSON from a GitHub Actions Secret**. The secret is available only to its validation and authentication steps, not the build or browser. Publishes **Hosting only**. No automatic UID/role updates, database creation, AI/email or billing changes. Explicit `deploy_enquiries` additionally requires emulator tests, existing native DB and protected prior-rules backup; it creates/waits only for its specific index (never deletes existing indexes), then deploys reviewed Firestore rules before Hosting. Unrelated browser collections remain denied. See [ENQUIRIES-LAUNCH.md](ENQUIRIES-LAUNCH.md). Releases are serialized.
 
 **This replaces the previous WIF workflow at the owner's request.** Remove/ignore `GCP_WORKLOAD_IDENTITY_PROVIDER`, `FIREBASE_DEPLOY_SERVICE_ACCOUNT`, `WIF_PROVIDER` and `DEPLOY_SERVICE_ACCOUNT`; none is required now. There is no `id-token: write` permission. A JSON private key is a long-lived credential with greater leakage/rotation risk than keyless WIF, even though Google access tokens obtained with it are short-lived. The workflow is **not keyless**.
 
@@ -97,7 +97,7 @@ These are instructions for the owner; the agent has **not created a key or chang
 5. On the chosen account → **Keys → Add key → Create new key → JSON**. This creates/downloads a sensitive private key. Follow your organization's security policy; if key creation is prohibited, do not bypass that policy—use an administrator-approved keyless approach instead.
 6. Keep the download outside the checkout in protected owner storage, open it locally and copy the **entire JSON object**, including the outer braces. It should identify `type: service_account`, `project_id: teknoryn`, its `client_email`, and its private key. Do not copy only the private-key field, browser `firebaseConfig`, a filename, or base64.
 
-The format validator accepts a valid `teknoryn` service-account email without forcing the name `github-hosting`. An existing `firebase-adminsdk-…` identity may pass the format check but can have excessive access: **acceptance does not mean least privilege**. Review/narrow its IAM or use the dedicated account above. Do not reuse the deploy identity for application admin-role grants.
+The format validator accepts a valid `teknoryn` service-account email without forcing the name `github-hosting`. An existing `firebase-adminsdk-…` identity may pass the format check but can have excessive access: **acceptance does not mean least privilege**. Review/narrow its IAM or use the dedicated account above. At the owner’s explicit request the separate protected Owner admin access workflow can use the existing secret, only if its identity already has reviewed Auth/audit rights; it does not escalate IAM. Prefer purpose-specific identities for a larger staff setup.
 
 ### Store as an Actions Secret—not a variable
 
@@ -129,7 +129,7 @@ Repository → Settings → Environments → create/select **`firebase-productio
 | `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`       | The web app's exact lowercase **hostname**, normally `teknoryn.firebaseapp.com`; no `https://`, slash, path or port                                            |
 | `NEXT_PUBLIC_FIREBASE_PROJECT_ID`        | `teknoryn`                                                                                                                                                     |
 | `NEXT_PUBLIC_FIREBASE_APP_ID`            | Same Firebase web app's `appId`                                                                                                                                |
-| `NEXT_PUBLIC_BUSINESS_EMAIL`             | Optional; leave unset until confirmed by the owner                                                                                                             |
+| `NEXT_PUBLIC_BUSINESS_EMAIL`             | Optional override of the confirmed `mezanora.market@gmail.com`                                                                                                 |
 | `NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY` | Optional; only after real domain/site registration/testing                                                                                                     |
 
 The public web identifiers and deployment JSON are **different configurations**. The JSON authenticates the CLI; it does not supply the four browser Auth values automatically. No UID, HF/ImgBB token, SMTP password or Gemini secret belongs in public variables. `NEXT_PUBLIC_FIREBASE_DATABASE_URL` remains unused.
@@ -160,7 +160,7 @@ After the reviewed workflows reach `main`:
 
 1. Actions → **Quality checks**: confirm green checks for the release commit.
 2. Actions → **Deploy Firebase Hosting (manual)** → Run workflow → branch `main` → type **`teknoryn`**.
-3. Review the requested `firebase-production` approval and exact commit. Approve only when you intend to publish live content.
+3. For the first enquiry release, tick `deploy_enquiries` only after reviewing existing database/rules impact. Review the requested `firebase-production` approval and exact commit. Approve only when you intend to publish live content.
 4. Watch validation/build/test steps and the final CLI deploy result. A skipped job or passed build is **not deployment success**. Do not print credential files in logs.
 5. Open the URL actually reported by Firebase. Complete the checklist below. Only then mark the release verified.
 
@@ -203,4 +203,4 @@ After the reviewed workflows reach `main`:
 - [Firebase predefined product roles](https://firebase.google.com/docs/projects/iam/roles-predefined-product#hosting)
 - [Firebase CLI GitHub role source](https://github.com/firebase/firebase-tools/blob/main/src/init/features/hosting/github.ts)
 
-No cloud key/IAM change or successful deployment has been performed/verified by the agent. Keep the private key private and rotated; a passed build or JSON check is not deployment success.
+Prior Hosting publish success was verified in run 46294465124; this new enquiry/admin release has not been applied by the agent. No cloud key/IAM/billing change was performed. Keep the private key private and rotated; a passed build or JSON check is not deployment success.

@@ -1,3 +1,4 @@
+import { publicSitemapUrls } from "../src/lib/sitemap";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { siteOrigin, jsonLd, pageMetadata } from "../src/lib/site";
@@ -28,4 +29,18 @@ test("content slugs are unique and safe, concepts disclose their type", () => {
     for (const i of items) assert.match(i.slug, /^[a-z0-9-]+$/);
   }
   for (const p of projects) assert.equal(p.type, "Concept project");
+});
+
+test("sitemap includes public catalogue and excludes all private workflow routes", () => {
+  assert.deepEqual(publicSitemapUrls(undefined), []);
+  const urls = publicSitemapUrls("https://teknoryn.web.app").map(
+    (item) => item.url,
+  );
+  assert.equal(new Set(urls).size, urls.length);
+  assert.ok(
+    urls.includes("https://teknoryn.web.app/services/website-development/"),
+  );
+  assert.ok(urls.includes("https://teknoryn.web.app/contact/"));
+  for (const route of ["/portal/", "/admin/", "/start-project/", "/api/"])
+    assert.ok(!urls.some((url) => url.includes(route)));
 });

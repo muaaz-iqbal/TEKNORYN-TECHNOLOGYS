@@ -89,7 +89,7 @@ test("local brief validates, saves, restores and downloads without submission", 
     .getByRole("button", { name: "Download brief", exact: true })
     .click();
   const download = await event;
-  expect(download.suggestedFilename()).toContain("NOT-SUBMITTED");
+  expect(download.suggestedFilename()).toContain("LOCAL-COPY");
   expect(externalWrites).toEqual([]);
   await page.getByRole("button", { name: "Clear draft & form" }).click();
   expect(
@@ -357,4 +357,39 @@ test("new artwork loads on narrow screens and design controls pass accessibility
     results.violations,
     JSON.stringify(results.violations, null, 2),
   ).toEqual([]);
+});
+
+test("confirmed contact and secure-submit gate replace the old unavailable notice", async ({
+  page,
+}) => {
+  await page.goto("/contact/");
+  await expect(
+    page.getByRole("link", { name: "mezanora.market@gmail.com", exact: true }),
+  ).toHaveAttribute("href", "mailto:mezanora.market@gmail.com");
+  await page.goto("/start-project/");
+  await expect(
+    page.getByText("Prepare a brief, not a live submission."),
+  ).toHaveCount(0);
+  await page
+    .getByLabel("What problem are you trying to solve?")
+    .fill("We need a clear enquiry workflow for our small team.");
+  await page
+    .getByLabel("What would a useful outcome look like?")
+    .fill("A secure conversation with the company.");
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByLabel("Your name").fill("Client");
+  await page.getByLabel("Contact email").fill("client@example.com");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Review brief" }).click();
+  await expect(
+    page.getByRole("link", { name: "Sign in before submitting" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Enquiry saved in Firebase.", { exact: true }),
+  ).toHaveCount(0);
+  const scan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(scan.violations, JSON.stringify(scan.violations, null, 2)).toEqual([]);
 });

@@ -13,7 +13,7 @@
 
 ![Actual TEKNORYN homepage screenshot: original brand, dimensional interface concept, and scoped services](docs/previews/home.webp)
 
-> **An honest foundation, not a pretend finished platform.** Public website + local project brief + real Firebase Auth integration are implemented. Production Hosting, provider/domain verification, durable projects/chat, private uploads, payment operations, AI and custom email delivery are **not live**. [See exactly what is verified →](docs/STATUS.md)
+> **A real, staged implementation—not pretend completion.** The earlier public site was successfully published through Firebase Hosting. This release adds real verified-account **enquiry submission, owner/admin inbox, private text chat and protected manual admin-role workflow**. These new features require the reviewed Firestore deployment; live production enquiry/admin smoke checks are still separate. Private uploads, payments, AI and automated email remain unavailable. [Simple release steps →](docs/ENQUIRIES-LAUNCH.md)
 
 ## Designed with intention
 
@@ -29,17 +29,17 @@ A responsive website for **TEKNORYN TECHNOLOGIES**, founded by **Muaaz Iqbal**, 
 
 ## What works—and what does not
 
-| Area               | Current reality                                                                                                                                                          |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Public website     | Homepage, 13 service detail pages, company/founder/process/contact/FAQ pages, 2 original planning articles, policy drafts                                                |
-| Work gallery       | Search/filter + 3 clearly labelled original **concepts**, not client case studies                                                                                        |
-| Project brief      | Four-step local validation, optional local save/load/clear, explicit PKR/USD, NDA request and **NOT-SUBMITTED** JSON download; nothing is emailed/submitted/uploaded     |
-| Accounts           | Real Firebase email/password + Google popup SDK integration, verification/reset requests, session-only auth, profile name, sign-out; live provider checks still required |
-| Admin identity     | Verified email + trusted boolean `admin: true` claim; no browser self-promotion, fabricated data or operational CRUD                                                     |
-| SEO                | Pre-rendered public HTML (visible without JavaScript), metadata, conditional canonicals/social/schema/sitemap; private routes noindex; no ranking guarantee              |
-| Database/storage   | Firestore/RTDB deny-all baseline; no app data reads/writes; upload adapter deliberately unavailable                                                                      |
-| Payments/AI/mail   | Not live. No invented banking, paid model calls, welcome-email success or payment confirmation                                                                           |
-| Hosting automation | Quality-check YAML + manual main-only service-account JSON-secret Hosting deploy YAML; secret/IAM/environment setup and live verification remain owner actions           |
+| Area             | Current reality                                                                                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Public website   | Homepage, 13 service detail pages, company/founder/process/contact/FAQ pages, 2 original planning articles, policy drafts                                                      |
+| Work gallery     | Search/filter + 3 clearly labelled original **concepts**, not client case studies                                                                                              |
+| Project brief    | Local prepare/save/download plus **explicit verified-account transmission** to Firestore; confirmed reference only after server acknowledgement                                |
+| Accounts         | Real Firebase email/password and Google popup, verify/reset/session persistence/profile/sign-out; owner reports providers enabled, real OAuth/delivery still need smoke checks |
+| Admin inbox      | Verified boolean admin claim, private 25-per-page enquiries, status changes and owner/admin latest-50 text conversation; no self-promotion or fake records                     |
+| Database/storage | Strict enquiry/message ownership/schema/cooldown rules with emulator coverage; RTDB remains denied and private uploads remain unavailable                                      |
+| SEO              | Public pre-rendered pages, sitemap/robots/canonicals for approved origin; private routes noindex; regression coverage excludes private URLs                                    |
+| Payments/AI/mail | Not live; no invented banking, custom-email success or AI calls                                                                                                                |
+| Workflows        | Manual protected Hosting + optional tested enquiry rules/index creation; separate manual verify/grant/revoke owner-admin action using existing JSON secret                     |
 
 Legal pages are **review-required drafts**, not legal advice. Community and analytics stay off.
 
@@ -53,14 +53,14 @@ test -f .env.local || cp .env.example .env.local
 npm run dev
 ```
 
-Open the displayed address. The dev server binds to `0.0.0.0`, supports Arena preview origins, and makes no browser calls to a localhost-only backend. Public pages work without Firebase config. The portal explains when config is missing rather than pretending to authenticate.
+Open the displayed address. The dev server binds to `0.0.0.0`, supports Arena preview origins, and makes no browser calls to a localhost-only backend. Public pages work without Firebase config. Portal/submission explains missing Auth config. Confirmed contact fallback is `mezanora.market@gmail.com`.
 
 ### Configure only what you need
 
 | Variable                                 | Purpose                                                                                                                                              |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`                   | Approved HTTPS production origin, no trailing slash. **Leave blank for preview:** noindex, blocked robots, empty sitemap. Rebuild after changing it. |
-| `NEXT_PUBLIC_BUSINESS_EMAIL`             | Optional owner-confirmed contact. Mailto only—not automated mail delivery. Currently unconfirmed.                                                    |
+| `NEXT_PUBLIC_BUSINESS_EMAIL`             | Optional override of confirmed `mezanora.market@gmail.com`. Mailto only—not automated delivery.                                                      |
 | `NEXT_PUBLIC_FIREBASE_API_KEY`           | Firebase web app's public `apiKey`                                                                                                                   |
 | `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`       | Firebase web app's `authDomain`                                                                                                                      |
 | `NEXT_PUBLIC_FIREBASE_PROJECT_ID`        | Firebase project ID                                                                                                                                  |
@@ -97,7 +97,7 @@ TEST_BASE_URL=http://127.0.0.1:3100 npm run test:e2e
 
 The provided runner uses npm-distributed Chromium/runtime libraries for this Linux x64 sandbox, avoiding a separate browser CDN download. Other supported OS/CI environments can install Playwright Chromium and use `npx playwright test` with the same base URL. `CHROMIUM_PATH` overrides the executable. Browser sandbox flags are test-only, not website settings. Serve `out/`; do not use `next start` for this static-export app.
 
-**Current local QA:** 27 unit tests + 19 Chromium browser tests passed, plus build/export, typecheck, lint, formatting and automated accessibility checks. Auth tests use **explicit network fixtures**, not real Firebase users/emails. Remote rules, live Google OAuth, email delivery, service-account IAM/key validity and actual Hosting headers remain unverified. [Full boundary →](docs/STATUS.md)
+**Current local QA:** 31 unit tests + 21 Chromium browser tests passed, plus build/export, typecheck, lint, formatting and automated accessibility checks. Auth tests use **explicit network fixtures**, not real Firebase users/emails. Twelve real Firestore rules-emulator tests also passed in GitHub CI (isolated `demo-teknoryn`, no production credentials). Live enquiry rules/IAM/index readiness, Google OAuth, email delivery and actual Hosting headers still require production checks. [Full boundary →](docs/STATUS.md)
 
 ## Go live without guessing
 
@@ -106,15 +106,16 @@ The provided runner uses npm-distributed Chromium/runtime libraries for this Lin
 1. **Enable and test Auth:** [Firebase Console/provider/email guide](docs/FIREBASE-SETUP.md).
 2. **Publish a reviewed static release:** [Detailed local + GitHub Hosting guide](docs/DEPLOYMENT.md).
 3. **Find and independently verify your UID:** [Owner/admin walkthrough](docs/OWNER-UID.md).
-4. **Complete real-host smoke checks:** OAuth, verification/reset links, CSP, direct routes and indexing metadata.
-5. Only then consider the next backend phase: membership/rules/emulator tests before durable private data.
+4. **Deploy secure enquiries and use the direct owner workflow:** [Enquiries/admin launch guide](docs/ENQUIRIES-LAUNCH.md).
+5. **Complete real-host smoke checks:** OAuth, verification/reset links, CSP, direct routes and indexing metadata.
+6. Keep uploads/payment/AI and unrelated private collections disabled until their own implementation/security gates pass.
 
 ### Included GitHub workflow YAML
 
-| File                                                                               | Behavior                                                                                                                                                       |
-| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`.github/workflows/ci.yml`](.github/workflows/ci.yml)                             | PR/main/manual quality checks, fake public test identifiers, no deploy/cloud credentials                                                                       |
-| [`.github/workflows/firebase-hosting.yml`](.github/workflows/firebase-hosting.yml) | **Manual**, `main` only, typed project confirmation, protected `firebase-production` environment, service-account JSON Actions secret, Hosting-only deployment |
+| File                                                                               | Behavior                                                                                                                                                                                |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml)                             | PR/main/manual quality checks, fake public test identifiers, no deploy/cloud credentials                                                                                                |
+| [`.github/workflows/firebase-hosting.yml`](.github/workflows/firebase-hosting.yml) | **Manual**, `main` only, protected environment and JSON secret; optional `deploy_enquiries` runs protected backup + creates only its needed index + deploys tested rules before Hosting |
 
 These files do not configure GitHub reviewers or Google IAM by themselves. Follow the guide to set them up; never weaken trust restrictions or add broad Owner/Editor rights to CI. Store the full service-account key JSON in the **`FIREBASE_SERVICE_ACCOUNT_JSON` Actions Secret**, never an Actions variable, source file or chat. WIF variables and `FIREBASE_TOKEN` are not used. This requested private-key path is not keyless; protect/rotate the key. A passed build/skipped deploy is not a successful release.
 
@@ -122,14 +123,16 @@ These files do not configure GitHub reviewers or Google IAM by themselves. Follo
 
 **Fix for the earlier deploy errors:** this workflow no longer requires a WIF provider or one hardcoded service-account name. `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` must be a hostname only (normally `teknoryn.firebaseapp.com`); the generated Hosting config keeps CSP synchronized with the validated hostname. Custom hosts still require actual Firebase OAuth-helper configuration. [Exact setup and troubleshooting →](docs/DEPLOYMENT.md)
 
-For an approved local release, after authenticating through the normal Firebase CLI browser flow:
+**New owner-admin workflow:** [`.github/workflows/owner-admin.yml`](.github/workflows/owner-admin.yml) provides `verify` / explicit `grant` / `revoke`, real UID/email matching and protected pre-change auditing. No terminal or new browser role field is needed; no IAM is granted automatically. See the release guide before using the existing secret for owner administration.
+
+For an approved local Hosting-only release, after authenticating through the normal Firebase CLI browser flow:
 
 ```sh
 node --env-file=.env.local scripts/prepare-hosting-config.mjs
 npx --yes firebase-tools@15.37.0 deploy --only hosting --project teknoryn --config .firebase-hosting.generated.json
 ```
 
-**Never blindly run broad `firebase deploy`.** Current database rules deny all; do not overwrite live database rules without review. No billing upgrade, paid resource, SQL trial, Extension install or deployment has been performed by the agent.
+**Never blindly run broad `firebase deploy`.** Only the new enquiry/message rules are implemented; unrelated client collections remain denied. Review/back up existing rules and deploy through the explicit enquiry option, not a broad command. No billing upgrade, paid resource, SQL trial, Extension install or deployment has been performed by the agent.
 
 ## Project map
 
@@ -137,6 +140,7 @@ npx --yes firebase-tools@15.37.0 deploy --only hosting --project teknoryn --conf
 src/app/                  Static routes, layout, metadata, sitemap, robots
 src/components/           Shared brand/UI, concept illustrations, responsive artwork
 src/features/account/     Real Firebase Auth observer/actions and own-user identity
+src/features/enquiries/   Verified submission, private inbox/chat, server acknowledgement
 src/features/experience/  Motion preference/control and interactive design study
 src/lib/firebase/         Lazy browser init, config/error/strict-claim policies
 src/lib/intake.ts         Local brief validation and export
@@ -146,8 +150,8 @@ public/brand/             Optimized supplied brand assets
 public/art/               Responsive generated decorative WebP derivatives
 assets/source/            Supplied source logos
 assets/generated/         Original generated artwork + provenance notes
-firebase/                 Deny-all baseline database rules and future indexes
-.github/workflows/        Read-only CI + manual JSON-secret Hosting deploy
+firebase/                 Strict enquiry rules/index specification; RTDB deny-all; demo emulator config
+.github/workflows/        Read-only rules/UI CI + manual site/enquiry deploy + owner-admin action
 scripts/                  Export/config checks, browser runner, local admin bootstrap
 tests/                    Units + production-export browser flows
 docs/                     Setup, security, design, launch and honest delivery status
@@ -157,6 +161,7 @@ docs/                     Setup, security, design, launch and honest delivery st
 
 | Guide                                                  | Use it for                                                                                                   |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| [Enquiry/chat release](docs/ENQUIRIES-LAUNCH.md)       | Simple real-submission/admin workflow steps, schema, rate limits, rollback and boundaries                    |
 | [Owner launch & GitHub deployment](docs/DEPLOYMENT.md) | Step-by-step JSON secret setup, IAM boundaries, public variables/Auth CSP, release/rollback, troubleshooting |
 | [Owner UID & admin](docs/OWNER-UID.md)                 | Find/verify UID, local ADC, dry-run, explicit grant/revoke, partial-failure handling                         |
 | [Firebase setup](docs/FIREBASE-SETUP.md)               | Providers, email templates, Spark/AI/SQL/Genkit cost and implementation boundaries                           |
@@ -169,8 +174,9 @@ docs/                     Setup, security, design, launch and honest delivery st
 
 ## Important operating notes
 
-- **Contact address is unresolved.** The supplied spelling `MEZANORA.MARKET@GMAL.COM` has not been silently changed to a Gmail address. Confirm before publishing/sender setup.
-- **Local briefs are unencrypted device storage only when Save is clicked.** Avoid secrets/shared devices, clear drafts and inspect JSON before sharing. Nothing is automatically transmitted.
+- **Contact confirmed:** `mezanora.market@gmail.com` is the default, with optional approved env override. Do not treat a mailbox or UID as an admin role.
+- **Local vs submitted data:** local briefs use unencrypted device storage only when Save is clicked. Explicit secure submission stores a separate Firestore record; clearing browser drafts does not delete submitted enquiries/messages. Do not share secrets/private files. Identity-verified deletion/export requests need owner handling.
+
 - **An admin UID is not authorization.** Only a trusted reviewed role assignment can set a custom claim; a backend must still enforce every privileged operation.
 - **Spark-first is not unlimited free.** Check current plan/quotas; no paid resources without explicit approval. See the setup guide before AI/SQL/email decisions.
 - **PR merge ≠ Arena session badge.** PR #1 was confirmed merged on 29 November 2026. A stale active session label does not undo that merge; refresh/reopen or contact Arena support.

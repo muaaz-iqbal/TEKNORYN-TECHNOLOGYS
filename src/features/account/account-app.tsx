@@ -229,10 +229,11 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
             <div className="notice">
               <Info size={18} />
               <p>
-                Account access is implemented. Project records, uploads, chat,
-                payments and welcome/notification email delivery are not enabled
-                yet. Firebase providers and authorized domains still require
-                console setup.
+                Sign in to submit enquiries and follow up in private text
+                conversations. Verify your email before sending. File uploads,
+                payments and automated welcome/notification emails are not
+                included. Service availability depends on the owner’s secure
+                Firebase deployment.
               </p>
             </div>
           </aside>

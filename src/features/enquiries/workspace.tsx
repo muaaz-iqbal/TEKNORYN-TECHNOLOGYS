@@ -7,6 +7,8 @@ import {
   orderBy,
   limit,
   onSnapshot,
+  startAfter,
+  type QueryDocumentSnapshot,
   type DocumentData,
 } from "firebase/firestore";
 import {
@@ -38,6 +40,12 @@ export function EnquiryWorkspace({ admin = false }: { admin?: boolean }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [reload, setReload] = useState(0);
+  const [cursors, setCursors] = useState<QueryDocumentSnapshot<DocumentData>[]>(
+    [],
+  );
+  const [lastDocument, setLastDocument] =
+    useState<QueryDocumentSnapshot<DocumentData> | null>(null);
+  const cursor = cursors.at(-1);
   const uid = account.user?.uid;
   useEffect(() => {
     if (!uid || !account.verified || (admin && !account.isAdmin)) return;
@@ -47,14 +55,14 @@ export function EnquiryWorkspace({ admin = false }: { admin?: boolean }) {
       .then((db) => {
         if (!active) return;
         const base = collection(db, "enquiries");
+        const bounds = [
+          orderBy("createdAt", "desc"),
+          limit(25),
+          ...(cursor ? [startAfter(cursor)] : []),
+        ];
         const q = admin
-          ? query(base, orderBy("createdAt", "desc"), limit(25))
-          : query(
-              base,
-              where("ownerId", "==", uid),
-              orderBy("createdAt", "desc"),
-              limit(25),
-            );
+          ? query(base, ...bounds)
+          : query(base, where("ownerId", "==", uid), ...bounds);
         stop = onSnapshot(
           q,
           { includeMetadataChanges: true },
@@ -65,6 +73,7 @@ export function EnquiryWorkspace({ admin = false }: { admin?: boolean }) {
                 .filter((d) => !d.metadata.hasPendingWrites)
                 .map((d) => ({ id: d.id, data: d.data() })),
             );
+            setLastDocument(snapshot.docs.at(-1) || null);
             setLoading(false);
             setError("");
           },
@@ -86,7 +95,7 @@ export function EnquiryWorkspace({ admin = false }: { admin?: boolean }) {
       active = false;
       stop?.();
     };
-  }, [uid, account.verified, account.isAdmin, admin, reload]);
+  }, [uid, account.verified, account.isAdmin, admin, reload, cursor]);
   const current = entries.find((e) => e.id === selected);
   if (!uid || !account.verified || (admin && !account.isAdmin)) return null;
   return (
@@ -103,7 +112,7 @@ export function EnquiryWorkspace({ admin = false }: { admin?: boolean }) {
               : "From an idea to a conversation."}
           </h2>
           <p>
-            Latest 25 enquiries · text-only private conversations · no automatic
+            25 enquiries per page · private text conversations · no automatic
             email notifications
           </p>
         </div>
@@ -132,13 +141,47 @@ export function EnquiryWorkspace({ admin = false }: { admin?: boolean }) {
       {!loading && !error && entries.length === 0 && (
         <div className="enquiry-empty">
           <MessageSquare size={30} />
-          <h3>No enquiries yet.</h3>
+          <h3>
+            {cursors.length
+              ? "No older enquiries on this page."
+              : "No enquiries yet."}
+          </h3>
           <p>
             Once an enquiry is confirmed by Firebase, it appears here. No sample
             records are shown.
           </p>
         </div>
       )}
+      <nav className="enquiry-pagination" aria-label="Enquiry pages">
+        <button
+          type="button"
+          className="button button-secondary button-small"
+          disabled={loading || cursors.length === 0}
+          onClick={() => {
+            setCursors((previous) => previous.slice(0, -1));
+            setEntries([]);
+            setSelected("");
+            setLoading(true);
+          }}
+        >
+          Newer enquiries
+        </button>
+        <span>Page {cursors.length + 1}</span>
+        <button
+          type="button"
+          className="button button-secondary button-small"
+          disabled={loading || entries.length < 25 || !lastDocument}
+          onClick={() => {
+            if (!lastDocument) return;
+            setCursors((previous) => [...previous, lastDocument]);
+            setEntries([]);
+            setSelected("");
+            setLoading(true);
+          }}
+        >
+          Older enquiries
+        </button>
+      </nav>
       <div className="enquiry-columns">
         <div className="enquiry-list" role="group" aria-label="Enquiries">
           {entries.map((entry) => (
@@ -385,7 +428,7 @@ function EnquiryThread({ entry, admin }: { entry: Entry; admin: boolean }) {
           >
             <Send size={14} />
             {pending
-              ? "Sending…"
+              ? "Working…"
               : attempt
                 ? "Retry original message"
                 : "Send message"}

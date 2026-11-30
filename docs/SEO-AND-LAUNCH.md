@@ -1,3 +1,5 @@
+> Current enquiry release: see [ENQUIRIES-LAUNCH.md](ENQUIRIES-LAUNCH.md) and [STATUS.md](STATUS.md). Verified enquiries/private text chat and direct owner administration are now implemented with an explicit tested deployment gate. Older project/group/storage roadmap sections below remain future design, not live capabilities.
+
 # SEO, deployment, operations, and launch checklist
 
 ## SEO implemented

@@ -127,10 +127,12 @@ export function IntakeForm() {
     const href = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = href;
-    a.download = "teknoryn-project-brief-NOT-SUBMITTED.json";
+    a.download = "teknoryn-project-brief-LOCAL-COPY.json";
     a.click();
     URL.revokeObjectURL(href);
-    announce("Brief download prepared. It has NOT been submitted to TEKNORYN.");
+    announce(
+      "Local file prepared. Downloading does not submit or cancel an enquiry; check your portal for submission status.",
+    );
   }
   function text(
     key: keyof Brief,
@@ -451,8 +453,9 @@ export function IntakeForm() {
                       ))}
                     </select>
                     <small>
-                      These details are collected into your local brief, not
-                      transmitted.
+                      These details stay on this page until you explicitly
+                      submit the reviewed brief. Save and Download remain
+                      local-only.
                     </small>
                   </div>
                   <div className="checkbox-field">
@@ -464,8 +467,8 @@ export function IntakeForm() {
                       onChange={(e) => setConsent(e.target.checked)}
                     />
                     <label htmlFor="brief-consent">
-                      I understand this is a local brief only, it has not been
-                      sent, and the{" "}
+                      I understand that preparation/download alone do not send
+                      this brief, and the{" "}
                       <Link className="text-link" href="/policies/privacy">
                         privacy policy is a draft
                       </Link>
@@ -513,7 +516,7 @@ export function IntakeForm() {
                 Your idea, organized.
               </h2>
               <p className="form-subtitle">
-                Local brief · Not submitted · No reference ID
+                Review copy · Submit below, or save/download locally
               </p>
               <div className="notice notice-warning">
                 <Info size={19} />

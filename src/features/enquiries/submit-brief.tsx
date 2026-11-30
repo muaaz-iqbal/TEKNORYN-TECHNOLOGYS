@@ -63,6 +63,19 @@ export function SubmitBrief({
       lock.current = false;
     }
   }
+  if (attempt && account.user?.uid !== attempt.uid)
+    return (
+      <section className="submission-panel">
+        <p>
+          The signed-in account changed. Submission details are hidden. Sign in
+          with the original account and check{" "}
+          <Link className="text-link" href="/portal/">
+            your portal
+          </Link>{" "}
+          before sending again.
+        </p>
+      </section>
+    );
   return (
     <section className="submission-panel" aria-labelledby="submission-title">
       <div className="eyebrow">

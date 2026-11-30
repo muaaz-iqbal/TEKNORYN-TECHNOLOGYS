@@ -4572,3 +4572,70 @@ footer {
     font-size: 9px;
   }
 }
+.budget-scope {
+  margin-bottom: 30px;
+  background: linear-gradient(120deg, #102640, #0b1728);
+  border-color: #294d6e;
+}
+.budget-scope h2 {
+  font-size: 30px;
+  margin: 15px 0;
+}
+.budget-scope > p {
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 780px;
+}
+.budget-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+.budget-steps span {
+  padding: 16px;
+  border: 1px solid #294663;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #c4d6e7;
+  background: #0b192b;
+}
+.budget-steps b {
+  display: block;
+  font-size: 11px;
+  color: #60c7f4;
+  margin-bottom: 10px;
+}
+.budget-scope small {
+  font-size: 10px;
+  color: #9aaec5;
+}
+@media (max-width: 700px) {
+  .budget-steps {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .budget-steps span {
+    padding: 13px;
+  }
+  .budget-scope h2 {
+    font-size: 25px;
+  }
+}
+.enquiry-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  margin: 18px 0;
+  font-size: 10px;
+  color: #a3bbd3;
+}
+.enquiry-pagination .button {
+  font-size: 9px;
+  padding: 7px 10px;
+  min-height: 35px;
+}
+.enquiry-pagination button:disabled {
+  opacity: 0.65;
+}

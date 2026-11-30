@@ -88,8 +88,11 @@ jobs:
       - name: Verify existing database and protect rollback rules source
         if: inputs.deploy_enquiries
         run: node scripts/enquiry-deploy-preflight.mjs
-      - name: Deploy only tested Firestore enquiry rules and indexes
+      - name: Ensure only the specific enquiry index (never delete existing indexes)
         if: inputs.deploy_enquiries
-        run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only firestore:rules,firestore:indexes --project teknoryn --non-interactive'
+        run: node scripts/ensure-enquiry-index.mjs
+      - name: Deploy only tested Firestore enquiry rules
+        if: inputs.deploy_enquiries
+        run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only firestore:rules --project teknoryn --non-interactive'
       - name: Publish Hosting only (never rules, functions, storage or SQL)
         run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only hosting --project teknoryn --config .firebase-hosting.generated.json --non-interactive'

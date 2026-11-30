@@ -414,9 +414,10 @@ export default async function PublicPage({
               <div className="notice" style={{ marginBottom: 0 }}>
                 <Info size={18} />
                 <p>
-                  Live enquiry delivery is not configured. You can prepare and
-                  download a local brief; it will not be sent to TEKNORYN
-                  automatically.
+                  Prepare and review a brief, then explicitly submit it with
+                  your verified account. Follow up in your portal’s private
+                  conversation. Save/Download do not submit anything; no
+                  automatic email or attachment upload is promised.
                 </p>
               </div>
             </aside>

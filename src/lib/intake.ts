@@ -85,7 +85,7 @@ export function validateBrief(brief: Brief): string[] {
 export function briefExport(brief: Brief) {
   return JSON.stringify(
     {
-      documentType: "Local project brief — NOT SUBMITTED",
+      documentType: "Local project brief copy — NOT A SUBMISSION RECEIPT",
       company: "TEKNORYN TECHNOLOGIES",
       ...brief,
     },
