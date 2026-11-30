@@ -10,6 +10,9 @@ type FixtureOptions = {
   failReset?: boolean;
 };
 async function fixtureFirebase(page: Page, options: FixtureOptions = {}) {
+  await page.route("https://firestore.googleapis.com/**", (route) =>
+    route.abort(),
+  );
   let displayName = "Test Client";
   const uid = "test-fixture-user";
   const email = "fixture@example.com";
@@ -234,9 +237,12 @@ test("verified boolean admin claim is recognized without inventing admin data (f
     page.getByRole("heading", { name: "Administrator identity confirmed." }),
   ).toBeVisible();
   await expect(
-    page.getByText("Operational admin features are not implemented yet", {
-      exact: false,
-    }),
+    page.getByText(
+      "The private enquiry inbox below is protected by Firestore rules",
+      {
+        exact: false,
+      },
+    ),
   ).toBeVisible();
 });
 test("verification failure after account creation keeps the account and reports partial failure (fixtures)", async ({

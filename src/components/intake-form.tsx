@@ -23,6 +23,7 @@ import {
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
+import { SubmitBrief } from "@/features/enquiries/submit-brief";
 import { services } from "@/lib/content";
 import {
   emptyBrief,
@@ -191,10 +192,11 @@ export function IntakeForm() {
       <div className="notice">
         <Info size={20} />
         <p>
-          <strong>Prepare a brief, not a live submission.</strong> Enquiry
-          delivery and private uploads are not configured yet. Your entries stay
-          in this page unless you choose Save draft or Download. No reference ID
-          is issued and nothing is sent to TEKNORYN.
+          <strong>Your next project starts here.</strong> Prepare and review
+          your brief, then choose secure submission with a verified account. A
+          reference is issued only after Firebase confirms storage.
+          Save/Download remain local-only options. Private attachments and
+          automated email delivery are not included.
         </p>
       </div>
       <div className="form-shell">
@@ -516,8 +518,9 @@ export function IntakeForm() {
               <div className="notice notice-warning">
                 <Info size={19} />
                 <p>
-                  This is a downloadable draft, not an enquiry confirmation.
-                  Live delivery is unavailable.
+                  Review your details below. Downloading is local only; use
+                  Submit enquiry securely to send the reviewed brief. No
+                  submission is confirmed until Firebase acknowledges it.
                 </p>
               </div>
               <dl>
@@ -549,6 +552,10 @@ export function IntakeForm() {
                   </div>
                 ))}
               </dl>
+              <SubmitBrief
+                brief={brief}
+                valid={consent && validateBrief(brief).length === 0}
+              />
               <div className="review-actions">
                 <button className="button" onClick={download}>
                   <Download size={16} />
@@ -569,7 +576,9 @@ export function IntakeForm() {
                   <Save size={12} />
                   Save local draft
                 </button>
-                <span className="field-error">Live submission unavailable</span>
+                <Link className="text-link" href="/portal/">
+                  View your enquiry inbox →
+                </Link>
               </div>
             </div>
           )}

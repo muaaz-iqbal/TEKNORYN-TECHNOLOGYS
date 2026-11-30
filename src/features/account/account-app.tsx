@@ -19,9 +19,6 @@ import {
   LockKeyhole,
   LogOut,
   RefreshCw,
-  FolderKanban,
-  MessageSquare,
-  Bell,
   Info,
   UserRound,
   Check,
@@ -29,6 +26,7 @@ import {
 import { AuthProvider, useAccount } from "./auth-provider";
 import { authErrorCode, authErrorMessage } from "@/lib/firebase/auth-policy";
 import { ButtonLink } from "@/components/ui";
+import { EnquiryWorkspace } from "@/features/enquiries/workspace";
 import { PortalGate } from "@/components/portal-gate";
 type Mode = "signin" | "signup" | "reset";
 export function AccountApp({ admin = false }: { admin?: boolean }) {
@@ -493,7 +491,7 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
           <ShieldCheck size={20} />
           <p>
             {account.isAdmin
-              ? "Verified admin claim recognized. Operational admin features are not implemented yet; no client database records are loaded. Backend operations will still require server/rules authorization."
+              ? "Verified admin claim recognized. The private enquiry inbox below is protected by Firestore rules; project payments, file storage and unrelated administration are not enabled."
               : "Access denied to admin operations. No privileged data has been loaded. An existing project owner must verify your UID out of band and assign a custom claim through the trusted bootstrap process. Being the first signup or using a particular email grants no role."}
           </p>
         </div>
@@ -560,32 +558,9 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
             </div>
             <Image src="/brand/t-icon.webp" width={105} height={97} alt="" />
           </div>
-          <div className="account-feature-grid">
-            {[
-              {
-                icon: FolderKanban,
-                title: "Your projects",
-                text: "Live project records and milestones are not enabled yet.",
-              },
-              {
-                icon: MessageSquare,
-                title: "Conversations",
-                text: "Private project chat and file sharing are not configured.",
-              },
-              {
-                icon: Bell,
-                title: "Notifications",
-                text: "No welcome or notification email service is connected.",
-              },
-            ].map((f) => (
-              <div className="panel" key={f.title}>
-                <f.icon size={21} />
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-                <span className="status-tag">Not enabled</span>
-              </div>
-            ))}
-          </div>
+          {account.verified && (!admin || account.isAdmin) && (
+            <EnquiryWorkspace key={`${user.uid}:${admin}`} admin={admin} />
+          )}
           <form
             className="panel account-settings"
             onSubmit={(e) => {
