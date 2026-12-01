@@ -17,6 +17,7 @@ import {
   Send,
   ArrowUpRight,
   RefreshCw,
+  Search,
 } from "lucide-react";
 import Link from "next/link";
 import { useAccount } from "@/features/account/auth-provider";
@@ -43,6 +44,8 @@ export function EnquiryWorkspace({ admin = false }: { admin?: boolean }) {
   const [cursors, setCursors] = useState<QueryDocumentSnapshot<DocumentData>[]>(
     [],
   );
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [search, setSearch] = useState("");
   const [lastDocument, setLastDocument] =
     useState<QueryDocumentSnapshot<DocumentData> | null>(null);
   const cursor = cursors.at(-1);
@@ -97,6 +100,31 @@ export function EnquiryWorkspace({ admin = false }: { admin?: boolean }) {
     };
   }, [uid, account.verified, account.isAdmin, admin, reload, cursor]);
   const current = entries.find((e) => e.id === selected);
+  const visible =
+    admin && (statusFilter !== "all" || search.trim())
+      ? entries.filter((entry) => {
+          if (
+            statusFilter !== "all" &&
+            String(entry.data.status) !== statusFilter
+          )
+            return false;
+          if (!search.trim()) return true;
+          const haystack = [
+            String(entry.data.brief?.name || ""),
+            String(entry.data.brief?.type || ""),
+            String(entry.data.brief?.problem || ""),
+            String(entry.data.ownerEmail || ""),
+            entry.id,
+          ]
+            .join(" ")
+            .toLowerCase();
+          return search
+            .trim()
+            .toLowerCase()
+            .split(/\s+/)
+            .every((term) => haystack.includes(term));
+        })
+      : entries;
   if (!uid || !account.verified || (admin && !account.isAdmin)) return null;
   return (
     <section className="enquiry-workspace" aria-labelledby="enquiries-title">
@@ -182,9 +210,44 @@ export function EnquiryWorkspace({ admin = false }: { admin?: boolean }) {
           Older enquiries
         </button>
       </nav>
+      {admin && entries.length > 0 && (
+        <div className="admin-inbox-filters">
+          <div className="currency-toggle" aria-label="Filter by status">
+            {["all", ...enquiryStatuses].map((status) => (
+              <button
+                key={status}
+                className={statusFilter === status ? "active" : ""}
+                aria-pressed={statusFilter === status}
+                onClick={() => setStatusFilter(status)}
+              >
+                {status === "all" ? "All" : status.replace("_", " ")}
+              </button>
+            ))}
+          </div>
+          <label className="admin-search">
+            <Search size={15} aria-hidden="true" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              aria-label="Search enquiries on this page"
+              placeholder="Search name, type, email or reference"
+              maxLength={80}
+            />
+          </label>
+          <span className="auth-small">
+            Showing {visible.length} of {entries.length} on this page
+          </span>
+        </div>
+      )}
+      {admin && entries.length > 0 && visible.length === 0 && (
+        <div className="enquiry-empty">
+          <Search size={26} />
+          <p>No enquiries on this page match the current filter or search.</p>
+        </div>
+      )}
       <div className="enquiry-columns">
         <div className="enquiry-list" role="group" aria-label="Enquiries">
-          {entries.map((entry) => (
+          {visible.map((entry) => (
             <button
               type="button"
               className="enquiry-card"

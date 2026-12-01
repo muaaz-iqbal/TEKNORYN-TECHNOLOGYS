@@ -13,6 +13,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useAccount } from "@/features/account/auth-provider";
+import { enquiryDatabase } from "@/features/enquiries/data";
 import { aiConfiguration } from "./config";
 import {
   aiReadiness,
@@ -23,7 +24,8 @@ import {
   aiLimits,
   type AiMessage,
 } from "./policy";
-import { askFirebaseAi, aiAttemptsUsed } from "./client";
+import { readAiSettings } from "./runtime";
+import { askFirebaseAi, aiAttemptsUsed, setAiRuntimeSettings } from "./client";
 export function AiHelp() {
   const account = useAccount();
   // Changing identity unmounts the transcript and aborts any in-flight request.
@@ -49,6 +51,27 @@ function AiSession() {
     lastAttempt = useRef(0);
   const unavailable = aiReadiness(aiConfiguration);
   const ready = !unavailable && account.verified && consent;
+  useEffect(() => {
+    // Load the admin panel's runtime AI switch. Verified users can read
+    // settings/ai; if the rules are not deployed yet, the build-time
+    // configuration applies and nothing here changes behavior.
+    if (!account.verified) {
+      setAiRuntimeSettings(undefined);
+      return;
+    }
+    let active = true;
+    enquiryDatabase()
+      .then((db) => readAiSettings(db))
+      .then((settings) => {
+        if (active) setAiRuntimeSettings(settings);
+      })
+      .catch(() => {
+        if (active) setAiRuntimeSettings(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [account.verified, account.user?.uid]);
   useEffect(
     () => () => {
       revision.current++;

@@ -27,6 +27,7 @@ import { AuthProvider, useAccount } from "./auth-provider";
 import { authErrorCode, authErrorMessage } from "@/lib/firebase/auth-policy";
 import { ButtonLink } from "@/components/ui";
 import { EnquiryWorkspace } from "@/features/enquiries/workspace";
+import { AdminToolkit } from "@/features/enquiries/admin-dashboard";
 import { PortalGate } from "@/components/portal-gate";
 type Mode = "signin" | "signup" | "reset";
 export function AccountApp({ admin = false }: { admin?: boolean }) {
@@ -560,7 +561,10 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
             <Image src="/brand/t-icon.webp" width={105} height={97} alt="" />
           </div>
           {account.verified && (!admin || account.isAdmin) && (
-            <EnquiryWorkspace key={`${user.uid}:${admin}`} admin={admin} />
+            <>
+              {admin && <AdminToolkit />}
+              <EnquiryWorkspace key={`${user.uid}:${admin}`} admin={admin} />
+            </>
           )}
           <form
             className="panel account-settings"

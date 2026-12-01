@@ -7,6 +7,9 @@ export const aiLimits = {
   cooldownMs: 10000,
   timeoutMs: 30000,
 } as const;
+export const AI_MODEL_PATTERN = /^gemini-[a-z0-9][a-z0-9.-]{2,70}$/;
+export const AI_MODEL_FORBIDDEN =
+  /live|image|audio|tts|vision|preview|experimental|latest/;
 export type AiMessage = { role: "user" | "model"; text: string };
 export type AiConfiguration = {
   enabled: boolean;
@@ -22,8 +25,8 @@ export function aiReadiness(config: AiConfiguration): string | null {
   if (!config.appCheckSiteKey.trim())
     return "Live AI requires App Check setup and owner-reviewed enforcement.";
   if (
-    !/^gemini-[a-z0-9][a-z0-9.-]{2,70}$/.test(config.model) ||
-    /live|image|audio|tts|vision|preview|experimental|latest/.test(config.model)
+    !AI_MODEL_PATTERN.test(config.model) ||
+    AI_MODEL_FORBIDDEN.test(config.model)
   )
     return "The owner must select an explicit supported, stable text Gemini model before live AI is available.";
   return null;
