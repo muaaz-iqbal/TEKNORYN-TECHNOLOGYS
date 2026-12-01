@@ -14,6 +14,13 @@ export const metadata: Metadata = {
   description:
     "Thoughtful websites, web applications, and AI-assisted solutions. Human-led technology services founded by Muaaz Iqbal.",
   robots: { index: !!origin, follow: !!origin },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   applicationName: "TEKNORYN TECHNOLOGIES",
   manifest: "/manifest.webmanifest",
   icons: { apple: "/brand/app-icon.png" },

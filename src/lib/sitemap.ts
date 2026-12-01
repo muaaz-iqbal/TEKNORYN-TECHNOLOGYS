@@ -13,6 +13,7 @@ export function publicSitemapUrls(
     "/pricing",
     "/contact",
     "/insights",
+    "/assistant",
     "/faq",
     "/policies",
     ...services.map((s) => `/services/${s.slug}`),

@@ -61,8 +61,8 @@ export function PricingCards() {
           </span>
         </div>
         <small>
-          No invented “sale”, guaranteed savings, fixed starting price or
-          automatic currency conversion.
+          Regional starting prices below are launch rates — every final quote is
+          confirmed in writing before work begins.
         </small>
       </section>
       <div className="currency-toggle" aria-label="Quote currency">
@@ -83,7 +83,7 @@ export function PricingCards() {
             <h3>{t.name}</h3>
             <div className="price">Scope-based quote</div>
             <p className="price-note">
-              Proposal in {currency} · No fixed public rate
+              Proposal in {currency} · Regional starting prices apply
             </p>
             <p>{t.description}</p>
             <ul className="check-list">
@@ -99,17 +99,18 @@ export function PricingCards() {
       </div>
       <p className="pricing-note">
         Final pricing depends on scope, integrations, design complexity,
-        timeline, provider costs, and ongoing support. No currency conversion or
-        exchange rate is implied. Your quote will snapshot the agreed amount and
-        currency, expiry, and payment terms.
+        timeline, provider costs, and ongoing support. Regional starting prices
+        in the guide below are launch rates shown in local currencies with the
+        10% first-project discount for new clients; the agreed quote currency
+        and amount always govern.
       </p>
       <div className="notice">
         <Info size={20} />
         <p>
-          Approved starting rates and payment instructions have not been
-          configured. No payment can be made here. Bank transfer, JazzCash, or
-          other eligible methods will only be offered after the founder
-          configures and confirms them.
+          Regional starting prices are published in the guide below. No payment
+          is processed on this website; payment methods and schedules are agreed
+          in the written proposal. Renewal costs (domain, hosting, maintenance)
+          are disclosed before any renewal, never after.
         </p>
       </div>
     </>
