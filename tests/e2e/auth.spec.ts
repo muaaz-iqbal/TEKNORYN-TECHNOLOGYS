@@ -1,6 +1,7 @@
 // These are explicit network-fixture tests of the real Firebase browser SDK.
 // No production account, email, or role is created. They are NOT Firebase emulator/rules tests.
-import { test, expect, type Page } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 type FixtureOptions = {
   verified?: boolean;
