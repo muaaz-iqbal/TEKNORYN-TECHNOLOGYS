@@ -30,7 +30,7 @@ test("currency is explicit and no prices are fabricated", async ({ page }) => {
   await page.goto("/pricing/");
   await page.getByRole("button", { name: "USD", exact: true }).click();
   await expect(
-    page.getByText("Proposal in USD · No fixed public rate"),
+    page.getByText("Proposal in USD · Regional starting prices apply"),
   ).toHaveCount(3);
   await page.getByRole("link", { name: "Request a quote" }).first().click();
   await page

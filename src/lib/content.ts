@@ -296,7 +296,7 @@ export const faqs = [
   },
   {
     q: "How much will my project cost?",
-    a: "The quote depends on scope, integrations, design complexity, timeline, and support. We discuss your budget and provide an agreed PKR or USD proposal before work begins. No public starting rates are approved yet.",
+    a: "Regional starting prices are published on our pricing page in your local currency, and a 10% first-project discount is included for new clients. The final quote depends on scope, integrations, design complexity, timeline, and support, and is confirmed in an agreed PKR or USD proposal before work begins.",
   },
   {
     q: "Do you work with clients outside Pakistan?",
@@ -361,6 +361,100 @@ export const articles = [
       [
         "Plan for uncertainty",
         "Define timeouts, spending limits, retries, and a manual alternative. Measure behavior against real examples before making an automation part of a live workflow.",
+      ],
+    ],
+  },
+  {
+    slug: "website-pricing-in-pakistan-2026",
+    title: "Website pricing in Pakistan — a 2026 starting guide.",
+    category: "Pricing",
+    read: "6 min read",
+    summary:
+      "What a business website really costs in Pakistan in 2026, what TEKNORYN launch packages include, and where the 10% first-project discount applies.",
+    sections: [
+      [
+        "What the Pakistani market charges",
+        "Across current 2026 Pakistani surveys, a basic 3–5 page site from a low-cost freelancer sits around PKR 10,000–25,000, a professional developer charges PKR 25,000–60,000, and established agencies quote PKR 50,000–350,000 for the same five pages. E-commerce stores typically start near PKR 80,000–120,000, and real custom web applications begin around PKR 250,000 and climb with scope.",
+      ],
+      [
+        "Where TEKNORYN launch prices sit",
+        "Our Starter website begins at PKR 25,000 — PKR 22,500 with the 10% first-project discount — and includes a free .com domain for the first year, first-year hosting, a responsive build, a WhatsApp contact button and a basic SEO setup. Business websites start around PKR 60,000, e-commerce stores around PKR 110,000, and web applications from PKR 280,000. Regional prices for other countries are listed on our pricing page.",
+      ],
+      [
+        "What a serious price must include",
+        "A quote under PKR 20,000 is usually an unmodified theme with your logo on it: no discovery, no accessibility checks, no SEO foundation and little support afterwards. A professional quote should cover responsive design, contact journeys, basic technical SEO, testing on real devices, and a handover you actually own.",
+      ],
+      [
+        "The costs nobody quotes",
+        "A .com domain renews at roughly PKR 3,000–6,000 per year and workable hosting adds PKR 8,000–25,000 per year. Maintenance plans, if you want one, commonly run PKR 5,000–15,000 monthly. We disclose renewal costs before launch, not after.",
+      ],
+      [
+        "How the 10% discount works",
+        "New clients get a 10% discount on their first project — it is already built into the regional prices shown on our pricing page and confirmed in the written proposal. It applies once, to the first agreed project, and is never presented as an inflated fake sale price.",
+      ],
+    ],
+  },
+  {
+    slug: "international-pricing-guide-2026",
+    title: "What websites and apps cost worldwide — and where Pakistan fits.",
+    category: "Pricing",
+    read: "7 min read",
+    summary:
+      "US, UK, Gulf and worldwide price bands for websites, stores, apps and MVPs in 2026 — and how a Pakistan-based studio prices fairly for every region.",
+    sections: [
+      [
+        "The worldwide bands",
+        "In 2026 a small business website costs about $2,000–8,000 from a US freelancer and $10,000–35,000 from a US agency; UK agencies commonly quote £2,500–10,000. E-commerce starts around $5,000–20,000, and a focused SaaS MVP begins near $8,000–25,000 before rising to $60,000+ for full platforms. Senior developer rates run $80–250/hour in North America versus roughly $28–60/hour for Pakistan-based seniors.",
+      ],
+      [
+        "Why regional pricing is fair, not cheap",
+        "The quality bar can stay identical while the rate reflects where the work is done. Lower operating costs in Pakistan let a studio charge $250 for a landing page that a US agency prices at $2,000 — the client pays less, the studio still earns properly, and nobody pretends the difference is a marketing trick.",
+      ],
+      [
+        "How TEKNORYN prices international work",
+        "Our pricing page looks at nothing more private than your own browser language and timezone, then shows launch starting prices for your region and currency — with the 10% first-project discount applied. Final quotes are agreed in writing in your currency; approximate conversions are labelled as approximate and refreshed periodically.",
+      ],
+      [
+        "Red flags in too-cheap quotes",
+        "No written scope, no revision limits, no testing, no handover of source or credentials, and silence about renewals. A cheap build that needs rebuilding within a year is the most expensive build of all.",
+      ],
+      [
+        "Practical notes for cross-border clients",
+        "We work from PKT (UTC+5), agree communication channels and response expectations up front, support NDA-first conversations, and set milestone-based payment terms in the service agreement. Confidential material stays out of general intake until a secure channel is agreed.",
+      ],
+    ],
+  },
+  {
+    slug: "what-we-build-technology-catalogue",
+    title: "What we build: the full technology catalogue.",
+    category: "Services",
+    read: "6 min read",
+    summary:
+      "Websites, stores, web apps, Android apps, desktop software, AI chatbots, WhatsApp automation, dashboards, streaming players and more — what each one is, and when it fits.",
+    sections: [
+      [
+        "Web foundations",
+        "Landing pages and starter websites for launches and campaigns; 5–12 page business websites with easy editing; WordPress or fully custom builds; blogs and news sites; and e-commerce stores with catalogue, cart, checkout, order management and courier or payment integrations suitable for your market.",
+      ],
+      [
+        "Software platforms",
+        "Web applications and SaaS MVPs with accounts, roles and workflows; internal admin panels; dashboards and reporting; booking and appointment systems; POS and inventory tools; school, clinic and client-portal systems; and API integrations that connect the tools you already run.",
+      ],
+      [
+        "Android & desktop",
+        "Android applications built for store release and tested on real devices; Windows desktop software and internal tools; kiosk and counter setups; and PWA installs that behave like apps without needing a store.",
+      ],
+      [
+        "AI & automation",
+        "Website and WhatsApp chatbots with clear escalation to a human; AI assistants with explicit consent, bounded context and human review; workflow automation for repetitive tasks; document drafting pipelines; and AI disclosure built in from day one.",
+      ],
+      [
+        "Media & streaming",
+        "IPTV and live-TV web players, streaming pipelines, media library sites and PWA media apps — an area the founder has shipped publicly, from 800+ channel lineups to self-healing broadcast tooling.",
+      ],
+      [
+        "Where to start",
+        "Describe the problem in the Planner Assistant and it will shape a structured brief with a region-aware budget band; then submit the formal brief from the Start Project page. First projects include the 10% new-client discount shown on the pricing page.",
       ],
     ],
   },

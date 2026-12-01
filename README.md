@@ -19,6 +19,10 @@
 
 Ten original dimensional banner artworks (20 responsive WebP files, under 340 KiB combined), an interactive Possibility Studio, premium service/public banners, pause/reduced-motion controls and an optional **Firebase AI Logic Help** page. Written planning guides work now; live AI defaults **OFF** pending real provider/model/App Check/quota/privacy validation. No fake AI replies, private-record context or autonomous agent tools. [Release and activation guide →](docs/STUDIO-AI-RELEASE.md)
 
+## Growth v2 — December 2026
+
+**Region-aware pricing** (`/pricing`): launch starting prices across 60 countries shown in the visitor's local currency with a 10% first-project discount, detected from browser language/timezone — never from IP lookup. **Planner Assistant** (`/assistant`): a browser-only guided chat that turns an idea into a structured brief. **Founder profile** (`/founder`): published with founder approval, sourced from his public GitHub record. New pricing/services guides in Insights. **Search Console verification** via `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. See [docs/GROWTH-V2.md](docs/GROWTH-V2.md).
+
 ## Designed with intention
 
 A responsive website for **TEKNORYN TECHNOLOGIES**, founded by **Muaaz Iqbal**, serving Pakistan and international enquiries. The supplied dimensional T and wordmark stay intact. Navy, electric blue and cyan; considered spacing, useful content and restrained depth—not a wall of glowing effects.

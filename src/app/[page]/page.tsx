@@ -24,8 +24,11 @@ import {
 import { FAQList } from "@/components/faq";
 import { WorkGallery } from "@/components/work-gallery";
 import { PricingCards } from "@/components/pricing";
+import { GeoPricing } from "@/components/geo-pricing";
+import { RequirementChat } from "@/features/assistant/requirement-chat";
 import { services, steps, articles, policies } from "@/lib/content";
 import { jsonLd, origin, pageMetadata } from "@/lib/site";
+import Image from "next/image";
 const pageInfo: Record<
   string,
   { label: string; title: string; description: string }
@@ -89,6 +92,12 @@ const pageInfo: Record<
     title: "Clear expectations matter.",
     description:
       "Draft policy templates for professional legal review. They are not finalized agreements and must be approved before commercial launch.",
+  },
+  assistant: {
+    label: "PLAN WITH THE ASSISTANT",
+    title: "Describe it once. We will shape it together.",
+    description:
+      "A guided browser-only planner that turns your idea into a clear project brief, with region-aware budget bands and a 10% first-project discount for new clients.",
   },
 };
 export function generateStaticParams() {
@@ -306,6 +315,13 @@ export default async function PublicPage({
                       name: "TEKNORYN TECHNOLOGIES",
                       url: origin,
                     },
+                    sameAs: ["https://github.com/muaaz-iqbal"],
+                    address: {
+                      "@type": "PostalAddress",
+                      addressLocality: "Kasur",
+                      addressRegion: "Punjab",
+                      addressCountry: "PK",
+                    },
                   }),
                 }}
               />
@@ -313,43 +329,96 @@ export default async function PublicPage({
             <div className="detail-grid">
               <div className="prose">
                 <div className="founder-identity">
-                  <div
-                    className="founder-monogram"
-                    aria-label="Muaaz Iqbal initials, not a portrait"
-                  >
-                    MI
-                  </div>
+                  <Image
+                    src="/brand/founder/muaaz-formal.jpeg"
+                    alt="Muaaz Iqbal — Founder of TEKNORYN TECHNOLOGIES"
+                    width={84}
+                    height={84}
+                    style={{ borderRadius: "50%", objectFit: "cover" }}
+                  />
                   <div>
                     <h2>Muaaz Iqbal</h2>
                     <p>Founder · TEKNORYN TECHNOLOGIES</p>
                   </div>
                 </div>
                 <p>
-                  Muaaz Iqbal is the founder of TEKNORYN TECHNOLOGIES, a
-                  software services company for individuals, startups, and
-                  businesses.
+                  Muaaz Iqbal is the founder of TEKNORYN TECHNOLOGIES — a
+                  full-stack and Android developer from Kasur, Punjab, Pakistan,
+                  who builds complete products end-to-end: the database, the
+                  checkout, the Android app, the AI assistant, the docs and the
+                  deploy pipeline.
                 </p>
                 <p>
-                  At TEKNORYN, the approach is straightforward: listen to the
+                  <em>
+                    “Unchi soch. Chhote qadam.” — high thinking, small steps.
+                  </em>{" "}
+                  He tests what he builds on a low-cost phone over a slow
+                  connection, because that is the reality of many of the users
+                  his products serve.
+                </p>
+                <p>
+                  At TEKNORYN, the approach stays straightforward: listen to the
                   problem, understand the goal, propose a practical solution,
                   build it, test it, and support the agreed delivery.
+                  AI-assisted workflows may support the process — human review,
+                  clear communication, and approval remain central.
                 </p>
-                <p>
-                  AI-assisted workflows may support the process. Human review,
-                  clear communication, and approval remain central to how the
-                  company operates.
-                </p>
+                <h2>Public build record.</h2>
+                <ul className="check-list">
+                  <CheckItem>
+                    Mizanora — halal online market with 11,000+ products, a Noor
+                    AI assistant, checkout and an Android app
+                  </CheckItem>
+                  <CheckItem>
+                    Asaan Lang — a Pakistan-first programming language you think
+                    in Urdu and write in Roman Urdu
+                  </CheckItem>
+                  <CheckItem>
+                    BarakatWave TV — 800+ live TV channels with an IMDb-backed
+                    cinema section
+                  </CheckItem>
+                  <CheckItem>
+                    SIRAVEX — a premium web IPTV and universal media player
+                    (PWA)
+                  </CheckItem>
+                  <CheckItem>
+                    MI Trade Master — an AI trading-teacher Android app with
+                    paper trading only, no real money
+                  </CheckItem>
+                  <CheckItem>
+                    17 documented builds plus free tools across commerce,
+                    streaming, AI and automation on GitHub
+                  </CheckItem>
+                </ul>
                 <p className="founder-note">
-                  This profile uses only founder identity and role supplied for
-                  this project. An extended biography, portrait, and external
-                  profile links are awaiting the founder’s approval. No age,
-                  education, credentials, awards, or client achievements are
-                  asserted.
+                  Published with the founder’s approval (December 2026) from his
+                  public GitHub profile. Facts shown: born 27 November 2009 in
+                  Kasur; ICS (Intermediate Computer Science) at Islamia Graduate
+                  College, Kasur; also founder of Mizanora, Muslim Islam Org and
+                  M1 Traders. Project figures are the founder’s own public
+                  record, not client engagements of this company.
                 </p>
               </div>
               <aside className="panel" style={{ alignSelf: "start" }}>
                 <UserRound color="#68c5fa" size={26} />
-                <h2 style={{ marginTop: 18 }}>A human behind the work.</h2>
+                <h2 style={{ marginTop: 18 }}>Founder facts.</h2>
+                <p style={{ lineHeight: 1.9 }}>
+                  <strong>Base:</strong> Kasur, Punjab, Pakistan (PKT, UTC+5)
+                  <br />
+                  <strong>Education:</strong> ICS, Islamia Graduate College,
+                  Kasur
+                  <br />
+                  <strong>Focus:</strong> Urdu-first products, AI agents,
+                  commerce, streaming and trading education
+                  <br />
+                  <strong>GitHub:</strong>{" "}
+                  <a href="https://github.com/muaaz-iqbal">muaaz-iqbal</a>
+                  <br />
+                  <strong>Email:</strong> muaaziqbal.vip@gmail.com
+                  <br />
+                  <strong>WhatsApp:</strong>{" "}
+                  <a href="https://wa.me/923062015326">+92 306 2015326</a>
+                </p>
                 <p>
                   For project discussions, begin with a brief. Please avoid
                   sharing confidential information until a secure channel and
@@ -359,13 +428,21 @@ export default async function PublicPage({
                   Discuss your project
                 </ButtonLink>
                 <div style={{ marginTop: 22 }}>
+                  <TextLink href="/assistant">Plan with the assistant</TextLink>
+                </div>
+                <div style={{ marginTop: 12 }}>
                   <TextLink href="/about">About the company</TextLink>
                 </div>
               </aside>
             </div>
           </>
         )}
-        {page === "pricing" && <PricingCards />}
+        {page === "pricing" && (
+          <>
+            <PricingCards />
+            <GeoPricing />
+          </>
+        )}
         {page === "contact" && (
           <div className="detail-grid">
             <div className="prose">
@@ -388,9 +465,9 @@ export default async function PublicPage({
                   <Globe2 size={17} /> Pakistan + international project
                   enquiries
                 </span>
-                <span>
-                  <MessageSquare size={17} /> WhatsApp is not configured.
-                </span>
+                <a href="https://wa.me/923062015326">
+                  <MessageSquare size={17} /> WhatsApp: +92 306 2015326
+                </a>
               </div>
               <p className="contact-response">
                 Response times and a preferred communication channel will be
@@ -419,6 +496,46 @@ export default async function PublicPage({
                   your verified account. Follow up in your portal’s private
                   conversation. Save/Download do not submit anything; no
                   automatic email or attachment upload is promised.
+                </p>
+              </div>
+            </aside>
+          </div>
+        )}
+        {page === "assistant" && (
+          <div className="detail-grid">
+            <div style={{ maxWidth: 760 }}>
+              <RequirementChat />
+            </div>
+            <aside className="panel" style={{ alignSelf: "start" }}>
+              <FileText size={26} color="#5fc7fb" />
+              <h2 style={{ marginTop: 18 }}>How this planner works.</h2>
+              <ul className="check-list">
+                <CheckItem>
+                  Five quick questions — build type, region, budget band,
+                  timeline and must-haves
+                </CheckItem>
+                <CheckItem>
+                  Runs entirely in your browser; nothing is sent or stored
+                </CheckItem>
+                <CheckItem>
+                  Produces a structured brief you can copy or carry into the
+                  Start Project form
+                </CheckItem>
+                <CheckItem>
+                  Fixed planner logic — not live AI; live AI Help remains
+                  separately consented and owner-controlled
+                </CheckItem>
+                <CheckItem>
+                  New clients get a 10% first-project discount, confirmed in the
+                  written quote
+                </CheckItem>
+              </ul>
+              <div className="notice" style={{ marginBottom: 0 }}>
+                <Info size={18} />
+                <p>
+                  Submitting the formal brief requires a verified account. This
+                  planner never collects your IP address or location beyond the
+                  region you pick or that your own browser reports.
                 </p>
               </div>
             </aside>
