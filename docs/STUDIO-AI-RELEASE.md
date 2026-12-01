@@ -55,3 +55,9 @@ The prior enquiry release was merged through PR #5. Its readonly owner identity 
 ## Credential cleanup
 
 A renamed upstream `.env…` file with nonempty private-provider fields had been tracked despite the intended ignore convention. It is removed from the current index, stays ignored locally, and a **blank `.env.example` is restored**. `SECURITY.md` is made truthful rather than retaining unrelated template support versions. A regression test allows no other tracked `.env*` files. No values are printed/copied into this guide, frontend or tests. If real keys were present, revoke/rotate at each issuer and audit use; removal does not erase Git history/forks/caches. No key rotation or history rewrite is claimed.
+
+## Deployment regression follow-up
+
+Hosting run `46411871271` failed at production-export browser tests **before cloud credentials**; its deployment/rules/index steps did not run. The full signed log host was inaccessible from this sandbox, so its exact test errors could not be independently downloaded. A local build with App Check configured reproduced Auth fixture failures: SDK requests waited for real reCAPTCHA instead of remaining network-fixtured. Test-only shared Playwright fixtures now serve synthetic reCAPTCHA/App Check responses and block real Auth/Firestore/AI effects; application code and production App Check enforcement are unchanged. Local-brief assertions distinguish synthetic background attestation from project transmission. CI now builds with a synthetic nonempty site key to cover this path, and GitHub reporter/short-lived failed-test artifacts make future Hosting test errors inspectable. These fixtures do not establish real attestation or live provider success.
+
+The separate owner grant run `46411875612` completed successfully. Its script confirms the boolean claim via real Auth readback after mutation. Sign out/sign in for a fresh token; this does not mean enquiry rules or the new site were deployed.

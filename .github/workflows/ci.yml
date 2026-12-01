@@ -21,6 +21,8 @@ jobs:
       NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: teknoryn.firebaseapp.com
       NEXT_PUBLIC_FIREBASE_PROJECT_ID: teknoryn
       NEXT_PUBLIC_FIREBASE_APP_ID: fixture-app-id
+      # Exercise the production-configured attestation SDK path with local test-only responses.
+      NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY: fixture-site-key-not-real
       TEST_BASE_URL: http://127.0.0.1:3100
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 test("home navigation, FAQ and concepts are useful", async ({ page }) => {
   await page.goto("/");
@@ -49,7 +49,13 @@ test("local brief validates, saves, restores and downloads without submission", 
   page.on("request", (r) => {
     if (
       ["POST", "PUT", "PATCH", "DELETE"].includes(r.method()) &&
-      !r.url().includes("/_next/")
+      !r.url().includes("/_next/") &&
+      // The exact export may initialize App Check; this synthetic attestation
+      // request is not brief transmission. All real Firebase writes are blocked.
+      ![
+        "firebaseappcheck.googleapis.com",
+        "content-firebaseappcheck.googleapis.com",
+      ].includes(new URL(r.url()).hostname)
     )
       externalWrites.push(r.url());
   });

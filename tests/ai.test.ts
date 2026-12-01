@@ -201,3 +201,27 @@ test("only blank public example env is tracked; private renamed environment file
     );
   }
 });
+
+test("CI exercises configured App Check without shipping any test bypass in the app", () => {
+  const ci = readFileSync(
+    new URL("../.github/workflows/ci.yml", import.meta.url),
+    "utf8",
+  );
+  assert.ok(
+    ci.includes(
+      "NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY: fixture-site-key-not-real",
+    ),
+  );
+  const client = readFileSync(
+    new URL("../src/lib/firebase/client.ts", import.meta.url),
+    "utf8",
+  );
+  for (const marker of [
+    "synthetic-app-check-token",
+    "synthetic-recaptcha-token",
+    "grecaptcha=",
+    "APPCHECK_DEBUG_TOKEN",
+    "PLAYWRIGHT",
+  ])
+    assert.ok(!client.includes(marker));
+});

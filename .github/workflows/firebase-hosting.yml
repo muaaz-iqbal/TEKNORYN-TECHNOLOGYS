@@ -98,3 +98,11 @@ jobs:
         run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only firestore:rules --project teknoryn --non-interactive'
       - name: Publish Hosting only (never rules, functions, storage or SQL)
         run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only hosting --project teknoryn --config .firebase-hosting.generated.json --non-interactive'
+      - name: Retain failed browser diagnostics (synthetic test data only)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosting-browser-diagnostics
+          path: test-results/
+          retention-days: 3
+          if-no-files-found: ignore
