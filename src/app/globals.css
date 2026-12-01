@@ -5742,3 +5742,141 @@ footer {
   color: inherit;
   font-size: 14px;
 }
+
+/* Founder professional profile — Growth v2.2 */
+.founder-hero {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-top: 26px;
+}
+.founder-hero-body h2 {
+  margin: 6px 0 4px;
+  font-size: 30px;
+}
+.founder-tagline {
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+.founder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.founder-chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(120, 180, 255, 0.4);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+}
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.skill-group h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.skill-chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.skill-chips li {
+  border: 1px solid rgba(140, 190, 255, 0.28);
+  background: rgba(10, 24, 48, 0.5);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+}
+.venture-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.venture-card p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+.venture-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.venture-top h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.venture-period {
+  font-size: 12px;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+.venture-role {
+  font-size: 12.5px !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.75;
+}
+.venture-card small {
+  opacity: 0.7;
+  font-size: 12px;
+}
+.founder-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.founder-timeline li {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 18px;
+  border-left: 2px solid rgba(104, 197, 250, 0.45);
+  padding-left: 18px;
+}
+.timeline-period {
+  font-size: 13px;
+  font-weight: 700;
+  color: #68c5fa;
+}
+.founder-timeline h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.founder-principles {
+  margin-top: 16px;
+}
+.principle-card h3 {
+  font-size: 15.5px;
+  margin: 10px 0 6px;
+}
+.principle-card p {
+  font-size: 14px;
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .founder-hero {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .founder-timeline li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

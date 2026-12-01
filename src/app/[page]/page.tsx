@@ -7,7 +7,6 @@ import {
   Mail,
   ShieldCheck,
   Globe2,
-  UserRound,
   FileText,
   MessageSquare,
   Info,
@@ -28,7 +27,7 @@ import { GeoPricing } from "@/components/geo-pricing";
 import { RequirementChat } from "@/features/assistant/requirement-chat";
 import { services, steps, articles, policies } from "@/lib/content";
 import { jsonLd, origin, pageMetadata } from "@/lib/site";
-import Image from "next/image";
+import { FounderProfile } from "@/components/founder-profile";
 const pageInfo: Record<
   string,
   { label: string; title: string; description: string }
@@ -61,7 +60,7 @@ const pageInfo: Record<
     label: "MEET THE FOUNDER",
     title: "Muaaz Iqbal",
     description:
-      "Founder of TEKNORYN TECHNOLOGIES. Human leadership, practical problem-solving, and responsibility for the work we deliver.",
+      "Founder of TEKNORYN TECHNOLOGIES. Full-stack and Android developer from Kasur — commerce, streaming, AI and Urdu-first products, built end-to-end with human accountability.",
   },
   pricing: {
     label: "PRICING & PROPOSALS",
@@ -309,13 +308,25 @@ export default async function PublicPage({
                     "@id": `${origin}/founder/#person`,
                     name: "Muaaz Iqbal",
                     url: `${origin}/founder/`,
-                    jobTitle: "Founder",
+                    jobTitle: "Founder & Lead Developer",
                     worksFor: {
                       "@type": "Organization",
                       name: "TEKNORYN TECHNOLOGIES",
                       url: origin,
                     },
-                    sameAs: ["https://github.com/muaaz-iqbal"],
+                    sameAs: [
+                      "https://github.com/muaaz-iqbal",
+                      "https://mizanora.vercel.app",
+                      "https://barakatwave.vercel.app",
+                    ],
+                    knowsAbout: [
+                      "Next.js",
+                      "TypeScript",
+                      "Android development",
+                      "Firebase",
+                      "AI agents",
+                      "Urdu-first products",
+                    ],
                     address: {
                       "@type": "PostalAddress",
                       addressLocality: "Kasur",
@@ -326,115 +337,7 @@ export default async function PublicPage({
                 }}
               />
             )}
-            <div className="detail-grid">
-              <div className="prose">
-                <div className="founder-identity">
-                  <Image
-                    src="/brand/founder/muaaz-formal.jpeg"
-                    alt="Muaaz Iqbal — Founder of TEKNORYN TECHNOLOGIES"
-                    width={84}
-                    height={84}
-                    style={{ borderRadius: "50%", objectFit: "cover" }}
-                  />
-                  <div>
-                    <h2>Muaaz Iqbal</h2>
-                    <p>Founder · TEKNORYN TECHNOLOGIES</p>
-                  </div>
-                </div>
-                <p>
-                  Muaaz Iqbal is the founder of TEKNORYN TECHNOLOGIES — a
-                  full-stack and Android developer from Kasur, Punjab, Pakistan,
-                  who builds complete products end-to-end: the database, the
-                  checkout, the Android app, the AI assistant, the docs and the
-                  deploy pipeline.
-                </p>
-                <p>
-                  <em>
-                    “Unchi soch. Chhote qadam.” — high thinking, small steps.
-                  </em>{" "}
-                  He tests what he builds on a low-cost phone over a slow
-                  connection, because that is the reality of many of the users
-                  his products serve.
-                </p>
-                <p>
-                  At TEKNORYN, the approach stays straightforward: listen to the
-                  problem, understand the goal, propose a practical solution,
-                  build it, test it, and support the agreed delivery.
-                  AI-assisted workflows may support the process — human review,
-                  clear communication, and approval remain central.
-                </p>
-                <h2>Public build record.</h2>
-                <ul className="check-list">
-                  <CheckItem>
-                    Mizanora — halal online market with 11,000+ products, a Noor
-                    AI assistant, checkout and an Android app
-                  </CheckItem>
-                  <CheckItem>
-                    Asaan Lang — a Pakistan-first programming language you think
-                    in Urdu and write in Roman Urdu
-                  </CheckItem>
-                  <CheckItem>
-                    BarakatWave TV — 800+ live TV channels with an IMDb-backed
-                    cinema section
-                  </CheckItem>
-                  <CheckItem>
-                    SIRAVEX — a premium web IPTV and universal media player
-                    (PWA)
-                  </CheckItem>
-                  <CheckItem>
-                    MI Trade Master — an AI trading-teacher Android app with
-                    paper trading only, no real money
-                  </CheckItem>
-                  <CheckItem>
-                    17 documented builds plus free tools across commerce,
-                    streaming, AI and automation on GitHub
-                  </CheckItem>
-                </ul>
-                <p className="founder-note">
-                  Published with the founder’s approval (December 2026) from his
-                  public GitHub profile. Facts shown: born 27 November 2009 in
-                  Kasur; ICS (Intermediate Computer Science) at Islamia Graduate
-                  College, Kasur; also founder of Mizanora, Muslim Islam Org and
-                  M1 Traders. Project figures are the founder’s own public
-                  record, not client engagements of this company.
-                </p>
-              </div>
-              <aside className="panel" style={{ alignSelf: "start" }}>
-                <UserRound color="#68c5fa" size={26} />
-                <h2 style={{ marginTop: 18 }}>Founder facts.</h2>
-                <p style={{ lineHeight: 1.9 }}>
-                  <strong>Base:</strong> Kasur, Punjab, Pakistan (PKT, UTC+5)
-                  <br />
-                  <strong>Education:</strong> ICS, Islamia Graduate College,
-                  Kasur
-                  <br />
-                  <strong>Focus:</strong> Urdu-first products, AI agents,
-                  commerce, streaming and trading education
-                  <br />
-                  <strong>GitHub:</strong>{" "}
-                  <a href="https://github.com/muaaz-iqbal">muaaz-iqbal</a>
-                  <br />
-                  <strong>Email:</strong> muaaziqbal.vip@gmail.com
-                  <br />
-                  <strong>WhatsApp:</strong>{" "}
-                  <a href="https://wa.me/923062015326">+92 306 2015326</a>
-                </p>
-                <p>
-                  For project discussions, begin with a brief. Please avoid
-                  sharing confidential information until a secure channel and
-                  any required NDA are agreed.
-                </p>
-                <ButtonLink href="/start-project">
-                  Discuss your project
-                </ButtonLink>
-                <div style={{ marginTop: 22 }}>
-                  <TextLink href="/assistant">Plan with the assistant</TextLink>
-                </div>
-                <div style={{ marginTop: 12 }}>
-                  <TextLink href="/about">About the company</TextLink>
-                </div>
-              </aside>
-            </div>
+            <FounderProfile />
           </>
         )}
         {page === "pricing" && (
