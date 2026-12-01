@@ -3,7 +3,16 @@
 This release adds region-aware commercial capability to the public site while
 keeping every existing privacy and honesty boundary intact.
 
-## What is new
+## Admin panel v2.1 (December 2026)
+
+The `/admin` panel now mounts an **Admin Control Toolkit** above the enquiry inbox, for verified boolean-claim admins only:
+
+- **Overview** — live counts (latest 25: new / in review / closed, newest enquiry time) from the same Firestore admin query the inbox already uses. No new collections, rules or analytics; if rules are missing, it shows an honest warning and invents nothing.
+- **Quote helper** — pick any of 60 regions + a service and copy a ready quote line with the 10% first-project discount and the normal rate, straight from the published pricing table.
+- **Site status** — read-only view of build-time public config (business email, WhatsApp, production origin/indexability, AI Help on/off, Search Console verification presence). Changing values = update env + redeploy; secrets are never shown.
+- **Inbox upgrades** — status filter chips (All / new / in review / closed) and a client-side search across name, type, email and reference on the loaded page.
+
+## What is new (v2.0)
 
 | Feature                     | Where                  | Notes                                                                                                                                                                                                                                                                                   |
 | --------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
