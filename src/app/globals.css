@@ -5720,3 +5720,25 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+.admin-ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0 8px;
+}
+.admin-ai-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+.admin-ai-key input {
+  flex: 1;
+  min-width: 260px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(120, 180, 255, 0.35);
+  background: #0a1830;
+  color: inherit;
+  font-size: 14px;
+}

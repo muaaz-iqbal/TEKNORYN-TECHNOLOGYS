@@ -98,8 +98,10 @@ You never submit anything yourself. You never claim the brief was stored.
 
 ## Enforcement checklist before activation (owner)
 
+- [ ] Serving Gemini key configured in **Firebase Console → AI Logic** (server-side; never in the client).
+- [ ] `settings/ai` + `settings/aiSecret` rules reviewed and deployed via the protected workflow, then the **AI agent** tab in `/admin` flips the runtime switch (or keep build-time env control).
 - [ ] Consent gate shown before the first AI message (existing `/ai-help` pattern).
-- [ ] App Check enforced; model name pinned via `NEXT_PUBLIC_FIREBASE_AI_MODEL`.
+- [ ] App Check enforced; model name pinned via the admin panel or `NEXT_PUBLIC_FIREBASE_AI_MODEL`.
 - [ ] Bounded context: only this conversation, max 6 recent turns, no private records.
 - [ ] Regional price anchors injected from `src/lib/geo-pricing.ts`, never free-typed.
 - [ ] Rate limits + cooldowns reused from the existing enquiry policies.

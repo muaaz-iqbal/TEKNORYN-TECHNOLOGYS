@@ -25,6 +25,7 @@ import {
   Info,
 } from "lucide-react";
 import { useAccount } from "@/features/account/auth-provider";
+import { CheckItem } from "@/components/ui";
 import { enquiryError } from "@/lib/enquiries";
 import { enquiryDatabase, displayDate } from "./data";
 import {
@@ -37,12 +38,24 @@ import {
   priceServices,
   type Country,
 } from "@/lib/geo-pricing";
+import {
+  readAiSettings,
+  readAiSecretStatus,
+  saveAiSettings,
+  saveAiSecretKey,
+  removeAiSecretKey,
+  settingsError,
+  aiProviders,
+  type AiRuntimeSettings,
+} from "@/features/ai/runtime";
+import { askFirebaseAi, setAiRuntimeSettings } from "@/features/ai/client";
 
 type Entry = { id: string; data: DocumentData };
 
 const tabLabels = [
   ["overview", "Overview", LayoutDashboard],
   ["quote", "Quote helper", Calculator],
+  ["ai", "AI agent", Sparkles],
   ["site", "Site status", Settings2],
 ] as const;
 
@@ -116,6 +129,7 @@ export function AdminToolkit() {
       </div>
       {tab === "overview" && <AdminOverview />}
       {tab === "quote" && <QuoteHelper />}
+      {tab === "ai" && <AiAgentSettings />}
       {tab === "site" && <SiteStatus />}
     </section>
   );
@@ -347,6 +361,278 @@ function QuoteHelper() {
         planning; the agreed quote currency governs. Renewals (domain, hosting,
         maintenance) must be disclosed before any renewal.
       </p>
+    </div>
+  );
+}
+
+function AiAgentSettings() {
+  const account = useAccount();
+  const uid = account.user?.uid || "";
+  const [saved, setSaved] = useState<AiRuntimeSettings | null>(null);
+  const [secret, setSecret] = useState<{
+    configured: boolean;
+    masked?: string;
+  } | null>(null);
+  const [loadError, setLoadError] = useState("");
+  const [provider, setProvider] =
+    useState<AiRuntimeSettings["provider"]>("firebase-ai");
+  const [model, setModel] = useState("gemini-2.5-flash");
+  const [enabled, setEnabled] = useState(false);
+  const [keyInput, setKeyInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
+  const [testing, setTesting] = useState(false);
+  const [testResult, setTestResult] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    enquiryDatabase()
+      .then(async (db) => {
+        if (!active) return;
+        try {
+          const settings = await readAiSettings(db);
+          const secretStatus = await readAiSecretStatus(db);
+          if (!active) return;
+          setAiRuntimeSettings(settings);
+          setSaved(settings);
+          setSecret(secretStatus);
+          if (settings) {
+            setProvider(settings.provider);
+            setEnabled(settings.enabled);
+            setModel(settings.model);
+          }
+        } catch (e) {
+          if (active) setLoadError(settingsError(e));
+        }
+      })
+      .catch((e) => {
+        if (active) setLoadError(settingsError(e));
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function run(action: () => Promise<void>, successMessage: string) {
+    if (busy || !uid) return;
+    if (!navigator.onLine) {
+      setError("You are offline. Connect before changing AI settings.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      await action();
+      setNotice(successMessage);
+    } catch (e) {
+      setError(
+        e instanceof Error &&
+          e.message &&
+          !String((e as { code?: string }).code)
+          ? e.message
+          : settingsError(e),
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveConfig() {
+    await run(async () => {
+      const db = await enquiryDatabase();
+      await saveAiSettings(db, uid, { provider, enabled, model: model.trim() });
+      const db2 = await enquiryDatabase();
+      const updated = await readAiSettings(db2);
+      setAiRuntimeSettings(updated);
+      setSaved(updated);
+    }, "Firebase confirmed the AI configuration. Public AI Help honours it for verified users.");
+  }
+
+  async function saveKey() {
+    await run(async () => {
+      const db = await enquiryDatabase();
+      await saveAiSecretKey(db, uid, keyInput);
+      setSecret(await readAiSecretStatus(db));
+      setKeyInput("");
+    }, "Firebase confirmed the key was stored in the admin-only secret document.");
+  }
+
+  async function deleteKey() {
+    await run(async () => {
+      const db = await enquiryDatabase();
+      await removeAiSecretKey(db);
+      setSecret({ configured: false });
+    }, "The stored key document was removed.");
+  }
+
+  async function testInference() {
+    if (testing) return;
+    setTesting(true);
+    setError("");
+    setNotice("");
+    setTestResult("");
+    try {
+      const answer = await askFirebaseAi({
+        prompt: "Reply with exactly: READY",
+        history: [],
+        signal: new AbortController().signal,
+        onAttempt: () => {},
+      });
+      setTestResult(`Provider answered: ${answer.slice(0, 120)}`);
+    } catch (e) {
+      setTestResult(
+        e instanceof Error && e.message
+          ? e.message
+          : "The provider did not return an answer. Check App Check, quotas and the model name.",
+      );
+    } finally {
+      setTesting(false);
+    }
+  }
+
+  return (
+    <div className="admin-ai">
+      <p>
+        Turn live AI on or off, choose the model, and store an optional direct
+        provider key — without redeploying. Two things live in different places
+        by design:
+      </p>
+      <ul className="check-list">
+        <CheckItem>
+          <strong>Public AI Help (Firebase AI Logic):</strong> the serving
+          Gemini key belongs in Firebase Console → AI Logic, kept server-side
+          behind App Check. This panel only flips the switch and the model.
+        </CheckItem>
+        <CheckItem>
+          <strong>Direct key (admin-only vault):</strong> stored in
+          settings/aiSecret, readable only by verified admins, never displayed
+          back. It cannot power public inference in this static build; it is for
+          a future trusted backend whose server-side reads bypass client rules.
+        </CheckItem>
+      </ul>
+      {loadError && (
+        <div className="notice notice-warning" role="alert">
+          <Info size={18} />
+          <p>{loadError}</p>
+        </div>
+      )}
+      <div className="admin-quote-controls">
+        <label>
+          Provider
+          <select
+            value={provider}
+            onChange={(e) =>
+              setProvider(e.target.value as AiRuntimeSettings["provider"])
+            }
+            style={selectStyle}
+            disabled={busy}
+          >
+            {aiProviders.map((value) => (
+              <option key={value} value={value}>
+                {value === "firebase-ai"
+                  ? "Firebase AI Logic (public, recommended)"
+                  : "Direct key (admin-side / future backend)"}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Stable Gemini model
+          <input
+            value={model}
+            onChange={(e) => setModel(e.target.value)}
+            maxLength={120}
+            placeholder="gemini-2.5-flash"
+            disabled={busy}
+            style={{ ...selectStyle, maxWidth: 240 }}
+          />
+        </label>
+        <label className="checkbox-row" style={{ marginTop: 24 }}>
+          <input
+            type="checkbox"
+            checked={enabled}
+            onChange={(e) => setEnabled(e.target.checked)}
+            disabled={busy}
+          />
+          <span>Live AI enabled</span>
+        </label>
+      </div>
+      <div className="admin-ai-actions">
+        <button
+          className="button button-small"
+          disabled={busy}
+          onClick={() => void saveConfig()}
+        >
+          Save AI configuration
+        </button>
+        <button
+          className="button button-secondary button-small"
+          disabled={busy || testing || !enabled || provider !== "firebase-ai"}
+          onClick={() => void testInference()}
+        >
+          {testing ? "Asking the provider…" : "Test live inference"}
+        </button>
+      </div>
+      <p className="auth-small">
+        Stored configuration:{" "}
+        {saved
+          ? `${saved.provider} · ${saved.enabled ? "enabled" : "disabled"} · ${saved.model} · updated ${displayDate(saved.updatedAt)}`
+          : "no runtime configuration saved yet — the build-time environment applies"}
+        {secret?.configured
+          ? ` · direct key stored (${secret.masked})`
+          : " · no direct key stored"}
+      </p>
+      {testResult && (
+        <div className="notice" role="status">
+          <Sparkles size={18} />
+          <p>{testResult}</p>
+        </div>
+      )}
+      <h3>Direct provider key (optional)</h3>
+      <div className="admin-ai-key">
+        <input
+          type="password"
+          value={keyInput}
+          onChange={(e) => setKeyInput(e.target.value)}
+          maxLength={300}
+          placeholder="AIza… — write-only; existing keys are never shown"
+          disabled={busy}
+          autoComplete="off"
+          aria-label="Direct provider API key"
+        />
+        <button
+          className="button button-secondary button-small"
+          disabled={busy || !keyInput.trim()}
+          onClick={() => void saveKey()}
+        >
+          Store key
+        </button>
+        <button
+          className="button button-secondary button-small"
+          disabled={busy || !secret?.configured}
+          onClick={() => void deleteKey()}
+        >
+          Remove stored key
+        </button>
+      </div>
+      <p className="auth-small">
+        Keys are validated for shape only and never logged or echoed. If this
+        key was ever exposed elsewhere, rotate it in Google AI Studio. Storing a
+        key here does not route public traffic through it — public inference
+        requires the Firebase AI Logic provider.
+      </p>
+      {notice && (
+        <div className="notice" role="status">
+          <p>{notice}</p>
+        </div>
+      )}
+      {error && (
+        <div className="notice notice-warning" role="alert">
+          <p>{error}</p>
+        </div>
+      )}
     </div>
   );
 }

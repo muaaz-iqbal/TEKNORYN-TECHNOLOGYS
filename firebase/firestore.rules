@@ -63,6 +63,35 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/enquiries/$(request.resource.data.enquiryId)/messages/$(request.resource.data.messageId)).data.createdAt == request.time;
       allow delete: if false;
     }
+    // Runtime AI configuration owned by the admin panel. settings/ai carries no
+    // secret: verified users read the activation switch and model; verified
+    // admins write it. settings/aiSecret holds an optional direct provider key
+    // (Gemini AIza shape), readable and writable by verified admins only so a
+    // future trusted backend (Admin SDK reads bypass client rules) can consume
+    // it. Fixed IDs; no listing; settings/ai is never deleted.
+    match /settings/ai {
+      allow get: if verified();
+      allow create, update: if admin()
+        && request.resource.data.keys().hasAll(['provider','enabled','model','updatedAt','updatedBy'])
+        && request.resource.data.keys().hasOnly(['provider','enabled','model','updatedAt','updatedBy'])
+        && request.resource.data.provider in ['firebase-ai','gemini-key']
+        && request.resource.data.enabled is bool
+        && text(request.resource.data,'model',1,120)
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.updatedBy == request.auth.uid;
+      allow delete: if false;
+    }
+    match /settings/aiSecret {
+      allow get: if admin();
+      allow create, update: if admin()
+        && request.resource.data.keys().hasAll(['apiKey','updatedAt','updatedBy'])
+        && request.resource.data.keys().hasOnly(['apiKey','updatedAt','updatedBy'])
+        && request.resource.data.apiKey is string
+        && request.resource.data.apiKey.matches('^AIza[A-Za-z0-9_-]{20,}$')
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.updatedBy == request.auth.uid;
+      allow delete: if admin();
+    }
     // No public uploads, role documents, mail queue, financial writes, or unrelated data access.
     match /{document=**} { allow read, write: if false; }
   }

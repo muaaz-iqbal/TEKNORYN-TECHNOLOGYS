@@ -3,6 +3,16 @@
 This release adds region-aware commercial capability to the public site while
 keeping every existing privacy and honesty boundary intact.
 
+## Admin AI settings (v2.2 — API keys from the admin panel)
+
+The Admin Control Toolkit gains an **AI agent** tab that manages live AI without a redeploy:
+
+- **Runtime switch (`settings/ai`):** provider (`firebase-ai` or `gemini-key`), stable Gemini model and an enabled toggle. Verified users' AI Help reads it at request time; if it is missing or undeployable, the build-time environment applies unchanged. Writable only by verified admins.
+- **Direct key vault (`settings/aiSecret`):** an optional provider key stored in an admin-only Firestore document. Write-only UI (never displayed back — only the masked tail), shape-checked (`AIza…`), removable, auditable `updatedAt`/`updatedBy`.
+- **Boundary kept honestly:** a direct key **cannot** power public inference in this static build — the production CSP only allows the Firebase AI Logic endpoint, and a raw key in every visitor's browser would be public. Public AI goes through the Firebase AI Logic backend, whose serving key is configured once in **Firebase Console → AI Logic**. The stored direct key exists for administrator-side checks and a future trusted backend (Admin SDK reads bypass client rules).
+- **Rules gate:** `settings/ai` (verified read, admin write) and `settings/aiSecret` (admin-only) are new Firestore rules with emulator coverage (`tests/rules/settings.test.mjs`). They deploy only through the owner's protected `deploy_enquiries` workflow after review — until then the panel shows an honest "rules not deployed" warning and nothing is stored.
+- **Test live inference:** one fixed ping through the real gate (verified account, App Check, budget limits) so the owner can confirm the switch end-to-end.
+
 ## Admin panel v2.1 (December 2026)
 
 The `/admin` panel now mounts an **Admin Control Toolkit** above the enquiry inbox, for verified boolean-claim admins only:
