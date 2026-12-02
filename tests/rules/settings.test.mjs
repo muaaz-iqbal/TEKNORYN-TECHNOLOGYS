@@ -1,6 +1,8 @@
 // REAL Firestore rules emulator tests for the admin-managed AI settings.
 // Runs on the GitHub-hosted runner (Java 21 + pinned CLI); refuses to run in
-// production fallback locally. demo-teknoryn only — never real credentials.
+// production fallback locally. Uses its own isolated demo project so two
+// concurrent node --test processes never clear each other's Firestore data
+// (the shared emulator hosts arbitrary project namespaces).
 import { before, after, beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -18,7 +20,7 @@ import {
   Timestamp,
 } from "firebase/firestore";
 
-const projectId = "demo-teknoryn";
+const projectId = "demo-teknoryn-settings";
 let env;
 const db = (uid = "owner", claims = {}) =>
   env
