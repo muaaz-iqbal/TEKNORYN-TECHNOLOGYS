@@ -19,13 +19,28 @@ const base = {
   model: "gemini-2.5-flash",
 };
 
-test("provider and model validation accept stable Gemini names only", () => {
+test("provider and model validation accept the catalog providers and models", () => {
   for (const provider of aiProviders) assert.ok(isAiProvider(provider));
-  assert.ok(!isAiProvider("openai"));
+  assert.ok(!isAiProvider("claude"));
   assert.ok(!isAiProvider(undefined));
   assert.ok(validAiSettings(base));
-  assert.ok(!validAiSettings({ ...base, provider: "openai" }));
+  // Providers outside the catalog are rejected.
+  assert.ok(!validAiSettings({ ...base, provider: "claude" as never }));
   assert.ok(!validAiSettings({ ...base, enabled: "yes" }));
+  // Each catalog provider accepts its own model family and rejects others.
+  assert.ok(
+    validAiSettings({ ...base, provider: "anthropic", model: "claude-opus-4" }),
+  );
+  assert.ok(
+    validAiSettings({ ...base, provider: "openai", model: "gpt-5" }),
+  );
+  assert.ok(
+    !validAiSettings({ ...base, provider: "anthropic", model: "gemini-2.5-flash" }),
+  );
+  assert.ok(
+    !validAiSettings({ ...base, provider: "openai", model: "claude-sonnet-4" }),
+  );
+  // The public firebase-ai provider still only accepts stable Gemini names.
   for (const bad of [
     "",
     "gpt-4o",

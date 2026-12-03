@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer";
 import { origin } from "@/lib/site";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { MotionExperience } from "@/features/experience/motion";
+import { PageTracker } from "@/features/analytics/page-tracker";
 import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: origin ? new URL(origin) : undefined,
@@ -41,6 +42,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
+        <PageTracker />
         <MotionExperience>
           <Header />
           <main id="main-content">

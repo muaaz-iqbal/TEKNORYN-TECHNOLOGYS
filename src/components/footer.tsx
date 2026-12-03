@@ -34,9 +34,15 @@ export function Footer() {
           <Link href="/assistant">Plan with Assistant</Link>
         </div>
         <div>
-          <h3>Company</h3>
+          <h3>Studio</h3>
+          <Link href="/ai">AI Models</Link>
+          <Link href="/chat">Studio Chat</Link>
+          <Link href="/face-search">Face Search</Link>
           <Link href="/about">About TEKNORYN</Link>
           <Link href="/founder">Meet the Founder</Link>
+        </div>
+        <div>
+          <h3>Company</h3>
           <Link href="/insights">Insights</Link>
           <a href={`mailto:${businessEmail}`}>
             Email TEKNORYN

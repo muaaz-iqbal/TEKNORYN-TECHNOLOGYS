@@ -16,8 +16,14 @@ import {
   HeartHandshake,
   Command,
   Layers3,
+  Camera,
 } from "lucide-react";
-import { services, steps, projects } from "@/lib/content";
+import {
+  services,
+  steps,
+  projects,
+  chatProject,
+} from "@/lib/content";
 import {
   ButtonLink,
   Eyebrow,
@@ -27,6 +33,9 @@ import {
 } from "@/components/ui";
 import { HeroVisual, ProjectPreview } from "@/components/project-preview";
 import { FAQList } from "@/components/faq";
+import { ModelShowcase } from "@/components/model-showcase";
+import { DealCards, StatsStrip } from "@/components/deal-cards";
+import { ProAmbient, Reveal } from "@/components/pro-motion";
 import { pageMetadata, jsonLd, origin } from "@/lib/site";
 export const metadata = pageMetadata(
   "Build Intelligent. Solve Better.",
@@ -36,6 +45,7 @@ export const metadata = pageMetadata(
 export default function Home() {
   return (
     <>
+      <ProAmbient />
       {origin && (
         <script
           type="application/ld+json"
@@ -359,6 +369,137 @@ export default function Home() {
             simulated.
           </small>
         </div>
+      </section>
+      <section className="section container">
+        <div className="section-top">
+          <div>
+            <Eyebrow>AI MODEL LAUNCH</Eyebrow>
+            <h2>
+              Models chosen for the work.
+              <br />
+              <span>The studio AI catalog.</span>
+            </h2>
+            <p className="section-caption">
+              Muaaz Iqbal’s studio AI catalog — Opus for deep reasoning, Sonnet
+              for fast everyday assistant work, and the integrated Gemini path.
+              Owner-selected and consent-gated.
+            </p>
+          </div>
+          <TextLink href="/ai/">View the catalog</TextLink>
+        </div>
+        <ModelShowcase />
+      </section>
+      <section className="section container">
+        <div className="section-top">
+          <div>
+            <Eyebrow>LATEST PROJECT · STUDIO CHAT</Eyebrow>
+            <h2>
+              Chat that feels fast.
+              <br />
+              <span>Built to feel like an app.</span>
+            </h2>
+            <p className="section-caption">
+              An animated, app-like conversational experience for project
+              planning — the studio’s latest chat showcase. Everything runs
+              locally in your browser.
+            </p>
+          </div>
+          <TextLink href="/chat/">Open the showcase</TextLink>
+        </div>
+        <div className="project-grid">
+          <Reveal
+            href="/chat/"
+            className="project-card-pro"
+            delay={1}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <span
+                className="service-icon icon-3"
+                style={{ width: 46, height: 46, borderRadius: 12 }}
+              >
+                <MessagesSquare size={22} />
+              </span>
+              <span className="deal-badge">Latest project</span>
+            </div>
+            <h3>{chatProject.name}</h3>
+            <p>{chatProject.description}</p>
+            <div className="best-for">
+              {chatProject.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+            <span
+              className="service-learn"
+              style={{ display: "inline-flex", marginTop: 16, gap: 6 }}
+            >
+              Open the chat showcase
+              <ArrowUpRight size={13} />
+            </span>
+          </Reveal>
+          <Reveal
+            href="/face-search/"
+            className="project-card-pro"
+            delay={2}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <span
+                className="service-icon icon-4"
+                style={{ width: 46, height: 46, borderRadius: 12 }}
+              >
+                <Camera size={22} />
+              </span>
+              <span className="deal-badge">Experience</span>
+            </div>
+            <h3>Face Search</h3>
+            <p>
+              A local, privacy-first face matching experience — capture and
+              match entirely on your device.
+            </p>
+            <div className="best-for">
+              <span>Camera</span>
+              <span>Local matching</span>
+              <span>Privacy-first</span>
+            </div>
+            <span
+              className="service-learn"
+              style={{ display: "inline-flex", marginTop: 16, gap: 6 }}
+            >
+              Try the experience
+              <ArrowUpRight size={13} />
+            </span>
+          </Reveal>
+        </div>
+      </section>
+      <section className="section container">
+        <div className="section-top">
+          <div>
+            <Eyebrow>GOOD TO KNOW · OFFERS</Eyebrow>
+            <h2>
+              Offers worth knowing.
+              <br />
+              <span>Properly animated, properly real.</span>
+            </h2>
+            <p className="section-caption">
+              Every offer below is genuine and confirmed in the written quote —
+              no fake discounts, no inflated sale prices.
+            </p>
+          </div>
+          <TextLink href="/pricing/">See pricing</TextLink>
+        </div>
+        <DealCards />
+      </section>
+      <section className="section container">
+        <div className="section-top" style={{ justifyContent: "center", textAlign: "center" }}>
+          <div>
+            <Eyebrow>THE STUDIO AT A GLANCE</Eyebrow>
+            <h2>
+              A focused studio.
+              <br />
+              <span>Built to deliver.</span>
+            </h2>
+          </div>
+        </div>
+        <StatsStrip />
       </section>
       <CTA />
     </>

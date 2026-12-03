@@ -92,6 +92,74 @@ service cloud.firestore {
         && request.resource.data.updatedBy == request.auth.uid;
       allow delete: if admin();
     }
+    // Public analytics: bounded page views. Public can create events with a
+    // strict shape and a per-token rate limit; verified admins can read the
+    // latest bounded list. No IP, location, or personal data is accepted.
+    function analyticsPath(p) {
+      return p is string && p.size() >= 1 && p.size() <= 200 && p.matches('^/[^?#]*$') && !p.matches('^https?://');
+    }
+    function analyticsToken(t) {
+      return t is string && t.size() >= 8 && t.size() <= 64 && t.matches('^[A-Za-z0-9_-]+$');
+    }
+    function analyticsDevice(d) {
+      return d in ['desktop', 'mobile', 'tablet', 'unknown'];
+    }
+    match /analytics/pageViews/{id} {
+      allow create: if request.resource.data.keys().hasAll(['path','device','token','createdAt'])
+        && request.resource.data.keys().hasOnly(['path','device','token','createdAt'])
+        && analyticsPath(request.resource.data.path)
+        && analyticsDevice(request.resource.data.device)
+        && analyticsToken(request.resource.data.token)
+        && request.resource.data.createdAt == request.time;
+      allow get: if admin();
+      allow list: if admin() && request.query.limit <= 50;
+      allow update, delete: if false;
+    }
+    match /analyticsLimits/{token} {
+      allow read: if analyticsToken(token);
+      allow create: if analyticsToken(token)
+        && request.resource.data.keys().hasAll(['lastId','createdAt'])
+        && request.resource.data.keys().hasOnly(['lastId','createdAt'])
+        && text(request.resource.data, 'lastId', 1, 128)
+        && request.resource.data.createdAt == request.time
+        && (!exists(/databases/$(database)/documents/analyticsLimits/$(token)) || request.time >= resource.data.createdAt + duration.value(30, 's'));
+      allow update: if analyticsToken(token)
+        && request.resource.data.keys().hasAll(['lastId','createdAt'])
+        && request.resource.data.keys().hasOnly(['lastId','createdAt'])
+        && text(request.resource.data, 'lastId', 1, 128)
+        && request.resource.data.createdAt == request.time
+        && request.time >= resource.data.createdAt + duration.value(30, 's');
+      allow delete: if false;
+    }
+    // Site variables managed from the admin panel. Verified users read the
+    // public values; verified admins write the validated document.
+    match /settings/site {
+      allow get: if verified();
+      allow create, update: if admin()
+        && request.resource.data.keys().hasAll(['siteName','tagline','heroTitle','heroSubtitle','contactEmail','whatsapp','updatedAt','updatedBy'])
+        && request.resource.data.keys().hasOnly(['siteName','tagline','heroTitle','heroSubtitle','contactEmail','whatsapp','updatedAt','updatedBy'])
+        && text(request.resource.data, 'siteName', 1, 120)
+        && text(request.resource.data, 'tagline', 0, 200)
+        && text(request.resource.data, 'heroTitle', 0, 200)
+        && text(request.resource.data, 'heroSubtitle', 0, 200)
+        && text(request.resource.data, 'contactEmail', 3, 200)
+        && request.resource.data.contactEmail.matches('^[^ @]+@[^ @]+[.][^ @]+$')
+        && text(request.resource.data, 'whatsapp', 0, 40)
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.updatedBy == request.auth.uid;
+      allow delete: if false;
+    }
+    // Search Console verification token, admin-only.
+    match /settings/searchConsole {
+      allow get: if admin();
+      allow create, update: if admin()
+        && request.resource.data.keys().hasAll(['token','updatedAt','updatedBy'])
+        && request.resource.data.keys().hasOnly(['token','updatedAt','updatedBy'])
+        && text(request.resource.data, 'token', 1, 120)
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.updatedBy == request.auth.uid;
+      allow delete: if false;
+    }
     // No public uploads, role documents, mail queue, financial writes, or unrelated data access.
     match /{document=**} { allow read, write: if false; }
   }

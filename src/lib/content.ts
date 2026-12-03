@@ -607,3 +607,121 @@ export const policies = [
     ],
   },
 ];
+
+/**
+ * Studio AI model catalog. These are the model families the studio can
+ * configure for AI-assisted work. The owner selects the active provider and
+ * model from the admin panel; live public inference stays owner-gated and is
+ * off by default. No model is claimed to be deployed without owner activation.
+ */
+export const aiModels = [
+  {
+    slug: "opus",
+    family: "Claude Opus",
+    badge: "Most capable",
+    blurb:
+      "The strongest model family for deep planning, complex reasoning and long documents — chosen when quality matters more than speed.",
+    bestFor: ["Complex project planning", "Architecture decisions", "Long-form analysis"],
+    speed: "measured",
+  },
+  {
+    slug: "sonnet",
+    family: "Claude Sonnet",
+    badge: "Balanced",
+    blurb:
+      "A balanced model family for everyday assistant work — strong quality with lower latency, ideal for chat and quick iteration.",
+    bestFor: ["Chat assistants", "Fast drafting", "Iterative workflows"],
+    speed: "fast",
+  },
+  {
+    slug: "gemini",
+    family: "Gemini · Firebase AI Logic",
+    badge: "Integrated",
+    blurb:
+      "The integrated Firebase AI Logic path with App Check, safety settings and bounded context — the approved browser inference route.",
+    bestFor: ["Browser assistants", "App Check enforced flows", "Firebase-native apps"],
+    speed: "fast",
+  },
+] as const;
+
+/** Latest project showcase — the studio chat experience. */
+export const chatProject = {
+  slug: "studio-chat",
+  name: "Studio Chat",
+  category: "AI & Automation",
+  type: "Latest project",
+  description:
+    "A fast, animated conversational experience for project planning — a public showcase of the studio's latest chat work.",
+  color: "violet",
+  tags: ["Chat", "AI assistant", "Latest project"],
+  scope:
+    "Explore a polished chat interface with live animation, bounded context and a clear handover path to a human.",
+  features: [
+    "Animated, app-like chat surface",
+    "Bounded conversation context",
+    "Explicit consent before any live AI",
+  ],
+};
+
+/** Animated offer / deal cards shown across the public site. */
+export const deals = [
+  {
+    slug: "launch-discount",
+    badge: "New client",
+    title: "10% first-project discount",
+    description:
+      "New clients get 10% off their first agreed project — already built into the published regional prices, confirmed in the written quote.",
+    highlight: true,
+  },
+  {
+    slug: "free-domain",
+    badge: "Launch package",
+    title: "Free .com domain for year one",
+    description:
+      "Starter website launches include a free .com domain for the first year, along with first-year hosting and a responsive build.",
+    highlight: false,
+  },
+  {
+    slug: "free-seo",
+    badge: "Included",
+    title: "Basic SEO setup included",
+    description:
+      "Every launch package includes a basic technical SEO foundation and an accessibility check before handover.",
+    highlight: false,
+  },
+  {
+    slug: "free-consultation",
+    badge: "No pressure",
+    title: "Free discovery conversation",
+    description:
+      "Describe your problem and get a practical scoping conversation — no technical brief required to start.",
+    highlight: false,
+  },
+] as const;
+
+/** Animated studio stats for the hero / about sections. */
+export const studioStats = [
+  { label: "Services", value: 14, suffix: "" },
+  { label: "Concept projects", value: 4, suffix: "" },
+  { label: "AI model families", value: 3, suffix: "" },
+  { label: "Regions priced", value: 2, suffix: "+" },
+] as const;
+
+/** Face search feature description for the public showcase. */
+export const faceSearchFeature = {
+  slug: "face-search",
+  name: "Face Search",
+  category: "AI & Automation",
+  type: "Experience",
+  description:
+    "A local, privacy-first face matching experience — capture from your camera and match against a gallery entirely on your device. No faces leave your browser.",
+  color: "cyan",
+  tags: ["Camera", "Local matching", "Privacy-first"],
+  scope:
+    "An honest in-browser demo of camera capture and local similarity matching, with clear limits and no cloud face data.",
+  features: [
+    "Camera capture with live preview",
+    "Local on-device matching demo",
+    "No face data sent to any server",
+  ],
+};

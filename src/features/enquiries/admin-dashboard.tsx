@@ -23,6 +23,7 @@ import {
   ShieldCheck,
   RefreshCw,
   Info,
+  BarChart3,
 } from "lucide-react";
 import { useAccount } from "@/features/account/auth-provider";
 import { CheckItem } from "@/components/ui";
@@ -46,17 +47,27 @@ import {
   removeAiSecretKey,
   settingsError,
   aiProviders,
+  aiModelCatalog,
+  providerLabel,
   type AiRuntimeSettings,
 } from "@/features/ai/runtime";
 import { askFirebaseAi, setAiRuntimeSettings } from "@/features/ai/client";
+import {
+  AnalyticsPanel,
+  VariablesPanel,
+  SearchConsolePanel,
+} from "@/features/admin/admin-panels";
 
 type Entry = { id: string; data: DocumentData };
 
 const tabLabels = [
   ["overview", "Overview", LayoutDashboard],
+  ["analytics", "Analytics", BarChart3],
   ["quote", "Quote helper", Calculator],
   ["ai", "AI agent", Sparkles],
-  ["site", "Site status", Settings2],
+  ["variables", "Variables", Settings2],
+  ["search", "Search console", Search],
+  ["site", "Site status", Globe2],
 ] as const;
 
 type TabKey = (typeof tabLabels)[number][0];
@@ -128,8 +139,11 @@ export function AdminToolkit() {
         ))}
       </div>
       {tab === "overview" && <AdminOverview />}
+      {tab === "analytics" && <AnalyticsPanel />}
       {tab === "quote" && <QuoteHelper />}
       {tab === "ai" && <AiAgentSettings />}
+      {tab === "variables" && <VariablesPanel />}
+      {tab === "search" && <SearchConsolePanel />}
       {tab === "site" && <SiteStatus />}
     </section>
   );
@@ -523,31 +537,37 @@ function AiAgentSettings() {
           Provider
           <select
             value={provider}
-            onChange={(e) =>
-              setProvider(e.target.value as AiRuntimeSettings["provider"])
-            }
+            onChange={(e) => {
+              const next = e.target.value as AiRuntimeSettings["provider"];
+              setProvider(next);
+              // Jump to the first model of the newly selected provider.
+              const first = aiModelCatalog[next].models[0];
+              if (first) setModel(first);
+            }}
             style={selectStyle}
             disabled={busy}
           >
             {aiProviders.map((value) => (
               <option key={value} value={value}>
-                {value === "firebase-ai"
-                  ? "Firebase AI Logic (public, recommended)"
-                  : "Direct key (admin-side / future backend)"}
+                {providerLabel(value)}
               </option>
             ))}
           </select>
         </label>
         <label>
-          Stable Gemini model
-          <input
+          Model
+          <select
             value={model}
             onChange={(e) => setModel(e.target.value)}
-            maxLength={120}
-            placeholder="gemini-2.5-flash"
             disabled={busy}
-            style={{ ...selectStyle, maxWidth: 240 }}
-          />
+            style={{ ...selectStyle, maxWidth: 320 }}
+          >
+            {aiModelCatalog[provider].models.map((m) => (
+              <option key={m} value={m}>
+                {m}
+              </option>
+            ))}
+          </select>
         </label>
         <label className="checkbox-row" style={{ marginTop: 24 }}>
           <input

@@ -10,6 +10,13 @@ export const aiLimits = {
 export const AI_MODEL_PATTERN = /^gemini-[a-z0-9][a-z0-9.-]{2,70}$/;
 export const AI_MODEL_FORBIDDEN =
   /live|image|audio|tts|vision|preview|experimental|latest/;
+/** Per-provider model patterns for the admin catalog. */
+export const AI_MODEL_PATTERNS: Record<string, RegExp> = {
+  "firebase-ai": /^gemini-[a-z0-9][a-z0-9.-]{2,70}$/,
+  "gemini-key": /^gemini-[a-z0-9][a-z0-9.-]{2,70}$/,
+  anthropic: /^claude-[a-z0-9][a-z0-9.-]{1,60}$/,
+  openai: /^gpt-[a-z0-9][a-z0-9.-]{0,40}$/,
+};
 export type AiMessage = { role: "user" | "model"; text: string };
 export type AiConfiguration = {
   enabled: boolean;

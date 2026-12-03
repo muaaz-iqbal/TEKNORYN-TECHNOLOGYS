@@ -6,7 +6,7 @@ import {
   serverTimestamp,
   type Firestore,
 } from "firebase/firestore";
-import { AI_MODEL_PATTERN, AI_MODEL_FORBIDDEN } from "./policy";
+import { AI_MODEL_FORBIDDEN, AI_MODEL_PATTERNS } from "./policy";
 
 /**
  * Runtime AI settings, managed from the admin panel (no redeploy needed):
@@ -22,7 +22,12 @@ import { AI_MODEL_PATTERN, AI_MODEL_FORBIDDEN } from "./policy";
  *    trusted backend, whose Admin SDK reads bypass client rules.
  */
 
-export const aiProviders = ["firebase-ai", "gemini-key"] as const;
+export const aiProviders = [
+  "firebase-ai",
+  "gemini-key",
+  "anthropic",
+  "openai",
+] as const;
 export type AiProvider = (typeof aiProviders)[number];
 export type AiRuntimeSettings = {
   provider: AiProvider;
@@ -31,6 +36,40 @@ export type AiRuntimeSettings = {
   updatedAt?: unknown;
   updatedBy?: string;
 };
+
+/**
+ * Model catalog offered in the admin panel. Public browser inference only runs
+ * through the `firebase-ai` provider (Gemini via Firebase AI Logic with App
+ * Check). The other providers are admin-side configuration for a future
+ * trusted backend whose server-side reads bypass client rules — a direct key
+ * in the browser would be public and cannot power public inference in this
+ * static build.
+ */
+export const aiModelCatalog: Record<
+  AiProvider,
+  { label: string; models: string[] }
+> = {
+  "firebase-ai": {
+    label: "Firebase AI Logic (public, recommended)",
+    models: ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"],
+  },
+  "gemini-key": {
+    label: "Direct Gemini key (admin-side / future backend)",
+    models: ["gemini-2.5-flash", "gemini-2.5-pro"],
+  },
+  anthropic: {
+    label: "Anthropic — Claude (admin-side / future backend)",
+    models: ["claude-opus-4", "claude-sonnet-4", "claude-sonnet-4-5"],
+  },
+  openai: {
+    label: "OpenAI (admin-side / future backend)",
+    models: ["gpt-5", "gpt-5-mini", "gpt-4.1"],
+  },
+};
+
+export function providerLabel(provider: AiProvider): string {
+  return aiModelCatalog[provider].label;
+}
 
 const rulesNotDeployed =
   "The AI settings rules are not deployed yet. Review and deploy the protected Firestore rules (settings/ai and settings/aiSecret) first, then retry. Nothing was changed.";
@@ -51,7 +90,7 @@ export function validAiSettings(value: unknown): boolean {
     typeof data.model === "string" &&
     data.model.length >= 1 &&
     data.model.length <= 120 &&
-    AI_MODEL_PATTERN.test(data.model) &&
+    AI_MODEL_PATTERNS[data.provider as AiProvider].test(data.model) &&
     !AI_MODEL_FORBIDDEN.test(data.model)
   );
 }
