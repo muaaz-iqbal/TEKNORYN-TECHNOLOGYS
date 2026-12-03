@@ -6,6 +6,14 @@ import { ErrorBoundary } from "@/components/error-boundary";
 import { MotionExperience } from "@/features/experience/motion";
 import { PageTracker } from "@/features/analytics/page-tracker";
 import "./globals.css";
+
+// Google Search Console site verification token. This is a public value meant
+// to appear in the page HTML; it is not a secret. A build-time environment
+// variable still overrides it for future changes.
+const GOOGLE_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  "PiedLWGigl4PJjb1sUkoYc7PjDy9AjBX02JwfnO1gZg";
+
 export const metadata: Metadata = {
   metadataBase: origin ? new URL(origin) : undefined,
   title: {
@@ -15,10 +23,10 @@ export const metadata: Metadata = {
   description:
     "Thoughtful websites, web applications, and AI-assisted solutions. Human-led technology services founded by Muaaz Iqbal.",
   robots: { index: !!origin, follow: !!origin },
-  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+  ...(GOOGLE_SITE_VERIFICATION
     ? {
         verification: {
-          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+          google: GOOGLE_SITE_VERIFICATION,
         },
       }
     : {}),
