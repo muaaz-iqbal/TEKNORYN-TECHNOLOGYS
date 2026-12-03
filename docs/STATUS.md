@@ -1,6 +1,38 @@
 # TEKNORYN TECHNOLOGIES · current delivery status
 
-Updated 2026-11-29. Branch: `arena/56907ca2-teknoryn-technologys`.
+Updated 2026-12-03. Branch: `arena/3c9d23b2-teknoryn-technologys`.
+
+## Pro Level v3 upgrade — current branch
+
+A big public + admin upgrade on top of the enquiry release:
+
+- **Pro-level animation system**: ambient drifting-gradient + grid background,
+  gradient text, shimmer, glass surfaces, scroll-reveal, animated counters,
+  live pulse badges, floating orbs, app-like shells and animated deal/model
+  cards. Respects `prefers-reduced-motion` and the in-page motion pause.
+- **New public pages**: `/ai` (Muaaz Iqbal's AI model catalog — Claude Opus,
+  Claude Sonnet, Gemini/Firebase AI Logic), `/chat` (Studio Chat — latest
+  project showcase, app-like animated chat, local demo), `/face-search`
+  (local, privacy-first camera capture + on-device matching demo).
+- **Home page**: AI model launch, latest-project showcase, animated offer/deal
+  cards, animated studio stats.
+- **Admin panel**: new **Analytics** tab (bounded public page-view tracking —
+  path + coarse device + rate-limit token only, no IP/location/personal data,
+  admin-read), **Variables** tab (admin-settable site variables in
+  `settings/site`), **Search Console** tab (sitemap/robots URLs + runtime
+  verification token in `settings/searchConsole`), and an expanded **AI** tab
+  with a multi-provider model catalog (firebase-ai, gemini-key, anthropic,
+  openai).
+- **SEO/sitemap**: new public routes added to `sitemap.xml` and `robots.txt`.
+
+All new Firestore rules (analytics, settings/site, settings/searchConsole)
+follow the existing deny-by-default + explicit-allow pattern. Live AI stays
+owner-gated and off by default; non-firebase providers are admin-side config
+for a future trusted backend, never public browser inference.
+
+Latest local checks: **65 unit/contract tests**, typecheck, lint, build,
+static export (52 HTML / 2,709 references). Browser/e2e and live deployment
+gates still apply before release.
 
 ## Studio 0.2 upgrade — current branch
 

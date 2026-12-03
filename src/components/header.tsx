@@ -10,6 +10,7 @@ const links = [
   ["How We Work", "/how-we-work"],
   ["About", "/about"],
   ["Insights", "/insights"],
+  ["AI", "/ai"],
 ];
 export function Header() {
   const pathname = usePathname();
@@ -71,6 +72,8 @@ export function Header() {
         >
           {[
             ...links,
+            ["Chat", "/chat/"],
+            ["Face Search", "/face-search/"],
             ["AI Help", "/ai-help/"],
             ["Client Portal", "/portal"],
             ["Start a Project", "/start-project"],
