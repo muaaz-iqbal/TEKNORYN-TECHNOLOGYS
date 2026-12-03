@@ -98,7 +98,18 @@ jobs:
         if: inputs.deploy_enquiries
         run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only firestore:rules --project teknoryn --non-interactive'
       - name: Publish Hosting only (never rules, functions, storage or SQL)
+        # Always publish Hosting so a rules-deploy problem never blocks the
+        # site update. Rules status is reported separately by the gate below.
+        if: always()
         run: '"$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only hosting --project teknoryn --config .firebase-hosting.generated.json --non-interactive'
+      - name: Rules deploy status gate (Hosting already published)
+        # If rules were requested but did not deploy, the site is still updated,
+        # but we must not claim success. Fail here with an actionable message.
+        if: inputs.deploy_enquiries && failure()
+        run: |
+          echo "::error::Enquiry rules deploy did not complete. Hosting was published, but Firestore enquiry rules were NOT updated."
+          echo "::error::Fix the rules-deploy permission (grant roles/firebaserules.admin to the deploy service account on the teknoryn project), then re-run this workflow with deploy_enquiries enabled."
+          exit 1
       - name: Retain failed browser diagnostics (synthetic test data only)
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
