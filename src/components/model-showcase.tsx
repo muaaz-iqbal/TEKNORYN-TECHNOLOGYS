@@ -11,7 +11,7 @@ export function ModelShowcase() {
           <Reveal
             href="/ai/"
             key={model.slug}
-            delay={(i % 3) + 1 as 1 | 2 | 3}
+            delay={((i % 3) + 1) as 1 | 2 | 3}
             className={`model-card ${model.speed === "fast" ? "speed-fast" : ""}`}
           >
             <div

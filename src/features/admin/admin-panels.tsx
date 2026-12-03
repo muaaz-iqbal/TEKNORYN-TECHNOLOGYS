@@ -145,9 +145,7 @@ export function AnalyticsPanel() {
               </div>
             </div>
             <div className="analytics-cell">
-              <div className="analytics-value">
-                {byDevice.desktop || 0}
-              </div>
+              <div className="analytics-value">{byDevice.desktop || 0}</div>
               <div className="analytics-label">Desktop</div>
             </div>
             <div className="analytics-cell">
@@ -159,9 +157,7 @@ export function AnalyticsPanel() {
               <div className="analytics-label">Tablet</div>
             </div>
           </div>
-          <h3 style={{ marginTop: 22, fontSize: 16 }}>
-            Top pages (latest 50)
-          </h3>
+          <h3 style={{ marginTop: 22, fontSize: 16 }}>Top pages (latest 50)</h3>
           {topList.length === 0 ? (
             <p className="auth-small">
               No public events recorded yet. Once the site is live and the
@@ -317,11 +313,7 @@ export function VariablesPanel() {
         "Firebase confirmed the site variables were saved. They apply to this deployment.",
       );
     } catch (e) {
-      setError(
-        e instanceof Error && e.message
-          ? e.message
-          : enquiryError(e),
-      );
+      setError(e instanceof Error && e.message ? e.message : enquiryError(e));
     } finally {
       setBusy(false);
     }
@@ -468,7 +460,9 @@ export function SearchConsolePanel() {
         <label>Sitemap URL</label>
         <div className="verify-chip" style={{ width: "100%" }}>
           <Globe2 size={14} />
-          {origin ? `${origin}/sitemap.xml` : "Set NEXT_PUBLIC_SITE_URL to enable"}
+          {origin
+            ? `${origin}/sitemap.xml`
+            : "Set NEXT_PUBLIC_SITE_URL to enable"}
           <button
             className="text-button"
             style={{ marginLeft: "auto" }}
@@ -484,7 +478,9 @@ export function SearchConsolePanel() {
         <label>Robots URL</label>
         <div className="verify-chip" style={{ width: "100%" }}>
           <FileSearch size={14} />
-          {origin ? `${origin}/robots.txt` : "Set NEXT_PUBLIC_SITE_URL to enable"}
+          {origin
+            ? `${origin}/robots.txt`
+            : "Set NEXT_PUBLIC_SITE_URL to enable"}
           <button
             className="text-button"
             style={{ marginLeft: "auto" }}
@@ -529,9 +525,9 @@ export function SearchConsolePanel() {
           <Search size={18} />
           <p>
             To verify in Google Search Console: add the sitemap URL above, then
-            use the HTML-tag method with the active token. Rebuild after changing
-            build-time values; runtime tokens stored here apply without a
-            redeploy.
+            use the HTML-tag method with the active token. Rebuild after
+            changing build-time values; runtime tokens stored here apply without
+            a redeploy.
           </p>
         </div>
       )}

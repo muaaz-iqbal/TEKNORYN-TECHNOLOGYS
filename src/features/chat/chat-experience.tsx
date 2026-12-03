@@ -57,8 +57,7 @@ export function ChatExperience() {
   const [prompt, setPrompt] = useState("");
   const [pending, setPending] = useState(false);
   const threadRef = useRef<HTMLDivElement | null>(null);
-  const live =
-    aiConfiguration.enabled && aiConfiguration.webConfigured;
+  const live = aiConfiguration.enabled && aiConfiguration.webConfigured;
   useEffect(() => {
     threadRef.current?.scrollTo({ top: 1e9, behavior: "smooth" });
   }, [messages, pending]);

@@ -47,9 +47,15 @@ export default function FaceSearchPage() {
             <h2 style={{ fontSize: 17, marginBottom: 10 }}>
               Live capture, local matching
             </h2>
-            <ul className="check-list" style={{ margin: 0, padding: 0, listStyle: "none" }}>
+            <ul
+              className="check-list"
+              style={{ margin: 0, padding: 0, listStyle: "none" }}
+            >
               {faceSearchFeature.features.map((f) => (
-                <li key={f} style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+                <li
+                  key={f}
+                  style={{ display: "flex", gap: 8, marginBottom: 10 }}
+                >
                   <Zap size={16} color="#00d4ff" />
                   <span style={{ fontSize: 14 }}>{f}</span>
                 </li>
@@ -67,8 +73,17 @@ export default function FaceSearchPage() {
               against synthetic local references — no network request carries
               any image or face data.
             </p>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
-              <ButtonLink href="/start-project/">Build something like this</ButtonLink>
+            <div
+              style={{
+                display: "flex",
+                gap: 10,
+                flexWrap: "wrap",
+                marginTop: 14,
+              }}
+            >
+              <ButtonLink href="/start-project/">
+                Build something like this
+              </ButtonLink>
               <ButtonLink href="/ai/" secondary>
                 <ShieldCheck size={15} /> AI models
               </ButtonLink>
@@ -76,7 +91,15 @@ export default function FaceSearchPage() {
           </Reveal>
         </div>
 
-        <Reveal className="panel" style={{ marginTop: 26, display: "flex", gap: 10, alignItems: "flex-start" }}>
+        <Reveal
+          className="panel"
+          style={{
+            marginTop: 26,
+            display: "flex",
+            gap: 10,
+            alignItems: "flex-start",
+          }}
+        >
           <Lock size={18} color="#37e08a" />
           <p style={{ margin: 0, fontSize: 13.5, color: "var(--muted)" }}>
             Camera access requires your explicit permission and works only in a

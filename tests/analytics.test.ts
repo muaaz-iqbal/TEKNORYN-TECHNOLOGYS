@@ -32,7 +32,10 @@ test("client tokens are bounded and use a safe character set", () => {
 });
 
 test("device classification is coarse and deterministic", () => {
-  assert.equal(deviceFromUserAgent("Mozilla/5.0 (iPhone; CPU iPhone OS)"), "mobile");
+  assert.equal(
+    deviceFromUserAgent("Mozilla/5.0 (iPhone; CPU iPhone OS)"),
+    "mobile",
+  );
   assert.equal(deviceFromUserAgent("Mozilla/5.0 (Android 13)"), "mobile");
   assert.equal(deviceFromUserAgent("Mozilla/5.0 (iPad)"), "tablet");
   assert.equal(deviceFromUserAgent("Mozilla/5.0 (Windows NT)"), "desktop");
@@ -62,7 +65,5 @@ test("analytics event validation enforces shape and rejects extras", () => {
       token: "abcdefgh1234",
     }),
   );
-  assert.ok(
-    !validAnalyticsEvent(null),
-  );
+  assert.ok(!validAnalyticsEvent(null));
 });

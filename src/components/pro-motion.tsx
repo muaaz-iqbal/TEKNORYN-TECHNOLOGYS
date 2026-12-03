@@ -31,8 +31,10 @@ export function Reveal({
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(() => {
     if (typeof window === "undefined") return false;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      typeof IntersectionObserver === "undefined";
+    return (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    );
   });
   useEffect(() => {
     const el = ref.current;
@@ -66,12 +68,7 @@ export function Reveal({
     );
   }
   return (
-    <Tag
-      ref={ref as never}
-      className={cls}
-      data-delay={delay}
-      {...rest}
-    >
+    <Tag ref={ref as never} className={cls} data-delay={delay} {...rest}>
       {children}
     </Tag>
   );

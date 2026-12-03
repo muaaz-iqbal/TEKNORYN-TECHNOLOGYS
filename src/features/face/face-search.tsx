@@ -23,19 +23,15 @@ function signatureFromImage(
   const buckets = 12;
   const sig: number[] = new Array(buckets).fill(0);
   const data = ctx.getImageData(0, 0, w, h).data;
-  const step = Math.max(1, Math.floor((data.length / 4) / 2000));
+  const step = Math.max(1, Math.floor(data.length / 4 / 2000));
   let count = 0;
   for (let i = 0; i < data.length; i += 4 * step) {
     const r = data[i],
       g = data[i + 1],
       b = data[i + 2];
     const lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
-    const hue =
-      ((Math.max(r, g, b) - Math.min(r, g, b)) / 255) * 6;
-    const bucket = Math.min(
-      buckets - 1,
-      Math.floor(lum * 7 + hue * 2.5),
-    );
+    const hue = ((Math.max(r, g, b) - Math.min(r, g, b)) / 255) * 6;
+    const bucket = Math.min(buckets - 1, Math.floor(lum * 7 + hue * 2.5));
     sig[bucket] += 1;
     count += 1;
   }
@@ -63,9 +59,9 @@ export function FaceSearch() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const galleryRef = useRef<RefGallery[]>([]);
-  const [status, setStatus] = useState<
-    "idle" | "loading" | "ready" | "error"
-  >("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">(
+    "idle",
+  );
   const [errorText, setErrorText] = useState("");
   const [captured, setCaptured] = useState(false);
   const [scanning, setScanning] = useState(false);
@@ -177,7 +173,9 @@ export function FaceSearch() {
           </div>
         )}
         {status === "loading" && (
-          <div style={{ color: "var(--muted)", padding: 24, textAlign: "center" }}>
+          <div
+            style={{ color: "var(--muted)", padding: 24, textAlign: "center" }}
+          >
             Starting camera…
           </div>
         )}
@@ -203,7 +201,11 @@ export function FaceSearch() {
               disabled={scanning}
             >
               <ScanLine size={16} />
-              {scanning ? "Scanning…" : captured ? "Re-scan" : "Capture & match"}
+              {scanning
+                ? "Scanning…"
+                : captured
+                  ? "Re-scan"
+                  : "Capture & match"}
             </button>
             <button
               className="button-pro ghost"
@@ -237,9 +239,7 @@ export function FaceSearch() {
               Local on-device signature comparison — not identity verification.
             </div>
           </div>
-          <span className="face-score">
-            {Math.round(result.score * 100)}%
-          </span>
+          <span className="face-score">{Math.round(result.score * 100)}%</span>
         </div>
       )}
 
@@ -258,7 +258,8 @@ export function FaceSearch() {
           matching using a lightweight perceptual signature. It is not a
           production face-recognition or identity system. No frames, faces, or
           signatures are uploaded — the camera stream never leaves this page.
-          {gallerySize > 0 && ` ${gallerySize} synthetic local references are used for matching.`}
+          {gallerySize > 0 &&
+            ` ${gallerySize} synthetic local references are used for matching.`}
         </p>
       </div>
     </div>
@@ -270,9 +271,7 @@ function syntheticSig(seed: number): number[] {
   const buckets = 12;
   const sig: number[] = new Array(buckets).fill(0);
   for (let i = 0; i < buckets; i++) {
-    sig[i] =
-      0.25 +
-      Math.abs(Math.sin((i + 1) * 1.7 + seed * 9.3)) * 0.75;
+    sig[i] = 0.25 + Math.abs(Math.sin((i + 1) * 1.7 + seed * 9.3)) * 0.75;
   }
   const total = sig.reduce((a, b) => a + b, 0) || 1;
   return sig.map((v) => v / total);

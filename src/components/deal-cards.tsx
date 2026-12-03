@@ -10,7 +10,7 @@ export function DealCards() {
         <Reveal
           href="/pricing/"
           key={deal.slug}
-          delay={(i % 4) + 1 as 1 | 2 | 3 | 4}
+          delay={((i % 4) + 1) as 1 | 2 | 3 | 4}
           className={`deal-card ${deal.highlight ? "highlight" : ""}`}
         >
           <span className="deal-badge">{deal.badge}</span>
@@ -37,7 +37,7 @@ export function StatsStrip() {
         <Reveal
           className="stat-cell"
           key={stat.label}
-          delay={(i % 4) + 1 as 1 | 2 | 3 | 4}
+          delay={((i % 4) + 1) as 1 | 2 | 3 | 4}
         >
           <StatValue value={stat.value} suffix={stat.suffix} />
           <div className="stat-label">{stat.label}</div>
@@ -56,7 +56,7 @@ export function AnimatedChecklist({ items }: { items: string[] }) {
   return (
     <ul className="check-list" style={{ listStyle: "none", padding: 0 }}>
       {items.map((item, i) => (
-        <Reveal as="li" key={item} delay={(i % 3) + 1 as 1 | 2 | 3}>
+        <Reveal as="li" key={item} delay={((i % 3) + 1) as 1 | 2 | 3}>
           <Check size={17} />
           <span>{item}</span>
         </Reveal>

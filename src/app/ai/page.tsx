@@ -24,7 +24,12 @@ export default function AiModelsPage() {
         <Reveal>
           <div
             className="panel"
-            style={{ display: "flex", gap: 14, alignItems: "flex-start", marginBottom: 26 }}
+            style={{
+              display: "flex",
+              gap: 14,
+              alignItems: "flex-start",
+              marginBottom: 26,
+            }}
           >
             <Sparkles size={22} color="#5fc7fb" />
             <div>
@@ -46,13 +51,22 @@ export default function AiModelsPage() {
         <div className="content-grid">
           <Reveal className="panel" style={{ gridColumn: "1 / -1" }}>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <span className="deal-badge" style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
+              <span
+                className="deal-badge"
+                style={{ display: "inline-flex", gap: 6, alignItems: "center" }}
+              >
                 <Sparkles size={12} /> Balanced speed
               </span>
-              <span className="deal-badge" style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
+              <span
+                className="deal-badge"
+                style={{ display: "inline-flex", gap: 6, alignItems: "center" }}
+              >
                 <ShieldCheck size={12} /> Consent-gated
               </span>
-              <span className="deal-badge" style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
+              <span
+                className="deal-badge"
+                style={{ display: "inline-flex", gap: 6, alignItems: "center" }}
+              >
                 <Sparkles size={12} /> Owner-selected
               </span>
             </div>
@@ -71,7 +85,10 @@ export default function AiModelsPage() {
             <h2 style={{ fontSize: 17, marginBottom: 10 }}>
               How a model gets activated
             </h2>
-            <ul className="check-list" style={{ margin: 0, padding: 0, listStyle: "none" }}>
+            <ul
+              className="check-list"
+              style={{ margin: 0, padding: 0, listStyle: "none" }}
+            >
               {[
                 "Owner picks a provider and an explicit model in the admin panel",
                 "Public AI stays off until the owner enables it",
@@ -79,7 +96,10 @@ export default function AiModelsPage() {
                 "App Check enforces the browser request; context stays bounded",
                 "AI answers are general guidance, never binding prices or decisions",
               ].map((t) => (
-                <li key={t} style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+                <li
+                  key={t}
+                  style={{ display: "flex", gap: 8, marginBottom: 10 }}
+                >
                   <ShieldCheck size={16} color="#37e08a" />
                   <span style={{ fontSize: 14 }}>{t}</span>
                 </li>
