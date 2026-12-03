@@ -6038,6 +6038,13 @@ footer {
 .reveal[data-delay="5"] {
   transition-delay: 0.4s;
 }
+/* Without JavaScript, reveal content must be visible immediately. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
 /* ---- Animated counters ---- */
 .stat-value {
   font-variant-numeric: tabular-nums;
