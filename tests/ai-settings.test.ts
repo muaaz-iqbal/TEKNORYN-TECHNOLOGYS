@@ -31,11 +31,13 @@ test("provider and model validation accept the catalog providers and models", ()
   assert.ok(
     validAiSettings({ ...base, provider: "anthropic", model: "claude-opus-4" }),
   );
+  assert.ok(validAiSettings({ ...base, provider: "openai", model: "gpt-5" }));
   assert.ok(
-    validAiSettings({ ...base, provider: "openai", model: "gpt-5" }),
-  );
-  assert.ok(
-    !validAiSettings({ ...base, provider: "anthropic", model: "gemini-2.5-flash" }),
+    !validAiSettings({
+      ...base,
+      provider: "anthropic",
+      model: "gemini-2.5-flash",
+    }),
   );
   assert.ok(
     !validAiSettings({ ...base, provider: "openai", model: "claude-sonnet-4" }),

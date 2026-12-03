@@ -621,7 +621,11 @@ export const aiModels = [
     badge: "Most capable",
     blurb:
       "The strongest model family for deep planning, complex reasoning and long documents — chosen when quality matters more than speed.",
-    bestFor: ["Complex project planning", "Architecture decisions", "Long-form analysis"],
+    bestFor: [
+      "Complex project planning",
+      "Architecture decisions",
+      "Long-form analysis",
+    ],
     speed: "measured",
   },
   {
@@ -639,7 +643,11 @@ export const aiModels = [
     badge: "Integrated",
     blurb:
       "The integrated Firebase AI Logic path with App Check, safety settings and bounded context — the approved browser inference route.",
-    bestFor: ["Browser assistants", "App Check enforced flows", "Firebase-native apps"],
+    bestFor: [
+      "Browser assistants",
+      "App Check enforced flows",
+      "Firebase-native apps",
+    ],
     speed: "fast",
   },
 ] as const;

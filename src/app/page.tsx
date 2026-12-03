@@ -18,12 +18,7 @@ import {
   Layers3,
   Camera,
 } from "lucide-react";
-import {
-  services,
-  steps,
-  projects,
-  chatProject,
-} from "@/lib/content";
+import { services, steps, projects, chatProject } from "@/lib/content";
 import {
   ButtonLink,
   Eyebrow,
@@ -407,11 +402,7 @@ export default function Home() {
           <TextLink href="/chat/">Open the showcase</TextLink>
         </div>
         <div className="project-grid">
-          <Reveal
-            href="/chat/"
-            className="project-card-pro"
-            delay={1}
-          >
+          <Reveal href="/chat/" className="project-card-pro" delay={1}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <span
                 className="service-icon icon-3"
@@ -436,11 +427,7 @@ export default function Home() {
               <ArrowUpRight size={13} />
             </span>
           </Reveal>
-          <Reveal
-            href="/face-search/"
-            className="project-card-pro"
-            delay={2}
-          >
+          <Reveal href="/face-search/" className="project-card-pro" delay={2}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <span
                 className="service-icon icon-4"
@@ -489,7 +476,10 @@ export default function Home() {
         <DealCards />
       </section>
       <section className="section container">
-        <div className="section-top" style={{ justifyContent: "center", textAlign: "center" }}>
+        <div
+          className="section-top"
+          style={{ justifyContent: "center", textAlign: "center" }}
+        >
           <div>
             <Eyebrow>THE STUDIO AT A GLANCE</Eyebrow>
             <h2>
