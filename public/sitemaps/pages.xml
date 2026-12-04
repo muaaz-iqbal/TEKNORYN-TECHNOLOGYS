@@ -9,7 +9,7 @@
     <image:image>
       <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
       <image:title>TEKNORYN TECHNOLOGIES — Build Intelligent. Solve Better.</image:title>
-      <image:caption>Official brand identity of TEKNORYN TECHNOLOGIES, software, Android app, and AI engineering studio founded by Muaaz Iqbal.</image:caption>
+      <image:caption>Official brand identity of TEKNORYN TECHNOLOGIES (a Mizanora venture founded by Muaaz Iqbal).</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://teknoryn.web.app/brand/app-icon.png</image:loc>
@@ -17,27 +17,9 @@
       <image:caption>TEKNORYN TECHNOLOGIES official cyan-azure geometric T icon.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://teknoryn.web.app/brand/banner-showcase.webp</image:loc>
-      <image:title>TEKNORYN TECHNOLOGIES Studio Banner</image:title>
-      <image:caption>TEKNORYN TECHNOLOGIES — Build Intelligent. Solve Better.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://teknoryn.web.app/founder/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <image:image>
-      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
-      <image:title>Muaaz Iqbal — Founder &amp; Lead Developer of TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES &amp; Mizanora — Full-Stack Next.js, AI &amp; Android Developer based in Kasur, Punjab, Pakistan.</image:caption>
-      <image:geo_location>Kasur, Punjab, Pakistan</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-black.jpeg</image:loc>
-      <image:title>Muaaz Iqbal — Software Engineer, Android &amp; AI Developer (TEKNORYN TECHNOLOGIES)</image:title>
-      <image:caption>Portrait of Muaaz Iqbal, Pakistani full-stack web, Android, and AI developer and founder of TEKNORYN TECHNOLOGIES.</image:caption>
-      <image:geo_location>Kasur, Punjab, Pakistan</image:geo_location>
+      <image:loc>https://teknoryn.web.app/brand/mizanora/logo-512.png</image:loc>
+      <image:title>Mizanora — Parent Ecosystem of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Mizanora official gold emblem (https://mizanoraorg.web.app/).</image:caption>
     </image:image>
   </url>
   <url>
@@ -50,19 +32,19 @@
     <loc>https://teknoryn.web.app/pricing/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <priority>0.94</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/ai/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.92</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/chat/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/face-search/</loc>
@@ -77,17 +59,6 @@
     <priority>0.86</priority>
   </url>
   <url>
-    <loc>https://teknoryn.web.app/about/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.86</priority>
-    <image:image>
-      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
-      <image:title>Muaaz Iqbal — Founder of TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>Founder-led engineering studio in Pakistan building websites, Android apps, custom software, and AI-assisted systems.</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://teknoryn.web.app/how-we-work/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -97,31 +68,31 @@
     <loc>https://teknoryn.web.app/insights/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
+    <priority>0.92</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/assistant/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.82</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/contact/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.84</priority>
+    <priority>0.86</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/faq/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.76</priority>
+    <priority>0.78</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/policies/</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.50</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/work/orbit-workspace/</loc>
@@ -144,55 +115,61 @@
   <url>
     <loc>https://teknoryn.web.app/policies/privacy/</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.45</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/security/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/policies/terms/</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.45</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/policies/cookies/</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.45</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/policies/refunds/</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.45</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/policies/service-agreement/</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.45</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/policies/confidentiality/</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.45</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/policies/ownership/</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.45</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/policies/ai-disclosure/</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.45</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
   </url>
   <url>
     <loc>https://teknoryn.web.app/policies/acceptable-use/</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.45</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
   </url>
 </urlset>

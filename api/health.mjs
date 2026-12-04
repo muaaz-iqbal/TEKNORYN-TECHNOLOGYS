@@ -31,9 +31,18 @@ export default function handler(req, res) {
   }
   return res.status(200).json({
     ok: true,
+    version: "v4",
     service: "teknoryn-vercel-functions",
     canonicalDomain: "https://teknoryn.web.app",
+    parentOrganization: "Mizanora",
     founder: "Muaaz Iqbal",
+    endpoints: [
+      "/api/health",
+      "/api/seo-status",
+      "/api/quote-preview",
+      "/api/analytics",
+      "/api/chat",
+    ],
     region: process.env.VERCEL_REGION || "local-node",
     runtime: process.version,
     timestamp: new Date().toISOString(),

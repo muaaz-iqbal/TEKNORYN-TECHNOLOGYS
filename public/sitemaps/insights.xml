@@ -2,16 +2,107 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://teknoryn.web.app/insights/</loc>
+    <loc>https://teknoryn.web.app/insights/aurion-multimodal-ai-suite-hugging-face/</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder &amp; Lead Developer of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES &amp; Mizanora and creator of AURION 3.1 AI in Kasur, Punjab, Pakistan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-black.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Full-Stack Next.js, AI &amp; Android Engineer</image:title>
+      <image:caption>Portrait of Muaaz Iqbal, Pakistani full-stack web, Android, and AI developer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/mizanora/logo-512.png</image:loc>
+      <image:title>Mizanora Official Gold Emblem — Parent Ecosystem of TEKNORYN</image:title>
+      <image:caption>Official gold emblem of Mizanora (mizanoraorg.web.app), parent ecosystem of TEKNORYN TECHNOLOGIES.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/emerging-software-technologies-2027/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Top Emerging Software &amp; AI Technologies Shaping 2026–2027: Edge AI, WebGPU, Fluid Compute &amp; Agentic Code. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>A practical engineering radar of Edge AI, quantized GGUF SLMs, hybrid static + Fluid Compute, and installable PWAs.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/computer-engineering-systems-architecture/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Computer Engineering Fundamentals for Web &amp; Mobile Builders: Memory, CPU Budgets &amp; 60fps Systems. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Why CPU cache locality, 16.67ms frame budgets, WebP quantization, and TLS 1.3 latency define real-device performance.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/modern-full-stack-coding-typescript-python-rust/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Modern Full-Stack Coding in 2026: TypeScript, Next.js 16, Python, Kotlin &amp; Domain Languages. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Choosing TypeScript, React 19, Kotlin Jetpack Compose, Python, and lessons from building Asaan Lang.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/google-search-console-xml-image-sitemap-engineering/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Solving Google Search Console Sitemap &amp; Image Indexing for Static Next.js &amp; Firebase Hosting. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Fixing GSC fetch issues with RFC-9309 robots.txt, clean XML namespaces, direct HTTP 200 headers, and Image Sitemaps.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/cybersecurity-csp-zero-trust-web-apps/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Zero-Trust Web Security: Host-Pinned CSP, HSTS, App Check &amp; Verified Firestore Rules. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Hardening client portals, admin centers, and serverless APIs against XSS, privilege escalation, and secret leaks.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/mizanora-ecosystem-teknoryn-story/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder &amp; Lead Developer of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES &amp; Mizanora and creator of AURION 3.1 AI in Kasur, Punjab, Pakistan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-black.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Full-Stack Next.js, AI &amp; Android Engineer</image:title>
+      <image:caption>Portrait of Muaaz Iqbal, Pakistani full-stack web, Android, and AI developer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/mizanora/logo-512.png</image:loc>
+      <image:title>Mizanora Official Gold Emblem — Parent Ecosystem of TEKNORYN</image:title>
+      <image:caption>Official gold emblem of Mizanora (mizanoraorg.web.app), parent ecosystem of TEKNORYN TECHNOLOGIES.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://teknoryn.web.app/insights/a-better-project-brief/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.86</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
       <image:title>A better project starts with a clearer brief. | TEKNORYN TECHNOLOGIES</image:title>
@@ -22,7 +113,7 @@
     <loc>https://teknoryn.web.app/insights/automation-with-human-review/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.86</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
       <image:title>Where automation helps. Where humans stay. | TEKNORYN TECHNOLOGIES</image:title>
@@ -33,51 +124,51 @@
     <loc>https://teknoryn.web.app/insights/website-pricing-in-pakistan-2026/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.86</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
-      <image:title>Website pricing in Pakistan — a 2026 starting guide. | TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>What a business website really costs in Pakistan in 2026 and what TEKNORYN launch packages include.</image:caption>
+      <image:title>Website &amp; app pricing in Pakistan — 2026 ultra-low transparent guide. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>How TEKNORYN delivers agency-grade websites starting from PKR 13,500 and stores from PKR 49,500.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://teknoryn.web.app/insights/international-pricing-guide-2026/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.86</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
-      <image:title>What websites and apps cost worldwide — and where Pakistan fits. | TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>US, UK, Gulf and worldwide price bands for websites, stores, apps and MVPs in 2026.</image:caption>
+      <image:title>Global software &amp; website pricing in 2026 — maximum value from Pakistan. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>US, UK, Gulf, and European software price bands — and how TEKNORYN launches starter sites from $135 USD.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://teknoryn.web.app/insights/what-we-build-technology-catalogue/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.86</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
-      <image:title>What we build: the full technology catalogue. | TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>Websites, stores, web apps, Android apps, AI chatbots, WhatsApp automation, dashboards and streaming.</image:caption>
+      <image:title>What we build: the complete 16-service technology catalogue. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Websites, stores, web apps, Kotlin Android apps, AURION/GGUF private AI, WhatsApp bots, and HLS streaming.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://teknoryn.web.app/insights/ai-technologies-modern-software-2026/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.86</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
       <image:title>AI technologies in real software: agents, assistants, and practical boundaries. | TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>How TEKNORYN TECHNOLOGIES approaches modern AI software engineering with Gemini, Claude, and human review.</image:caption>
+      <image:caption>Combining AURION 3.1, Gemini, Claude, structured workflows, and human review.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://teknoryn.web.app/insights/android-and-nextjs-app-development-guide/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.86</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
       <image:title>Fast Android apps, PWAs, and Next.js platforms built for real devices. | TEKNORYN TECHNOLOGIES</image:title>
@@ -88,11 +179,21 @@
     <loc>https://teknoryn.web.app/insights/muaaz-iqbal-founder-engineering-vision/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.86</priority>
     <image:image>
-      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
-      <image:title>Engineering with accountability: Muaaz Iqbal on building TEKNORYN TECHNOLOGIES. | TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>How founder Muaaz Iqbal brings lessons from Mizanora, Asaan Lang, and full-stack AI &amp; Android coding into TEKNORYN.</image:caption>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder &amp; Lead Developer of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES &amp; Mizanora and creator of AURION 3.1 AI in Kasur, Punjab, Pakistan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-black.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Full-Stack Next.js, AI &amp; Android Engineer</image:title>
+      <image:caption>Portrait of Muaaz Iqbal, Pakistani full-stack web, Android, and AI developer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/mizanora/logo-512.png</image:loc>
+      <image:title>Mizanora Official Gold Emblem — Parent Ecosystem of TEKNORYN</image:title>
+      <image:caption>Official gold emblem of Mizanora (mizanoraorg.web.app), parent ecosystem of TEKNORYN TECHNOLOGIES.</image:caption>
     </image:image>
   </url>
 </urlset>

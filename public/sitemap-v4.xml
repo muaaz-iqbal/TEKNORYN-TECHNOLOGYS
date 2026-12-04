@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://teknoryn.web.app/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>TEKNORYN TECHNOLOGIES — Build Intelligent. Solve Better.</image:title>
+      <image:caption>Official brand identity of TEKNORYN TECHNOLOGIES (a Mizanora venture founded by Muaaz Iqbal).</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/app-icon.png</image:loc>
+      <image:title>TEKNORYN TECHNOLOGIES 3D T App Emblem</image:title>
+      <image:caption>TEKNORYN TECHNOLOGIES official cyan-azure geometric T icon.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/mizanora/logo-512.png</image:loc>
+      <image:title>Mizanora — Parent Ecosystem of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Mizanora official gold emblem (https://mizanoraorg.web.app/).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/pricing/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.94</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/ai/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/chat/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/face-search/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/work/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/how-we-work/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/assistant/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/contact/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/faq/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/work/orbit-workspace/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.76</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/work/flow-ai/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.76</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/work/forma-store/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.76</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/privacy/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/security/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/terms/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/cookies/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/refunds/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/service-agreement/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/confidentiality/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/ownership/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/ai-disclosure/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/policies/acceptable-use/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/founder/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder &amp; Lead Developer of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES &amp; Mizanora and creator of AURION 3.1 AI in Kasur, Punjab, Pakistan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-black.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Full-Stack Next.js, AI &amp; Android Engineer</image:title>
+      <image:caption>Portrait of Muaaz Iqbal, Pakistani full-stack web, Android, and AI developer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-minar.jpeg</image:loc>
+      <image:title>Muaaz Iqbal at Minar-e-Pakistan, Lahore</image:title>
+      <image:caption>Muaaz Iqbal in front of Minar-e-Pakistan in Lahore, Punjab, Pakistan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-polo.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Creator of AURION 3.1 on Hugging Face &amp; Asaan Lang</image:title>
+      <image:caption>Muaaz Iqbal, creator of AURION 3.1 multimodal AI suite on Hugging Face and Asaan Lang.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-shades.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder of Mizanora &amp; TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Outdoor portrait of Muaaz Iqbal, Founder of Mizanora, Muslim Islam Org, and TEKNORYN TECHNOLOGIES.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-college.jpeg</image:loc>
+      <image:title>Muaaz Iqbal at Islamia Graduate College, Kasur</image:title>
+      <image:caption>Muaaz Iqbal at Islamia Graduate College, Kasur (Intermediate Computer Science).</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/m1-traders.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder of M1 Traders &amp; MI Trade Master</image:title>
+      <image:caption>Muaaz Iqbal at his M1 Traders analytics desk — builder of MI Trade Master Android software.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/mizanora/logo-512.png</image:loc>
+      <image:title>Mizanora Official Gold Emblem — Parent Ecosystem of TEKNORYN</image:title>
+      <image:caption>Official gold emblem of Mizanora (mizanoraorg.web.app), parent ecosystem of TEKNORYN TECHNOLOGIES.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/about/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder &amp; Lead Developer of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES &amp; Mizanora and creator of AURION 3.1 AI in Kasur, Punjab, Pakistan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/mizanora/logo-512.png</image:loc>
+      <image:title>Mizanora Official Gold Emblem — Parent Ecosystem of TEKNORYN</image:title>
+      <image:caption>Official gold emblem of Mizanora (mizanoraorg.web.app), parent ecosystem of TEKNORYN TECHNOLOGIES.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/website-development/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/web.webp</image:loc>
+      <image:title>Website Development — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Website Development by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/web-applications/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/systems.webp</image:loc>
+      <image:title>Web Applications — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Web Applications by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/mobile-applications/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/apps.webp</image:loc>
+      <image:title>Mobile &amp; Android Applications — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Mobile &amp; Android Applications by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/ai-automation/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/intelligence.webp</image:loc>
+      <image:title>AI &amp; Workflow Automation — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>AI &amp; Workflow Automation by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/aurion-local-ai/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/intelligence.webp</image:loc>
+      <image:title>Private &amp; Local AI Systems (AURION / GGUF) — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Private &amp; Local AI Systems (AURION / GGUF) by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/custom-software/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/systems.webp</image:loc>
+      <image:title>Custom Software &amp; Computer Engineering — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Custom Software &amp; Computer Engineering by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/e-commerce/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/commerce.webp</image:loc>
+      <image:title>E-commerce &amp; Digital Storefronts — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>E-commerce &amp; Digital Storefronts by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/chatbots/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/conversation.webp</image:loc>
+      <image:title>Website &amp; WhatsApp AI Chatbots — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Website &amp; WhatsApp AI Chatbots by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/dashboards/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/data.webp</image:loc>
+      <image:title>Executive Dashboards &amp; Analytics — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Executive Dashboards &amp; Analytics by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/api-integrations/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/cloud.webp</image:loc>
+      <image:title>API &amp; Webhook Integrations — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>API &amp; Webhook Integrations by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/cloud-devops-engineering/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/cloud.webp</image:loc>
+      <image:title>Cloud, Serverless &amp; DevOps Engineering — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Cloud, Serverless &amp; DevOps Engineering by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/streaming-media-systems/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/apps.webp</image:loc>
+      <image:title>Live Streaming, HLS &amp; Media Platforms — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Live Streaming, HLS &amp; Media Platforms by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/saas-mvp/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/apps.webp</image:loc>
+      <image:title>SaaS MVP Development — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>SaaS MVP Development by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/ui-ux-redesign/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/design.webp</image:loc>
+      <image:title>UI/UX Redesign &amp; Accessibility — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>UI/UX Redesign &amp; Accessibility by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/bug-fixing/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/systems.webp</image:loc>
+      <image:title>Code Audit, Speed &amp; Bug Fixing — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Code Audit, Speed &amp; Bug Fixing by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/technical-consultation/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/cloud.webp</image:loc>
+      <image:title>Technical Architecture Consultation — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Technical Architecture Consultation by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/aurion-multimodal-ai-suite-hugging-face/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder &amp; Lead Developer of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES &amp; Mizanora and creator of AURION 3.1 AI in Kasur, Punjab, Pakistan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-black.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Full-Stack Next.js, AI &amp; Android Engineer</image:title>
+      <image:caption>Portrait of Muaaz Iqbal, Pakistani full-stack web, Android, and AI developer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/mizanora/logo-512.png</image:loc>
+      <image:title>Mizanora Official Gold Emblem — Parent Ecosystem of TEKNORYN</image:title>
+      <image:caption>Official gold emblem of Mizanora (mizanoraorg.web.app), parent ecosystem of TEKNORYN TECHNOLOGIES.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/emerging-software-technologies-2027/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Top Emerging Software &amp; AI Technologies Shaping 2026–2027: Edge AI, WebGPU, Fluid Compute &amp; Agentic Code. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>A practical engineering radar of Edge AI, quantized GGUF SLMs, hybrid static + Fluid Compute, and installable PWAs.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/computer-engineering-systems-architecture/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Computer Engineering Fundamentals for Web &amp; Mobile Builders: Memory, CPU Budgets &amp; 60fps Systems. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Why CPU cache locality, 16.67ms frame budgets, WebP quantization, and TLS 1.3 latency define real-device performance.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/modern-full-stack-coding-typescript-python-rust/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Modern Full-Stack Coding in 2026: TypeScript, Next.js 16, Python, Kotlin &amp; Domain Languages. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Choosing TypeScript, React 19, Kotlin Jetpack Compose, Python, and lessons from building Asaan Lang.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/google-search-console-xml-image-sitemap-engineering/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Solving Google Search Console Sitemap &amp; Image Indexing for Static Next.js &amp; Firebase Hosting. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Fixing GSC fetch issues with RFC-9309 robots.txt, clean XML namespaces, direct HTTP 200 headers, and Image Sitemaps.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/cybersecurity-csp-zero-trust-web-apps/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Zero-Trust Web Security: Host-Pinned CSP, HSTS, App Check &amp; Verified Firestore Rules. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Hardening client portals, admin centers, and serverless APIs against XSS, privilege escalation, and secret leaks.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/mizanora-ecosystem-teknoryn-story/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder &amp; Lead Developer of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES &amp; Mizanora and creator of AURION 3.1 AI in Kasur, Punjab, Pakistan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-black.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Full-Stack Next.js, AI &amp; Android Engineer</image:title>
+      <image:caption>Portrait of Muaaz Iqbal, Pakistani full-stack web, Android, and AI developer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/mizanora/logo-512.png</image:loc>
+      <image:title>Mizanora Official Gold Emblem — Parent Ecosystem of TEKNORYN</image:title>
+      <image:caption>Official gold emblem of Mizanora (mizanoraorg.web.app), parent ecosystem of TEKNORYN TECHNOLOGIES.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/a-better-project-brief/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>A better project starts with a clearer brief. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>You do not need a technical specification to start. You need a useful description of the problem.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/automation-with-human-review/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Where automation helps. Where humans stay. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>A useful automation has a narrow job, a visible failure state, and someone accountable for the result.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/website-pricing-in-pakistan-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Website &amp; app pricing in Pakistan — 2026 ultra-low transparent guide. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>How TEKNORYN delivers agency-grade websites starting from PKR 13,500 and stores from PKR 49,500.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/international-pricing-guide-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Global software &amp; website pricing in 2026 — maximum value from Pakistan. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>US, UK, Gulf, and European software price bands — and how TEKNORYN launches starter sites from $135 USD.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/what-we-build-technology-catalogue/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>What we build: the complete 16-service technology catalogue. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Websites, stores, web apps, Kotlin Android apps, AURION/GGUF private AI, WhatsApp bots, and HLS streaming.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/ai-technologies-modern-software-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>AI technologies in real software: agents, assistants, and practical boundaries. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Combining AURION 3.1, Gemini, Claude, structured workflows, and human review.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/android-and-nextjs-app-development-guide/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Fast Android apps, PWAs, and Next.js platforms built for real devices. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Choosing between an installable PWA, a Next.js web application, and a native Kotlin Android build.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/muaaz-iqbal-founder-engineering-vision/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder &amp; Lead Developer of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES &amp; Mizanora and creator of AURION 3.1 AI in Kasur, Punjab, Pakistan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-black.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Full-Stack Next.js, AI &amp; Android Engineer</image:title>
+      <image:caption>Portrait of Muaaz Iqbal, Pakistani full-stack web, Android, and AI developer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/mizanora/logo-512.png</image:loc>
+      <image:title>Mizanora Official Gold Emblem — Parent Ecosystem of TEKNORYN</image:title>
+      <image:caption>Official gold emblem of Mizanora (mizanoraorg.web.app), parent ecosystem of TEKNORYN TECHNOLOGIES.</image:caption>
+    </image:image>
+  </url>
+</urlset>

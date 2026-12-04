@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { canonicalOrigin } from "@/lib/site";
+
 export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   const disallowed = [
     "/admin/",
@@ -17,23 +19,40 @@ export default function robots(): MetadataRoute.Robots {
         disallow: disallowed,
       },
       {
-        userAgent: [
-          "Googlebot",
-          "Googlebot-Image",
-          "Bingbot",
-          "GPTBot",
-          "ClaudeBot",
-          "Google-Extended",
-          "PerplexityBot",
-        ],
+        userAgent: "Googlebot",
+        allow: "/",
+        disallow: disallowed,
+      },
+      {
+        userAgent: "Googlebot-Image",
+        allow: "/",
+        disallow: disallowed,
+      },
+      {
+        userAgent: "GPTBot",
+        allow: "/",
+        disallow: disallowed,
+      },
+      {
+        userAgent: "ClaudeBot",
+        allow: "/",
+        disallow: disallowed,
+      },
+      {
+        userAgent: "Google-Extended",
+        allow: "/",
+        disallow: disallowed,
+      },
+      {
+        userAgent: "PerplexityBot",
         allow: "/",
         disallow: disallowed,
       },
     ],
     sitemap: [
       `${canonicalOrigin}/sitemap-index.xml`,
+      `${canonicalOrigin}/sitemap-v4.xml`,
       `${canonicalOrigin}/sitemap.xml`,
     ],
-    host: canonicalOrigin,
   };
 }

@@ -6,21 +6,23 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const BASE_USD = {
-  website: 220,
-  ecommerce: 380,
-  webapp: 650,
-  android: 720,
-  chatbot: 290,
-  mvp: 950,
+  website: 150,
+  business: 350,
+  ecommerce: 550,
+  chatbot: 400,
+  android: 800,
+  webapp: 1100,
+  mvp: 1100,
+  bugfix: 60,
 };
 
 const REGION_MULTIPLIER = {
-  PK: { currency: "PKR", rate: 278, factor: 0.42 },
-  AE: { currency: "AED", rate: 3.67, factor: 1.0 },
-  SA: { currency: "SAR", rate: 3.75, factor: 1.0 },
-  GB: { currency: "GBP", rate: 0.79, factor: 1.1 },
-  US: { currency: "USD", rate: 1, factor: 1.15 },
-  INT: { currency: "USD", rate: 1, factor: 1.0 },
+  PK: { currency: "PKR", rate: 285, factor: 0.35, round: 500 },
+  AE: { currency: "AED", rate: 3.67, factor: 0.9, round: 25 },
+  SA: { currency: "SAR", rate: 3.75, factor: 0.9, round: 25 },
+  GB: { currency: "GBP", rate: 0.79, factor: 1.0, round: 5 },
+  US: { currency: "USD", rate: 1, factor: 1.0, round: 5 },
+  INT: { currency: "USD", rate: 1, factor: 1.0, round: 5 },
 };
 
 export default function handler(req, res) {
@@ -45,8 +47,14 @@ export default function handler(req, res) {
 
   const usdBase = BASE_USD[serviceKey] ?? BASE_USD.website;
   const reg = REGION_MULTIPLIER[regionKey] ?? REGION_MULTIPLIER.INT;
-  const raw = Math.round(usdBase * reg.factor * reg.rate);
-  const discounted = Math.round(raw * 0.9);
+  const raw = Math.max(
+    reg.round,
+    Math.round((usdBase * reg.factor * reg.rate) / reg.round) * reg.round,
+  );
+  const discounted = Math.max(
+    reg.round,
+    Math.round((raw * 0.9) / reg.round) * reg.round,
+  );
 
   return res.status(200).json({
     ok: true,

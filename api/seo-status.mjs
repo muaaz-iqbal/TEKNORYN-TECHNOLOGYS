@@ -22,9 +22,21 @@ export default function handler(req, res) {
 
   return res.status(200).json({
     ok: true,
+    version: "v4",
     canonicalOrigin: "https://teknoryn.web.app",
+    parentOrganization: {
+      name: "Mizanora",
+      url: "https://mizanoraorg.web.app/",
+      logo: "https://teknoryn.web.app/brand/mizanora/logo-512.png",
+    },
+    flagshipAi: {
+      name: "AURION 3.1 — Everything · Organization Edition",
+      huggingfaceFounder: "https://huggingface.co/muaaziqbal/AURION",
+      huggingfaceOrg: "https://huggingface.co/mizanora/AURION",
+    },
     sitemaps: [
       "https://teknoryn.web.app/sitemap-index.xml",
+      "https://teknoryn.web.app/sitemap-v4.xml",
       "https://teknoryn.web.app/sitemap.xml",
       "https://teknoryn.web.app/sitemaps/pages.xml",
       "https://teknoryn.web.app/sitemaps/founder.xml",
@@ -35,13 +47,20 @@ export default function handler(req, res) {
       "https://teknoryn.web.app/rss.xml",
       "https://teknoryn.web.app/llms.txt",
       "https://teknoryn.web.app/robots.txt",
+      "https://teknoryn.web.app/.well-known/security.txt",
     ],
     founderEntity: {
       name: "Muaaz Iqbal",
       url: "https://teknoryn.web.app/founder/",
+      github: "https://github.com/muaaz-iqbal",
       portraits: [
         "https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg",
         "https://teknoryn.web.app/brand/founder/muaaz-black.jpeg",
+        "https://teknoryn.web.app/brand/founder/muaaz-minar.jpeg",
+        "https://teknoryn.web.app/brand/founder/muaaz-polo.jpeg",
+        "https://teknoryn.web.app/brand/founder/muaaz-shades.jpeg",
+        "https://teknoryn.web.app/brand/founder/muaaz-college.jpeg",
+        "https://teknoryn.web.app/brand/founder/m1-traders.jpeg",
       ],
     },
   });
