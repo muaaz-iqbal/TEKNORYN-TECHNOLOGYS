@@ -105,6 +105,12 @@ export function publicSitemapUrls(
       priority: 0.75,
     },
     {
+      url: `${base}/sitemaps/`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.78,
+    },
+    {
       url: `${base}/policies/`,
       lastModified,
       changeFrequency: "yearly",

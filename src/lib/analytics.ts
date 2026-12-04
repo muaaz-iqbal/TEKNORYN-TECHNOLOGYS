@@ -11,12 +11,13 @@ import {
 } from "firebase/firestore";
 
 /**
- * Public analytics — bounded anonymous page-view tracking.
+ * First-party analytics & live viewer telemetry types and helpers.
  *
- * Records only a public page path, server timestamp, coarse device class
- * derived from User-Agent, and a random session token used for rate limiting.
- * Never records IP addresses, exact locations, cookies, or personal data, and
- * skips private workflow routes (`/portal/`, `/admin/`, `/start-project/`, `/ai-help/`).
+ * - Browser-to-Firestore `pageViews` keeps strict 4-field anonymous schema
+ *   (`path`, `device`, `token`, `createdAt`) matching `firebase/firestore.rules`.
+ * - Server-assisted `/api/analytics` enriches live sessions and visits on the
+ *   edge (`x-vercel-ip-*`, `x-forwarded-for`, `user-agent`) for verified Admin
+ *   inspection only.
  */
 
 export const analyticsLimits = {
@@ -35,6 +36,92 @@ export type AnalyticsEvent = {
   createdAt: unknown;
 };
 
+export type LiveViewerSession = {
+  vid: string;
+  ip: string;
+  country: string;
+  countryName: string;
+  city: string;
+  region: string;
+  timezone?: string;
+  browser: string;
+  os: string;
+  device: AnalyticsDevice;
+  path: string;
+  referrer: string;
+  isAdminRoute?: boolean;
+  startedAt: number;
+  lastSeen: number;
+  agoSeconds: number;
+};
+
+export type TrafficVisitRow = {
+  id: string;
+  ts: number;
+  createdAt: string;
+  path: string;
+  vid: string;
+  token: string;
+  ip: string;
+  maskedIp: string;
+  country: string;
+  countryName: string;
+  region: string;
+  city: string;
+  timezone: string;
+  browser: string;
+  os: string;
+  device: AnalyticsDevice;
+  referrer: string;
+  language: string;
+  screen: string;
+  isNew: boolean;
+};
+
+export type IpSummaryRow = {
+  ip: string;
+  views: number;
+  country: string;
+  countryName: string;
+  city: string;
+  region: string;
+  browser: string;
+  os: string;
+  device: AnalyticsDevice;
+  lastPath: string;
+  lastSeen: number;
+};
+
+export type AdminTrafficPayload = {
+  ok: boolean;
+  mode: string;
+  bootedAt: number;
+  serverTime: string;
+  onlineNow: number;
+  publicOnlineNow: number;
+  totals: {
+    totalViews: number;
+    todayViews: number;
+    uniqueVisitors: number;
+    todayUnique: number;
+    countriesCount: number;
+    mobileViews: number;
+    desktopViews: number;
+    tabletViews: number;
+  };
+  hourlySeries: { hour: string; views: number }[];
+  liveViewers: LiveViewerSession[];
+  topPages: { key: string; value: number }[];
+  topCountries: { code: string; name: string; views: number }[];
+  topCities: { label: string; city: string; country: string; views: number }[];
+  topIps: IpSummaryRow[];
+  browsers: { key: string; value: number }[];
+  osList: { key: string; value: number }[];
+  devices: { key: string; value: number }[];
+  referrers: { key: string; value: number }[];
+  recentVisits: TrafficVisitRow[];
+};
+
 const PRIVATE_PREFIXES = [
   "/portal",
   "/admin",
@@ -42,6 +129,16 @@ const PRIVATE_PREFIXES = [
   "/ai-help",
   "/api",
 ] as const;
+
+export function countryFlag(code: string): string {
+  const upper = (code || "").trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(upper) || upper === "XX") return "🌍";
+  const base = 0x1f1e6;
+  return String.fromCodePoint(
+    base + (upper.charCodeAt(0) - 65),
+    base + (upper.charCodeAt(1) - 65),
+  );
+}
 
 export function deviceFromUserAgent(ua: string): AnalyticsDevice {
   const value = ua || "";
@@ -60,7 +157,7 @@ export function validAnalyticsPath(path: string): boolean {
   return true;
 }
 
-/** Public indexable routes only — private/auth/intake routes are never tracked. */
+/** Public indexable routes only — private/auth/intake routes are never tracked as public pageViews. */
 export function isPublicTrackablePath(path: string): boolean {
   if (!validAnalyticsPath(path)) return false;
   return !PRIVATE_PREFIXES.some(
@@ -91,7 +188,7 @@ export function validAnalyticsEvent(value: unknown): value is AnalyticsEvent {
   );
 }
 
-/** Build a random client token for rate limiting (no personal data). */
+/** Build a random client token for session/visitor IDs (no personal data). */
 export function newClientToken(): string {
   const rand =
     typeof crypto !== "undefined" && "getRandomValues" in crypto

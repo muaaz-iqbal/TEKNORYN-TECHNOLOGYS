@@ -7,7 +7,10 @@ const ALLOWED_ORIGINS = new Set([
 
 function corsHeaders(origin) {
   const allowed =
-    origin && (ALLOWED_ORIGINS.has(origin) || origin.endsWith(".e2b.app"))
+    origin &&
+    (ALLOWED_ORIGINS.has(origin) ||
+      origin.endsWith(".vercel.app") ||
+      origin.endsWith(".e2b.app"))
       ? origin
       : "https://teknoryn.web.app";
   return {

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  countryFlag,
   deviceFromUserAgent,
   isPublicTrackablePath,
   newClientToken,
@@ -8,6 +9,12 @@ import {
   validAnalyticsPath,
   validAnalyticsToken,
 } from "../src/lib/analytics";
+import analyticsHandler, {
+  extractClientIp,
+  extractGeo,
+  parseReferrer,
+  parseUserAgent,
+} from "../api/analytics.mjs";
 import {
   generateStudioReply,
   looksLikeCredential,
@@ -98,4 +105,107 @@ test("Studio Chat engine answers AURION, pricing and architecture queries and bl
   const blocked = generateStudioReply(fakeSecret);
   assert.match(blocked.title, /Credential Blocked/);
   assert.ok(!JSON.stringify(blocked).includes(fakeSecret));
+});
+
+test("Mizanora-grade server analytics extracts IP, Geo, UA, live viewers and enforces admin auth for IPs", async () => {
+  assert.equal(countryFlag("PK"), "🇵🇰");
+  assert.equal(countryFlag("US"), "🇺🇸");
+  assert.equal(countryFlag("XX"), "🌍");
+
+  const headers = {
+    "x-vercel-forwarded-for": "39.45.102.18, 10.0.0.1",
+    "x-vercel-ip-country": "PK",
+    "x-vercel-ip-country-region": "PB",
+    "x-vercel-ip-city": "Kasur",
+    "x-vercel-ip-timezone": "Asia/Karachi",
+    "user-agent":
+      "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/130.0.0.0 Mobile Safari/537.36",
+    host: "localhost:3000",
+    origin: "https://teknoryn.web.app",
+  };
+
+  assert.equal(extractClientIp(headers), "39.45.102.18");
+  const geo = extractGeo(headers);
+  assert.equal(geo.country, "PK");
+  assert.equal(geo.countryName, "Pakistan");
+  assert.equal(geo.city, "Kasur");
+  assert.equal(geo.region, "PB");
+
+  const ua = parseUserAgent(headers["user-agent"]);
+  assert.equal(ua.browser, "Chrome");
+  assert.equal(ua.os, "Android");
+  assert.equal(ua.device, "mobile");
+  assert.equal(
+    parseReferrer("https://www.google.com/search?q=teknoryn"),
+    "Google",
+  );
+  assert.equal(parseReferrer("https://mizanoraorg.web.app/"), "Mizanora");
+
+  function callApi(reqObj: Record<string, unknown>) {
+    let statusCode = 200;
+    let payload: Record<string, unknown> = {};
+    const res = {
+      setHeader() {},
+      status(c: number) {
+        statusCode = c;
+        return this;
+      },
+      json(data: Record<string, unknown>) {
+        payload = data;
+      },
+      end() {},
+    };
+    return analyticsHandler(reqObj, res).then(() => ({ statusCode, payload }));
+  }
+
+  // 1. Visitor page view beacon
+  const postHit = await callApi({
+    method: "POST",
+    headers,
+    body: {
+      type: "page",
+      path: "/founder/",
+      vid: "visitor_kasur_001",
+      token: "token_kasur_0001",
+      device: "mobile",
+      referrer: "https://www.google.com/",
+      language: "en-PK",
+      screen: "390x844",
+      isNew: true,
+    },
+  });
+  assert.equal(postHit.statusCode, 200);
+  assert.equal(postHit.payload.recorded, true);
+  assert.ok(Number(postHit.payload.onlineNow) >= 1);
+
+  // 2. Public GET never leaks visitor IP addresses
+  const publicGet = await callApi({
+    method: "GET",
+    headers,
+    query: {},
+  });
+  assert.equal(publicGet.statusCode, 200);
+  assert.ok(!JSON.stringify(publicGet.payload.events).includes("39.45.102.18"));
+
+  // 3. Unauthenticated ?view=admin is rejected with 401
+  const unauthAdmin = await callApi({
+    method: "GET",
+    headers,
+    query: { view: "admin" },
+  });
+  assert.equal(unauthAdmin.statusCode, 401);
+
+  // 4. Verified dev-admin on localhost receives full live viewers, IP, Kasur/PK geo & counters
+  const authAdmin = await callApi({
+    method: "GET",
+    headers: { ...headers, "x-teknoryn-dev-admin": "1" },
+    query: { view: "admin" },
+  });
+  assert.equal(authAdmin.statusCode, 200);
+  assert.equal(authAdmin.payload.ok, true);
+  assert.ok(Number(authAdmin.payload.onlineNow) >= 1);
+  assert.ok(
+    JSON.stringify(authAdmin.payload.liveViewers).includes("39.45.102.18"),
+  );
+  assert.ok(JSON.stringify(authAdmin.payload.topCities).includes("Kasur"));
 });

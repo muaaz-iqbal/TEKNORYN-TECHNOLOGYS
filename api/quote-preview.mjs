@@ -28,7 +28,10 @@ const REGION_MULTIPLIER = {
 export default function handler(req, res) {
   const origin = req.headers?.origin || "";
   const allowed =
-    origin && (ALLOWED_ORIGINS.has(origin) || origin.endsWith(".e2b.app"))
+    origin &&
+    (ALLOWED_ORIGINS.has(origin) ||
+      origin.endsWith(".vercel.app") ||
+      origin.endsWith(".e2b.app"))
       ? origin
       : "https://teknoryn.web.app";
   res.setHeader("Access-Control-Allow-Origin", allowed);

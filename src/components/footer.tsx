@@ -123,11 +123,12 @@ export function Footer() {
             Security Policy
           </Link>
           <Link href="/policies/">All 10 Policies</Link>
-          <a href="/.well-known/security.txt">security.txt</a>
-          <a href="/sitemap-index.xml">
+          <Link href="/sitemaps/">
             <FileCode2 size={12} />
-            Sitemap Index
-          </a>
+            Sitemaps Directory
+          </Link>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="/sitemap-index.xml">Sitemap Index (XML)</a>
           <a href="/rss.xml">
             <Rss size={12} />
             RSS Feed

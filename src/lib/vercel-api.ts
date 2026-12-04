@@ -23,9 +23,11 @@ export function configuredVercelOrigin(): string {
 }
 
 /**
- * Returns relative `""` when running on the local preview/Vercel host (where
- * `/api/*` is served directly) and `https://teknoryn-api.vercel.app` when
- * served from static Firebase Hosting (`teknoryn.web.app`).
+ * Returns relative `""` when running on the local preview host (where
+ * `scripts/preview-server.mjs` mounts `/api/*` directly) and the unified
+ * serverless API origin (`https://teknoryn-api.vercel.app`) when served from
+ * production `teknoryn.web.app` or `teknoryn.vercel.app` so all traffic and
+ * live-viewer presence aggregate into one single store.
  */
 export function vercelApiOrigin(): string {
   if (typeof window !== "undefined") {
@@ -33,9 +35,11 @@ export function vercelApiOrigin(): string {
     if (
       host === "localhost" ||
       host === "127.0.0.1" ||
-      host.endsWith(".e2b.app") ||
-      host.endsWith(".vercel.app")
+      host.endsWith(".e2b.app")
     ) {
+      return "";
+    }
+    if (host === "teknoryn-api.vercel.app") {
       return "";
     }
   }
