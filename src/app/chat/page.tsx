@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChatExperience } from "@/features/chat/chat-experience";
 import { Reveal, ProAmbient, StatCounter } from "@/components/pro-motion";
 import { PageHeading, CTA, ButtonLink, Eyebrow } from "@/components/ui";
-import { pageMetadata, jsonLd, origin } from "@/lib/site";
+import { pageMetadata, jsonLd, canonicalOrigin } from "@/lib/site";
 import { chatProject, studioStats } from "@/lib/content";
 import { MessageSquare, ShieldCheck, Zap, Sparkles } from "lucide-react";
 
@@ -16,25 +16,26 @@ export default function ChatPage() {
   return (
     <>
       <ProAmbient />
-      {origin && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: jsonLd({
-              "@context": "https://schema.org",
-              "@type": "WebApplication",
-              name: "Studio Chat",
-              description: chatProject.description,
-              applicationCategory: "BusinessApplication",
-              operatingSystem: "Web",
-              publisher: {
-                "@type": "Organization",
-                name: "TEKNORYN TECHNOLOGIES",
-              },
-            }),
-          }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: "Studio Chat",
+            url: `${canonicalOrigin}/chat/`,
+            description: chatProject.description,
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web, Android PWA",
+            publisher: {
+              "@type": "Organization",
+              "@id": `${canonicalOrigin}/#organization`,
+              name: "TEKNORYN TECHNOLOGIES",
+              url: `${canonicalOrigin}/`,
+            },
+          }),
+        }}
+      />
       <PageHeading
         label="LATEST PROJECT · STUDIO CHAT"
         title="Chat that feels fast. Built to feel like an app."
@@ -96,7 +97,7 @@ export default function ChatPage() {
                   key={f}
                   style={{ display: "flex", gap: 8, marginBottom: 10 }}
                 >
-                  <Zap size={16} color="#00d4ff" />
+                  <Zap size={16} />
                   <span style={{ fontSize: 14 }}>{f}</span>
                 </li>
               ))}
@@ -137,7 +138,7 @@ export default function ChatPage() {
             alignItems: "center",
           }}
         >
-          <ShieldCheck size={18} color="#37e08a" />
+          <ShieldCheck size={18} />
           <p style={{ margin: 0, fontSize: 13.5, color: "var(--muted)" }}>
             No chat transcripts are stored by this showcase. Clearing the
             conversation only affects this page in your browser.

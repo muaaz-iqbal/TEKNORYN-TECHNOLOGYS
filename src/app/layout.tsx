@@ -1,28 +1,36 @@
 import type { Metadata, Viewport } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { origin } from "@/lib/site";
+import { AppDock } from "@/components/app-dock";
+import { canonicalOrigin, defaultKeywords } from "@/lib/site";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { MotionExperience } from "@/features/experience/motion";
+import { ThemeProvider } from "@/features/experience/theme-provider";
 import { PageTracker } from "@/features/analytics/page-tracker";
 import "./globals.css";
 
-// Google Search Console site verification token. This is a public value meant
-// to appear in the page HTML; it is not a secret. A build-time environment
-// variable still overrides it for future changes.
 const GOOGLE_SITE_VERIFICATION =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
   "PiedLWGigl4PJjb1sUkoYc7PjDy9AjBX02JwfnO1gZg";
 
 export const metadata: Metadata = {
-  metadataBase: origin ? new URL(origin) : undefined,
+  metadataBase: new URL(canonicalOrigin),
   title: {
     default: "TEKNORYN TECHNOLOGIES — Build Intelligent. Solve Better.",
     template: "%s | TEKNORYN TECHNOLOGIES",
   },
   description:
-    "Thoughtful websites, web applications, and AI-assisted solutions. Human-led technology services founded by Muaaz Iqbal.",
-  robots: { index: !!origin, follow: !!origin },
+    "Websites, Android apps, Next.js platforms, custom software, and AI-assisted solutions. Founder-led engineering studio by Muaaz Iqbal.",
+  keywords: defaultKeywords,
+  authors: [{ name: "Muaaz Iqbal", url: `${canonicalOrigin}/founder/` }],
+  creator: "Muaaz Iqbal",
+  publisher: "TEKNORYN TECHNOLOGIES",
+  robots: { index: true, follow: true },
+  alternates: {
+    types: {
+      "application/rss+xml": `${canonicalOrigin}/rss.xml`,
+    },
+  },
   ...(GOOGLE_SITE_VERIFICATION
     ? {
         verification: {
@@ -32,32 +40,58 @@ export const metadata: Metadata = {
     : {}),
   applicationName: "TEKNORYN TECHNOLOGIES",
   manifest: "/manifest.webmanifest",
-  icons: { apple: "/brand/app-icon.png" },
+  icons: {
+    icon: [
+      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      {
+        url: "/brand/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "TEKNORYN",
+    statusBarStyle: "black-translucent",
+  },
 };
+
 export const viewport: Viewport = {
-  themeColor: "#050d1c",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f8fd" },
+    { media: "(prefers-color-scheme: dark)", color: "#060f21" },
+  ],
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="navy" suppressHydrationWarning>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
         <PageTracker />
-        <MotionExperience>
-          <Header />
-          <main id="main-content">
-            <ErrorBoundary>{children}</ErrorBoundary>
-          </main>
-          <Footer />
-        </MotionExperience>
+        <ThemeProvider>
+          <MotionExperience>
+            <Header />
+            <main id="main-content">
+              <ErrorBoundary>{children}</ErrorBoundary>
+            </main>
+            <Footer />
+            <AppDock />
+          </MotionExperience>
+        </ThemeProvider>
       </body>
     </html>
   );

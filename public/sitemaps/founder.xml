@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://teknoryn.web.app/founder/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder &amp; Lead Developer of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES &amp; Mizanora — Full-Stack Next.js, AI &amp; Android Developer based in Kasur, Punjab, Pakistan.</image:caption>
+      <image:geo_location>Kasur, Punjab, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-black.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Software Engineer, Android &amp; AI Developer (TEKNORYN TECHNOLOGIES)</image:title>
+      <image:caption>Portrait of Muaaz Iqbal, Pakistani full-stack web, Android, and AI developer and founder of TEKNORYN TECHNOLOGIES.</image:caption>
+      <image:geo_location>Kasur, Punjab, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/about/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Founder-led engineering studio in Pakistan building websites, Android apps, custom software, and AI-assisted systems.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/muaaz-iqbal-founder-engineering-vision/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Founder of TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Muaaz Iqbal on founder-led software engineering, AI technologies, Android apps, and Next.js platforms.</image:caption>
+      <image:geo_location>Kasur, Punjab, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/founder/muaaz-black.jpeg</image:loc>
+      <image:title>Muaaz Iqbal — Full-Stack &amp; Android Developer</image:title>
+      <image:caption>Muaaz Iqbal, creator of Mizanora, Asaan Lang, and founder of TEKNORYN TECHNOLOGIES.</image:caption>
+      <image:geo_location>Kasur, Punjab, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+</urlset>

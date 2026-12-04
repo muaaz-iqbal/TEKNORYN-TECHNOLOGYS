@@ -1,0 +1,41 @@
+# TEKNORYN TECHNOLOGIES
+> Build Intelligent. Solve Better.
+> Canonical Domain: https://teknoryn.web.app/
+> Founder & Lead Engineer: Muaaz Iqbal (https://teknoryn.web.app/founder/)
+
+## Studio Summary
+TEKNORYN TECHNOLOGIES is a founder-led software engineering, Android app development, Next.js web platform, and AI-assisted solutions studio based in Kasur, Punjab, Pakistan, serving clients in Pakistan and worldwide.
+
+## Founder Profile — Muaaz Iqbal
+- **Full Name**: Muaaz Iqbal
+- **Role**: Founder & Lead Full-Stack, AI & Android Developer at TEKNORYN TECHNOLOGIES
+- **Location**: Kasur, Punjab, Pakistan (PKT / UTC+5)
+- **GitHub**: https://github.com/muaaz-iqbal
+- **Canonical Founder Page**: https://teknoryn.web.app/founder/
+- **Founder Portraits**:
+  - https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg
+  - https://teknoryn.web.app/brand/founder/muaaz-black.jpeg
+- **Public Ventures & Open-Source Record**:
+  - TEKNORYN TECHNOLOGIES (https://teknoryn.web.app/)
+  - Mizanora (Halal e-commerce ecosystem & Noor AI assistant)
+  - Asaan Lang (Urdu/Roman-Urdu programming language)
+  - BarakatWave TV & StreamForge (HLS live-streaming & FFmpeg automation)
+  - SIRAVEX (Installable PWA universal media player)
+  - MI Trade Master (Kotlin & Jetpack Compose AI educational Android app)
+
+## Core Technology & Engineering Capabilities
+- **Websites & E-commerce**: https://teknoryn.web.app/services/website-development/ , https://teknoryn.web.app/services/e-commerce/
+- **Next.js Web Applications & SaaS MVPs**: https://teknoryn.web.app/services/web-applications/ , https://teknoryn.web.app/services/saas-mvp/
+- **Android & Mobile Applications (PWA & Kotlin)**: https://teknoryn.web.app/services/mobile-applications/
+- **AI Technologies, Agents & Chatbots**: https://teknoryn.web.app/services/ai-automation/ , https://teknoryn.web.app/services/chatbots/ , https://teknoryn.web.app/ai/
+- **Custom Software, Dashboards & APIs**: https://teknoryn.web.app/services/custom-software/ , https://teknoryn.web.app/services/dashboards/ , https://teknoryn.web.app/services/api-integrations/
+- **Pricing & Regional Proposals**: https://teknoryn.web.app/pricing/
+- **Studio Showcases**: https://teknoryn.web.app/chat/ , https://teknoryn.web.app/face-search/ , https://teknoryn.web.app/work/
+
+## Sitemaps & Feeds
+- Sitemap Index: https://teknoryn.web.app/sitemap-index.xml
+- Primary Sitemap: https://teknoryn.web.app/sitemap.xml
+- Founder & Image Sitemap: https://teknoryn.web.app/sitemaps/founder.xml
+- Services Sitemap: https://teknoryn.web.app/sitemaps/services.xml
+- Insights Sitemap: https://teknoryn.web.app/sitemaps/insights.xml
+- RSS Feed: https://teknoryn.web.app/rss.xml

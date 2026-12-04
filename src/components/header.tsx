@@ -1,20 +1,39 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, ArrowUpRight, ChevronDown, UserRound } from "lucide-react";
-const links = [
-  ["Services", "/services"],
-  ["Our Work", "/work"],
-  ["How We Work", "/how-we-work"],
-  ["About", "/about"],
-  ["Insights", "/insights"],
-  ["AI", "/ai"],
-];
+import {
+  Menu,
+  X,
+  ArrowUpRight,
+  UserRound,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { BrandLogo } from "./brand-logo";
+import {
+  THEMES,
+  ThemeIcon,
+  ThemeSwitcherBar,
+  useTheme,
+} from "@/features/experience/theme-provider";
+
+const mainLinks = [
+  ["Services", "/services/"],
+  ["Pricing", "/pricing/"],
+  ["Our Work", "/work/"],
+  ["How We Work", "/how-we-work/"],
+  ["Founder", "/founder/"],
+  ["Insights", "/insights/"],
+  ["AI", "/ai/"],
+] as const;
+
 export function Header() {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
+  const { theme, cycleTheme } = useTheme();
+  const activeTheme = THEMES.find((t) => t.id === theme) || THEMES[0];
+
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -24,66 +43,108 @@ export function Header() {
           aria-label="TEKNORYN TECHNOLOGIES home"
           onClick={() => setOpen(false)}
         >
-          <Image
-            src="/brand/wordmark.webp"
-            alt="TEKNORYN TECHNOLOGIES — Build Intelligent. Solve Better."
-            width={235}
-            height={52}
-            priority
-          />
+          <BrandLogo priority showTagline />
         </Link>
+
         <nav aria-label="Main navigation" className="desktop-nav">
-          {links.map(([label, url]) => (
-            <Link
-              key={url}
-              href={url}
-              aria-current={pathname.startsWith(url) ? "page" : undefined}
-            >
-              {label}
-              {label === "Services" && <ChevronDown size={12} />}
-            </Link>
-          ))}
+          {mainLinks.map(([label, url]) => {
+            const base = url.replace(/\/$/, "");
+            const active = pathname === base || pathname.startsWith(`${base}/`);
+            return (
+              <Link
+                key={url}
+                href={url}
+                aria-current={active ? "page" : undefined}
+              >
+                {label}
+              </Link>
+            );
+          })}
         </nav>
+
         <div className="header-actions">
-          <Link className="portal-link" href="/portal">
+          <button
+            type="button"
+            className="theme-cycle-btn"
+            onClick={cycleTheme}
+            aria-label={`Switch color theme (current: ${activeTheme.label})`}
+            title={`Theme: ${activeTheme.label} — click to switch`}
+          >
+            <ThemeIcon id={theme} size={15} />
+            <span>{activeTheme.short}</span>
+          </button>
+
+          <Link className="portal-link" href="/portal/">
             <UserRound size={15} />
-            Client Portal
+            <span>Session</span>
           </Link>
-          <Link className="button button-small" href="/start-project">
+
+          <Link className="button button-small" href="/start-project/">
             Start a Project
             <ArrowUpRight size={15} />
           </Link>
         </div>
+
         <button
+          type="button"
           className="mobile-toggle icon-button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((prev) => !prev)}
         >
-          {open ? <X /> : <Menu />}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
+
       {open && (
-        <nav
-          id="mobile-nav"
-          className="mobile-nav"
-          aria-label="Mobile navigation"
-        >
-          {[
-            ...links,
-            ["Chat", "/chat/"],
-            ["Face Search", "/face-search/"],
-            ["AI Help", "/ai-help/"],
-            ["Client Portal", "/portal"],
-            ["Start a Project", "/start-project"],
-          ].map(([label, url]) => (
-            <Link key={url} href={url} onClick={() => setOpen(false)}>
-              {label}
-              <ArrowUpRight size={15} />
-            </Link>
-          ))}
-        </nav>
+        <div className="mobile-drawer">
+          <div className="container">
+            <div className="mobile-drawer-themes">
+              <span className="mobile-drawer-label">
+                <Sparkles size={13} />
+                App Theme
+              </span>
+              <ThemeSwitcherBar compact />
+            </div>
+
+            <nav
+              id="mobile-nav"
+              className="mobile-nav"
+              aria-label="Mobile navigation"
+            >
+              {[
+                ["Services", "/services/"],
+                ["Pricing & Quotes", "/pricing/"],
+                ["Our Work", "/work/"],
+                ["How We Work", "/how-we-work/"],
+                ["About Studio", "/about/"],
+                ["Founder — Muaaz Iqbal", "/founder/"],
+                ["Insights & Guides", "/insights/"],
+                ["AI Models", "/ai/"],
+                ["Studio Chat", "/chat/"],
+                ["Face Search", "/face-search/"],
+                ["AI Help", "/ai-help/"],
+                ["Client Session Portal", "/portal/"],
+                ["Admin Control Center", "/admin/"],
+                ["Start a Project", "/start-project/"],
+              ].map(([label, url]) => (
+                <Link key={url} href={url} onClick={() => setOpen(false)}>
+                  <span>
+                    {url === "/admin/" && (
+                      <ShieldCheck
+                        size={14}
+                        style={{ marginRight: 7, verticalAlign: "-2px" }}
+                      />
+                    )}
+                    {label}
+                  </span>
+                  <ArrowUpRight size={15} />
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
       )}
     </header>
   );

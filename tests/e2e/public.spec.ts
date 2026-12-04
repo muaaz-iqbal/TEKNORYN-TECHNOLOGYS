@@ -529,3 +529,60 @@ test("service banner loads responsively and its motion can be paused", async ({
     "-small.webp",
   );
 });
+
+test("multi-theme switcher, Android quick app bar, founder portraits and Mizanora sitemaps work cleanly", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  const dock = page.getByRole("navigation", { name: "Quick app bar" });
+  await expect(dock).toBeVisible();
+  for (const label of [
+    "Home",
+    "Services",
+    "Pricing",
+    "AI Chat",
+    "Session",
+    "Admin",
+  ]) {
+    await expect(dock.getByRole("link", { name: label })).toBeVisible();
+  }
+
+  // Switch to Clean Daylight theme via hero switcher and verify WCAG 2.2 AA contrast
+  await page
+    .getByRole("group", { name: "Choose color theme" })
+    .first()
+    .getByRole("button", { name: "Light", exact: true })
+    .click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const lightScan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(lightScan.violations, JSON.stringify(lightScan.violations)).toEqual(
+    [],
+  );
+
+  // Switch to Midnight AMOLED theme and verify Founder page portraits
+  await page
+    .getByRole("group", { name: "Choose color theme" })
+    .first()
+    .getByRole("button", { name: "AMOLED", exact: true })
+    .click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "amoled");
+
+  await page.goto("/founder/");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Muaaz Iqbal" }),
+  ).toBeVisible();
+  await expect(page.locator('img[src*="muaaz-formal.jpeg"]')).toBeVisible();
+  await expect(page.locator('img[src*="muaaz-black.jpeg"]')).toBeVisible();
+
+  // Verify Mizanora-style XML sitemaps and Founder image sitemap are served
+  const sitemapIndex = await request.get("/sitemap-index.xml");
+  expect(sitemapIndex.ok()).toBeTruthy();
+  expect(await sitemapIndex.text()).toContain("sitemaps/founder.xml");
+
+  const founderSitemap = await request.get("/sitemaps/founder.xml");
+  expect(founderSitemap.ok()).toBeTruthy();
+  expect(await founderSitemap.text()).toContain("muaaz-formal.jpeg");
+});

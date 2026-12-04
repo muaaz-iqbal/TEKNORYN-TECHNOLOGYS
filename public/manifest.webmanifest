@@ -1,1 +1,58 @@
-{"name":"TEKNORYN TECHNOLOGIES","short_name":"TEKNORYN","description":"Build Intelligent. Solve Better.","start_url":"/","display":"browser","background_color":"#060d1b","theme_color":"#060d1b","icons":[{"src":"/brand/app-icon.png","sizes":"192x192","type":"image/png"}]}
+{
+  "name": "TEKNORYN TECHNOLOGIES",
+  "short_name": "TEKNORYN",
+  "description": "Build Intelligent. Solve Better. Websites, Android apps, custom software, and AI solutions by Muaaz Iqbal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060f21",
+  "theme_color": "#060f21",
+  "categories": ["business", "productivity", "developer tools"],
+  "icons": [
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Services & Builds",
+      "short_name": "Services",
+      "url": "/services/",
+      "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Pricing & Quotes",
+      "short_name": "Pricing",
+      "url": "/pricing/",
+      "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Studio Chat",
+      "short_name": "Chat",
+      "url": "/chat/",
+      "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Client Session",
+      "short_name": "Session",
+      "url": "/portal/",
+      "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

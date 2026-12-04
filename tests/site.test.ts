@@ -1,7 +1,14 @@
 import { publicSitemapUrls } from "../src/lib/sitemap";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { siteOrigin, jsonLd, pageMetadata } from "../src/lib/site";
+import { readFileSync } from "node:fs";
+import {
+  siteOrigin,
+  jsonLd,
+  pageMetadata,
+  canonicalOrigin,
+  DEFAULT_SITE_ORIGIN,
+} from "../src/lib/site";
 import {
   services,
   projects,
@@ -10,7 +17,8 @@ import {
   aiModels,
   deals,
 } from "../src/lib/content";
-test("canonical origin requires a clean HTTPS origin", () => {
+
+test("canonical origin requires a clean HTTPS origin and defaults to teknoryn.web.app", () => {
   for (const url of [
     "http://example.com",
     "invalid",
@@ -20,16 +28,21 @@ test("canonical origin requires a clean HTTPS origin", () => {
   ])
     assert.equal(siteOrigin(url), undefined);
   assert.equal(siteOrigin("https://example.com/"), "https://example.com");
+  assert.equal(DEFAULT_SITE_ORIGIN, "https://teknoryn.web.app");
+  assert.ok(canonicalOrigin.startsWith("https://"));
 });
+
 test("private pages are always noindex", () =>
   assert.deepEqual(pageMetadata("Portal", "Private", "/portal", true).robots, {
     index: false,
     follow: false,
   }));
+
 test("JSON-LD cannot break out of the script element", () =>
   assert.ok(
     !jsonLd({ name: "</script><script>alert(1)</script>" }).includes("<"),
   ));
+
 test("content slugs are unique and safe, concepts disclose their type", () => {
   for (const items of [services, projects, policies, articles]) {
     assert.equal(new Set(items.map((i) => i.slug)).size, items.length);
@@ -60,8 +73,8 @@ test("sitemap includes public catalogue and excludes all private workflow routes
   assert.ok(
     urls.includes("https://teknoryn.web.app/services/website-development/"),
   );
+  assert.ok(urls.includes("https://teknoryn.web.app/founder/"));
   assert.ok(urls.includes("https://teknoryn.web.app/contact/"));
-  // New public showcase routes are indexable and included.
   assert.ok(urls.includes("https://teknoryn.web.app/ai/"));
   assert.ok(urls.includes("https://teknoryn.web.app/chat/"));
   assert.ok(urls.includes("https://teknoryn.web.app/face-search/"));
@@ -73,4 +86,25 @@ test("sitemap includes public catalogue and excludes all private workflow routes
     "/api/",
   ])
     assert.ok(!urls.some((url) => url.includes(route)));
+});
+
+test("Mizanora-style XML sitemaps, Founder image sitemap, RSS and llms.txt exist", () => {
+  const indexXml = readFileSync("public/sitemap-index.xml", "utf8");
+  assert.match(indexXml, /<sitemapindex/);
+  assert.match(
+    indexXml,
+    /https:\/\/teknoryn\.web\.app\/sitemaps\/founder\.xml/,
+  );
+
+  const founderXml = readFileSync("public/sitemaps/founder.xml", "utf8");
+  assert.match(founderXml, /xmlns:image=/);
+  assert.match(founderXml, /muaaz-formal\.jpeg/);
+  assert.match(founderXml, /muaaz-black\.jpeg/);
+  assert.match(founderXml, /Muaaz Iqbal/);
+
+  const rssXml = readFileSync("public/rss.xml", "utf8");
+  assert.match(rssXml, /<rss version="2.0"/);
+
+  const llmsTxt = readFileSync("public/llms.txt", "utf8");
+  assert.match(llmsTxt, /Muaaz Iqbal/);
 });

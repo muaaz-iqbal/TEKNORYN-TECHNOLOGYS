@@ -15,6 +15,14 @@
 
 > **A real, staged implementation—not pretend completion.** The earlier public site was successfully published through Firebase Hosting. This release adds real verified-account **enquiry submission, owner/admin inbox, private text chat and protected manual admin-role workflow**. These new features require the reviewed Firestore deployment; live production enquiry/admin smoke checks are still separate. Private uploads, payments, AI and automated email remain unavailable. [Simple release steps →](docs/ENQUIRIES-LAUNCH.md)
 
+## Studio v3 — Multi-Theme UI, Android PWA, Executive Admin & Mizanora SEO
+
+- **4 Live Themes (`navy`, `amoled`, `light`, `aurora`):** Instant zero-flicker theme switching across Header, Hero, Session Portal, Admin Control Center, and Footer, verified against WCAG 2.2 AA contrast.
+- **Android-First PWA & Quick App Bar:** Standalone manifest (`public/manifest.webmanifest`) with maskable icons, shortcuts, and a persistent 6-item bottom navigation dock (`Home`, `Services`, `Pricing`, `AI Chat`, `Session`, `Admin`).
+- **9-Tab Executive Admin Control Center (`/admin/`):** Protected by server-verified boolean `admin` custom claims — KPI Overview + CSV/JSON export, Enquiries CRM, Live Analytics, Regional Quote Builder, Google Search Console & Sitemap Live Verifier, Vercel + Firebase Cloud Health, Session & Claims Inspector, AI Vault, and Site Variables.
+- **Mizanora-Style SEO & Founder Image Sitemaps:** Static `/sitemap-index.xml`, `/sitemap.xml`, `/sitemaps/{pages,founder,services,insights}.xml` (with `xmlns:image` indexing Founder **Muaaz Iqbal**'s portraits), `/rss.xml`, `/llms.txt`, and rich `Organization`, `Person`, `ProfilePage`, `Service`, `Article`, and `FAQPage` JSON-LD anchored to `https://teknoryn.web.app`.
+- **Vercel + Firebase Hybrid Architecture:** Keeps `https://teknoryn.web.app` as the primary top-level domain while running serverless `/api/*` endpoints (`api/health.mjs`, `api/seo-status.mjs`, `api/quote-preview.mjs`). See [docs/VERCEL-FIREBASE-HYBRID.md](docs/VERCEL-FIREBASE-HYBRID.md).
+
 ## Studio 0.2 upgrade
 
 Ten original dimensional banner artworks (20 responsive WebP files, under 340 KiB combined), an interactive Possibility Studio, premium service/public banners, pause/reduced-motion controls and an optional **Firebase AI Logic Help** page. Written planning guides work now; live AI defaults **OFF** pending real provider/model/App Check/quota/privacy validation. No fake AI replies, private-record context or autonomous agent tools. [Release and activation guide →](docs/STUDIO-AI-RELEASE.md)

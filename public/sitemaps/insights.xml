@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://teknoryn.web.app/insights/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/a-better-project-brief/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>A better project starts with a clearer brief. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>You do not need a technical specification to start. You need a useful description of the problem.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/automation-with-human-review/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Where automation helps. Where humans stay. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>A useful automation has a narrow job, a visible failure state, and someone accountable for the result.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/website-pricing-in-pakistan-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Website pricing in Pakistan — a 2026 starting guide. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>What a business website really costs in Pakistan in 2026 and what TEKNORYN launch packages include.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/international-pricing-guide-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>What websites and apps cost worldwide — and where Pakistan fits. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>US, UK, Gulf and worldwide price bands for websites, stores, apps and MVPs in 2026.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/what-we-build-technology-catalogue/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>What we build: the full technology catalogue. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Websites, stores, web apps, Android apps, AI chatbots, WhatsApp automation, dashboards and streaming.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/ai-technologies-modern-software-2026/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>AI technologies in real software: agents, assistants, and practical boundaries. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>How TEKNORYN TECHNOLOGIES approaches modern AI software engineering with Gemini, Claude, and human review.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/android-and-nextjs-app-development-guide/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Fast Android apps, PWAs, and Next.js platforms built for real devices. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Choosing between an installable PWA, a Next.js web application, and a native Kotlin Android build.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/insights/muaaz-iqbal-founder-engineering-vision/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/brand/social.jpg</image:loc>
+      <image:title>Engineering with accountability: Muaaz Iqbal on building TEKNORYN TECHNOLOGIES. | TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>How founder Muaaz Iqbal brings lessons from Mizanora, Asaan Lang, and full-stack AI &amp; Android coding into TEKNORYN.</image:caption>
+    </image:image>
+  </url>
+</urlset>
