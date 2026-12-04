@@ -143,4 +143,18 @@ test("Mizanora-style XML sitemaps, all 7 Founder portraits, AURION AI, RSS, llms
   ).hosting;
   assert.equal(firebaseHosting.trailingSlash, undefined);
   assert.equal(firebaseHosting.cleanUrls, undefined);
+  assert.equal(firebaseHosting.rewrites, undefined);
+
+  const rootSitemapXml = readFileSync("public/sitemap.xml", "utf8");
+  assert.match(rootSitemapXml, /<urlset/);
+  assert.match(rootSitemapXml, /https:\/\/teknoryn\.web\.app\/founder\//);
+
+  const rootRobotsTxt = readFileSync("public/robots.txt", "utf8");
+  assert.match(
+    rootRobotsTxt,
+    /Sitemap: https:\/\/teknoryn\.web\.app\/sitemap\.xml/,
+  );
+  assert.ok(
+    !rootRobotsTxt.includes("Sitemap: https://teknoryn.web.app/rss.xml"),
+  );
 });

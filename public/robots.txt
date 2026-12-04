@@ -1,0 +1,36 @@
+# TEKNORYN TECHNOLOGIES (A Mizanora Venture) — robots.txt
+# https://teknoryn.web.app/
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /start-project/
+Disallow: /ai-help/
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /start-project/
+Disallow: /ai-help/
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://teknoryn.web.app/sitemap.xml
+Sitemap: https://teknoryn.web.app/sitemap-index.xml
