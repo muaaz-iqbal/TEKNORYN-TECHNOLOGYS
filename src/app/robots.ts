@@ -51,8 +51,10 @@ export default function robots(): MetadataRoute.Robots {
     ],
     sitemap: [
       `${canonicalOrigin}/sitemap-index.xml`,
-      `${canonicalOrigin}/sitemap-v4.xml`,
       `${canonicalOrigin}/sitemap.xml`,
+      `${canonicalOrigin}/sitemap.txt`,
+      `${canonicalOrigin}/sitemap-v4.xml`,
+      `${canonicalOrigin}/rss.xml`,
     ],
   };
 }

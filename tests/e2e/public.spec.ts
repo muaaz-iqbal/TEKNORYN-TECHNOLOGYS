@@ -625,4 +625,10 @@ test("multi-theme switcher, Android quick app bar, founder portraits and Mizanor
   const secTxt = await request.get("/.well-known/security.txt");
   expect(secTxt.ok()).toBeTruthy();
   expect(await secTxt.text()).toContain("mezanora.market@gmail.com");
+
+  const plainSitemap = await request.get("/sitemap.txt");
+  expect(plainSitemap.ok()).toBeTruthy();
+  expect(await plainSitemap.text()).toContain(
+    "https://teknoryn.web.app/founder/",
+  );
 });

@@ -2,8 +2,6 @@
   "hosting": {
     "public": "out",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-    "cleanUrls": false,
-    "trailingSlash": false,
     "redirects": [
       {
         "source": "/SITEMAP.XML",
@@ -73,15 +71,28 @@
           },
           {
             "key": "Cache-Control",
-            "value": "public, max-age=600"
+            "value": "public, max-age=0, must-revalidate"
           },
           {
             "key": "Access-Control-Allow-Origin",
             "value": "*"
+          }
+        ]
+      },
+      {
+        "source": "/sitemap.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
           },
           {
-            "key": "X-Robots-Tag",
-            "value": "all"
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
           }
         ]
       },
@@ -94,7 +105,7 @@
           },
           {
             "key": "Cache-Control",
-            "value": "public, max-age=600"
+            "value": "public, max-age=0, must-revalidate"
           },
           {
             "key": "Access-Control-Allow-Origin",
@@ -111,11 +122,24 @@
           },
           {
             "key": "Cache-Control",
-            "value": "public, max-age=600"
+            "value": "public, max-age=0, must-revalidate"
           },
           {
             "key": "Access-Control-Allow-Origin",
             "value": "*"
+          }
+        ]
+      },
+      {
+        "source": "/8f3c1d7a94b25e6fa07c4d19b6e2a7f5.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
           }
         ]
       },

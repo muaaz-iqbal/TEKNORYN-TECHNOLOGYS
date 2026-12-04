@@ -34,7 +34,16 @@ export default function handler(req, res) {
       huggingfaceFounder: "https://huggingface.co/muaaziqbal/AURION",
       huggingfaceOrg: "https://huggingface.co/mizanora/AURION",
     },
+    gscRecommendedInputWithoutLeadingSlash: [
+      "sitemap.txt",
+      "sitemap-index.xml",
+      "sitemap.xml",
+      "sitemap-v4.xml",
+      "sitemaps/founder.xml",
+      "rss.xml",
+    ],
     sitemaps: [
+      "https://teknoryn.web.app/sitemap.txt",
       "https://teknoryn.web.app/sitemap-index.xml",
       "https://teknoryn.web.app/sitemap-v4.xml",
       "https://teknoryn.web.app/sitemap.xml",

@@ -416,6 +416,10 @@ export function VariablesPanel() {
 /* -------------------------------------------------------------------------- */
 
 const SITEMAP_ENDPOINTS = [
+  [
+    "Instant Plain-Text Sitemap (Fastest GSC Fetch — 0% XML Delay)",
+    "/sitemap.txt",
+  ],
   ["Master Sitemap Index (Recommended for GSC)", "/sitemap-index.xml"],
   [
     "Fresh Cache-Bypass Sitemap (Submit if GSC cached old status)",
@@ -426,7 +430,7 @@ const SITEMAP_ENDPOINTS = [
   ["16 Services + Banners Sitemap", "/sitemaps/services.xml"],
   ["15 Tech & Coding Blogs Sitemap", "/sitemaps/insights.xml"],
   ["Core Studio & Policy Pages Sitemap", "/sitemaps/pages.xml"],
-  ["RSS 2.0 Syndication Feed", "/rss.xml"],
+  ["RSS 2.0 Syndication Feed (Also valid in GSC)", "/rss.xml"],
   ["AI / LLM Discovery Index", "/llms.txt"],
   ["RFC 9116 Security Disclosure", "/.well-known/security.txt"],
 ] as const;
@@ -537,14 +541,15 @@ export function SearchConsolePanel() {
     <div className="admin-search-console">
       <p>
         Mizanora-grade Google Search Console &amp; Image Sitemap Center for{" "}
-        <strong>{canonicalOrigin}</strong>. Tip: if GSC cached yesterday’s{" "}
-        <code>robots.txt</code>, click{" "}
-        <strong>Settings → robots.txt → Request recrawl</strong> in Search
-        Console and submit <code>sitemap-v4.xml</code> +{" "}
-        <code>sitemap-index.xml</code>.
+        <strong>{canonicalOrigin}/</strong>.{" "}
+        <strong>Important GSC Rule:</strong> the Search Console input box
+        already ends with <code>{canonicalOrigin}/</code> — always enter{" "}
+        <code>sitemap.txt</code> or <code>sitemap-index.xml</code>{" "}
+        <strong>WITHOUT a leading slash</strong> (never type{" "}
+        <code>/sitemap.xml</code> or <code>/robots.txt</code>).
       </p>
 
-      <div className="admin-ai-actions">
+      <div className="admin-ai-actions" style={{ flexWrap: "wrap" }}>
         <button
           type="button"
           className="button button-small"
@@ -552,20 +557,33 @@ export function SearchConsolePanel() {
           onClick={() => void testLocalSitemaps()}
         >
           <Activity size={14} />
-          {probing ? "Checking XML feeds…" : "Verify Sitemaps Live"}
+          {probing ? "Checking feeds…" : "Verify Sitemaps Live"}
+        </button>
+        <button
+          type="button"
+          className="button button-secondary button-small"
+          onClick={() => void copy("sitemap.txt", "GSC slug sitemap.txt")}
+        >
+          <Copy size={14} />
+          Copy: sitemap.txt
         </button>
         <button
           type="button"
           className="button button-secondary button-small"
           onClick={() =>
-            void copy(
-              `${canonicalOrigin}/sitemap-v4.xml`,
-              "Fresh GSC Sitemap URL",
-            )
+            void copy("sitemap-index.xml", "GSC slug sitemap-index.xml")
           }
         >
           <Copy size={14} />
-          Copy sitemap-v4.xml
+          Copy: sitemap-index.xml
+        </button>
+        <button
+          type="button"
+          className="button button-secondary button-small"
+          onClick={() => void copy("sitemap-v4.xml", "GSC slug sitemap-v4.xml")}
+        >
+          <Copy size={14} />
+          Copy: sitemap-v4.xml
         </button>
       </div>
 

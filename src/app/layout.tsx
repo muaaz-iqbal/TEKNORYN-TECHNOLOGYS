@@ -9,9 +9,15 @@ import { ThemeProvider } from "@/features/experience/theme-provider";
 import { PageTracker } from "@/features/analytics/page-tracker";
 import "./globals.css";
 
-const GOOGLE_SITE_VERIFICATION =
-  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
-  "PiedLWGigl4PJjb1sUkoYc7PjDy9AjBX02JwfnO1gZg";
+const GOOGLE_SITE_VERIFICATIONS = Array.from(
+  new Set(
+    [
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+      "PiedLWGigl4PJjb1sUkoYc7PjDy9AjBX02JwfnO1gZg",
+      "jSBcl9CFtpuhhe3M778hOM3bGz0DvpJ3K0DLpJNP2CM",
+    ].filter((v): v is string => Boolean(v)),
+  ),
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL(canonicalOrigin),
@@ -31,10 +37,10 @@ export const metadata: Metadata = {
       "application/rss+xml": `${canonicalOrigin}/rss.xml`,
     },
   },
-  ...(GOOGLE_SITE_VERIFICATION
+  ...(GOOGLE_SITE_VERIFICATIONS.length
     ? {
         verification: {
-          google: GOOGLE_SITE_VERIFICATION,
+          google: GOOGLE_SITE_VERIFICATIONS,
         },
       }
     : {}),
