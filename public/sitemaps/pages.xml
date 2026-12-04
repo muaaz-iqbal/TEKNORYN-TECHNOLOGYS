@@ -35,6 +35,17 @@
     <priority>0.94</priority>
   </url>
   <url>
+    <loc>https://teknoryn.web.app/video/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/media/teknoryn-intro-poster.jpg</image:loc>
+      <image:title>TEKNORYN TECHNOLOGIES Official 3D Studio Introduction Film (1080p)</image:title>
+      <image:caption>Official 3D animated introduction video of TEKNORYN TECHNOLOGIES (a Mizanora venture founded by Muaaz Iqbal) — websites from PKR 13,500 ($135), Android apps, and AURION 3.1 AI.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://teknoryn.web.app/ai/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>

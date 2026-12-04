@@ -651,3 +651,22 @@ test("Mizanora-style /sitemaps/ directory page meets WCAG 2.2 AA", async ({
     JSON.stringify(sitemapsScan.violations),
   ).toEqual([]);
 });
+
+test("Official 3D studio video & YouTube publish kit page meets WCAG 2.2 AA", async ({
+  page,
+}) => {
+  await page.goto("/video/");
+  await expect(
+    page.getByRole("heading", {
+      name: /See everything we build/i,
+      level: 1,
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("1-Click YouTube Publish Package")).toBeVisible();
+  const videoScan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(videoScan.violations, JSON.stringify(videoScan.violations)).toEqual(
+    [],
+  );
+});

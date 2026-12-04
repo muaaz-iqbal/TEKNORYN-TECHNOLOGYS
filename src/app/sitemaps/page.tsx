@@ -168,6 +168,7 @@ export default function SitemapsDirectoryPage() {
               <li>
                 <strong>Explore Studio Pages:</strong> Visit{" "}
                 <Link href="/founder/">Founder Muaaz Iqbal</Link>,{" "}
+                <Link href="/video/">Official 3D Studio Video</Link>,{" "}
                 <Link href="/services/">16 Engineering Services</Link>,{" "}
                 <Link href="/pricing/">Transparent Pricing</Link>, and{" "}
                 <Link href="/insights/">Technical Insights</Link>.

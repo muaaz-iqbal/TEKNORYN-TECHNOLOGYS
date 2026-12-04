@@ -44,6 +44,13 @@ export function publicSitemapUrls(
       priority: 0.9,
     },
     {
+      url: `${base}/video/`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.92,
+      images: [`${base}/media/teknoryn-intro-poster.jpg`],
+    },
+    {
       url: `${base}/ai/`,
       lastModified,
       changeFrequency: "weekly",

@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join, normalize, resolve } from "node:path";
 import healthHandler from "../api/health.mjs";
 import seoStatusHandler from "../api/seo-status.mjs";
@@ -27,6 +27,9 @@ const MIME_TYPES = {
   ".webp": "image/webp",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
+  ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
+  ".srt": "text/plain; charset=utf-8",
 };
 
 const API_ROUTES = {
@@ -122,9 +125,33 @@ const server = createServer(async (req, res) => {
     if (filePath) {
       const ext = extname(filePath).toLowerCase();
       const contentType = MIME_TYPES[ext] || "application/octet-stream";
-      const data = readFileSync(filePath);
-      res.writeHead(200, { "Content-Type": contentType });
-      res.end(data);
+      const stat = statSync(filePath);
+      const range = req.headers.range;
+      if (ext === ".mp4" && range) {
+        const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+        if (match) {
+          const start = match[1] ? Number(match[1]) : 0;
+          const end = match[2]
+            ? Math.min(stat.size - 1, Number(match[2]))
+            : stat.size - 1;
+          if (start <= end && start < stat.size) {
+            res.writeHead(206, {
+              "Content-Range": `bytes ${start}-${end}/${stat.size}`,
+              "Accept-Ranges": "bytes",
+              "Content-Length": end - start + 1,
+              "Content-Type": contentType,
+            });
+            createReadStream(filePath, { start, end }).pipe(res);
+            return;
+          }
+        }
+      }
+      res.writeHead(200, {
+        "Content-Type": contentType,
+        "Content-Length": stat.size,
+        "Accept-Ranges": "bytes",
+      });
+      createReadStream(filePath).pipe(res);
       return;
     }
 
