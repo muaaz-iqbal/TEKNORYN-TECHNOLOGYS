@@ -1,0 +1,63 @@
+1
+00:00:00,650 --> 00:00:08,404
+Welcome to Teknoryn Technologies — an official software & AI studio under Mizanora, founded by Muaaz Iqbal.
+
+2
+00:00:08,404 --> 00:00:16,157
+Turning your vision into fast websites, Android apps, and intelligent AI systems.
+
+3
+00:00:17,057 --> 00:00:24,385
+Can you really get a custom, agency-grade website, mobile app, or AI chatbot at a price anyone can afford?
+
+4
+00:00:24,385 --> 00:00:31,713
+Yes — direct founder-led engineering with zero agency middlemen + an automatic 10% first-project discount.
+
+5
+00:00:32,613 --> 00:00:44,879
+Starter Website from PKR 13,500 ($135) · Business Site PKR 31,500 ($315) · E-Commerce Store PKR 49,500 ($495).
+
+6
+00:00:44,879 --> 00:00:57,146
+AI & WhatsApp Chatbot from PKR 36,000 ($360) · Android App PKR 72,000 ($720) · Full SaaS MVP PKR 99,000 ($990).
+
+7
+00:00:58,046 --> 00:01:07,445
+16 complete engineering services under one roof: Next.js websites, online stores, Kotlin Android apps, and dashboards.
+
+8
+00:01:07,445 --> 00:01:16,844
+Plus cloud APIs, serverless DevOps, live HLS streaming, UI/UX redesigns, and PKR 5,500 ($55) bug-fix sprints.
+
+9
+00:01:17,744 --> 00:01:25,184
+Explore AURION 3.1 on Hugging Face — our 40-model multimodal AI suite supporting 119+ global languages.
+
+10
+00:01:25,184 --> 00:01:32,625
+Try interactive Studio Chat, private offline GGUF local AI, and privacy-first on-device Face Search.
+
+11
+00:01:33,525 --> 00:01:42,792
+Led directly by Founder & Lead Engineer Muaaz Iqbal from Kasur, Pakistan — serving 35+ countries under Mizanora.
+
+12
+00:01:42,792 --> 00:01:52,058
+No ticket numbers or outsourcing: English & Urdu support, zero-trust security, and 100% full code ownership.
+
+13
+00:01:52,958 --> 00:02:00,204
+4 simple steps: 01 Share your idea · 02 Receive a fixed written quote · 03 Review live builds · 04 Launch with confidence.
+
+14
+00:02:00,204 --> 00:02:07,450
+Every build ships with WCAG 2.2 AA accessibility, Search Console SEO, and complete source handover.
+
+15
+00:02:08,350 --> 00:02:14,352
+Your vision. Our expertise. Real possibilities. Visit teknoryn.web.app today and claim your 10% welcome discount!
+
+16
+00:02:14,352 --> 00:02:20,355
+WhatsApp +92 306 2015326 · mezanora.market@gmail.com · Subscribe & click the link in description!

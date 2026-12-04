@@ -1,4 +1,5 @@
 import { PossibilityStudio } from "@/features/experience/possibility-studio";
+import { IntroVideoShowcase } from "@/components/intro-video-showcase";
 import { BannerArt } from "@/components/banner-art";
 import Link from "next/link";
 import Image from "next/image";
@@ -141,6 +142,10 @@ export default function Home() {
             </p>
             <div className="hero-buttons">
               <ButtonLink href="/start-project/">Start a Project</ButtonLink>
+              <Link className="button button-secondary" href="/video/">
+                Watch 3D Intro Film
+                <ArrowRight size={17} />
+              </Link>
               <Link className="button button-secondary" href="/work/">
                 Explore Our Work
                 <ArrowRight size={17} />
@@ -205,6 +210,8 @@ export default function Home() {
           </span>
         </div>
       </section>
+
+      <IntroVideoShowcase mode="compact" />
 
       <PossibilityStudio />
 

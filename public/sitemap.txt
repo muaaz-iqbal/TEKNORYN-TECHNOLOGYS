@@ -1,6 +1,7 @@
 https://teknoryn.web.app/
 https://teknoryn.web.app/services/
 https://teknoryn.web.app/pricing/
+https://teknoryn.web.app/video/
 https://teknoryn.web.app/ai/
 https://teknoryn.web.app/chat/
 https://teknoryn.web.app/face-search/

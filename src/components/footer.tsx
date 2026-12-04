@@ -84,6 +84,7 @@ export function Footer() {
 
         <div>
           <h3>AI &amp; Studio Labs</h3>
+          <Link href="/video/">Official 3D Intro Video</Link>
           <Link href="/chat/">Studio Chat &amp; Quote AI</Link>
           <Link href="/ai/">AI Model Catalog</Link>
           <a
