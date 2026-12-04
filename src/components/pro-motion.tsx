@@ -79,7 +79,11 @@ export function ProAmbient() {
   return <div className="pro-ambient" aria-hidden="true" />;
 }
 
-/** Counts up to `value` when scrolled into view. */
+/**
+ * Displays `value` immediately in server-rendered HTML (so search crawlers,
+ * non-JS browsers, and first paint never show zero before hydration) and
+ * gently animates when scrolled into view if motion is enabled.
+ */
 export function StatCounter({
   value,
   suffix = "",
@@ -88,36 +92,29 @@ export function StatCounter({
   suffix?: string;
 }) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(value);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const run = () => {
-      if (reduce) {
-        setDisplay(value);
-        return;
-      }
-      const start = performance.now();
-      const duration = 1100;
-      const tick = (now: number) => {
-        const progress = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        setDisplay(Math.round(value * eased));
-        if (progress < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-    if (typeof IntersectionObserver === "undefined") {
-      run();
+    if (reduce || typeof IntersectionObserver === "undefined") {
       return;
     }
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          run();
+          const start = performance.now();
+          const duration = 900;
+          const from = Math.max(1, Math.floor(value * 0.35));
+          const tick = (now: number) => {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setDisplay(Math.round(from + (value - from) * eased));
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
           observer.disconnect();
         }
       },

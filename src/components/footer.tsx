@@ -1,6 +1,16 @@
-import { businessEmail } from "@/lib/enquiries";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Globe2, Rss, FileCode2, MapPin } from "lucide-react";
+import {
+  ArrowUpRight,
+  Globe2,
+  Rss,
+  FileCode2,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { businessEmail } from "@/lib/enquiries";
+import { aurionShowcase, parentBrand } from "@/lib/content";
 import { BrandLogo } from "./brand-logo";
 import { ThemeSwitcherBar } from "@/features/experience/theme-provider";
 
@@ -24,9 +34,30 @@ export function Footer() {
           </Link>
           <p>
             Founder-led software engineering, Android applications, Next.js web
-            platforms, and practical AI solutions built with human
-            accountability.
+            platforms, and AURION AI solutions built with human accountability
+            and market-lowest transparent pricing.
           </p>
+
+          <a
+            href={parentBrand.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mizanora-footer-badge"
+          >
+            <Image
+              src={parentBrand.logoSmall}
+              alt="Mizanora official gold emblem"
+              width={26}
+              height={26}
+              style={{ borderRadius: 6 }}
+            />
+            <span>
+              <strong>A Mizanora Venture</strong>
+              <small>mizanoraorg.web.app</small>
+            </span>
+            <ArrowUpRight size={13} />
+          </a>
+
           <div className="footer-meta-chips">
             <span className="location">
               <MapPin size={13} />
@@ -34,56 +65,65 @@ export function Footer() {
             </span>
             <span className="location">
               <Globe2 size={13} />
-              Serving Pakistan &amp; Global Teams
+              Pakistan &amp; 35+ Global Currencies
             </span>
           </div>
         </div>
 
         <div>
           <h3>Capabilities</h3>
-          <Link href="/services/">All Services</Link>
+          <Link href="/services/">All 16 Services</Link>
           <Link href="/services/website-development/">Website Development</Link>
           <Link href="/services/mobile-applications/">
             Android &amp; Mobile Apps
           </Link>
           <Link href="/services/web-applications/">Next.js Web Apps</Link>
-          <Link href="/services/ai-automation/">AI &amp; Automation</Link>
-          <Link href="/pricing/">Pricing &amp; Quotes</Link>
+          <Link href="/services/aurion-local-ai/">Private &amp; Local AI</Link>
+          <Link href="/pricing/">Lowest Pricing &amp; Quotes</Link>
         </div>
 
         <div>
-          <h3>Studio &amp; Labs</h3>
-          <Link href="/work/">Concept Gallery</Link>
+          <h3>AI &amp; Studio Labs</h3>
+          <Link href="/chat/">Studio Chat &amp; Quote AI</Link>
           <Link href="/ai/">AI Model Catalog</Link>
-          <Link href="/chat/">Studio Chat App</Link>
+          <a
+            href={aurionShowcase.founderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Sparkles size={12} />
+            AURION 3.1 (Hugging Face)
+          </a>
           <Link href="/face-search/">On-Device Face Search</Link>
           <Link href="/assistant/">5-Step Brief Planner</Link>
-          <Link href="/ai-help/">AI Help Console</Link>
+          <Link href="/work/">Concept Gallery</Link>
         </div>
 
         <div>
-          <h3>Company &amp; Founder</h3>
+          <h3>Mizanora &amp; Founder</h3>
           <Link href="/founder/">Founder — Muaaz Iqbal</Link>
-          <Link href="/about/">About TEKNORYN</Link>
-          <Link href="/how-we-work/">How We Work</Link>
-          <Link href="/insights/">Engineering Insights</Link>
-          <Link href="/contact/">
-            Contact Studio
-            <ArrowUpRight size={12} />
-          </Link>
-          <a href={`mailto:${businessEmail}`}>
-            Email TEKNORYN
+          <a href={parentBrand.url} target="_blank" rel="noopener noreferrer">
+            Mizanora Ecosystem
             <ArrowUpRight size={12} />
           </a>
+          <Link href="/about/">About TEKNORYN</Link>
+          <Link href="/how-we-work/">How We Work</Link>
+          <Link href="/insights/">Tech &amp; Coding Blog (15)</Link>
+          <Link href="/contact/">Contact Studio</Link>
+          <a href={`mailto:${businessEmail}`}>Email TEKNORYN</a>
         </div>
 
         <div>
-          <h3>Workspace &amp; Feeds</h3>
+          <h3>Trust, Security &amp; SEO</h3>
           <Link href="/portal/">Client Session</Link>
           <Link href="/admin/">Admin Control Center</Link>
-          <Link href="/faq/">FAQs</Link>
           <Link href="/policies/privacy/">Privacy Policy</Link>
-          <Link href="/policies/">All Policies</Link>
+          <Link href="/policies/security/">
+            <ShieldCheck size={12} />
+            Security Policy
+          </Link>
+          <Link href="/policies/">All 10 Policies</Link>
+          <a href="/.well-known/security.txt">security.txt</a>
           <a href="/sitemap-index.xml">
             <FileCode2 size={12} />
             Sitemap Index
@@ -98,7 +138,15 @@ export function Footer() {
       <div className="container footer-bottom">
         <span>
           © {new Date().getUTCFullYear()} TEKNORYN TECHNOLOGIES ·{" "}
-          <code>teknoryn.web.app</code>
+          <code>teknoryn.web.app</code> · Under{" "}
+          <a
+            href={parentBrand.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ fontWeight: 600 }}
+          >
+            Mizanora
+          </a>
         </span>
         <span>
           Build Intelligent. <b>Solve Better.</b>

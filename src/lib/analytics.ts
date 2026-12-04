@@ -11,14 +11,12 @@ import {
 } from "firebase/firestore";
 
 /**
- * Public analytics — bounded page-view tracking.
+ * Public analytics — bounded anonymous page-view tracking.
  *
- * HONEST SCOPE: this records only a page path, a server timestamp, a coarse
- * device class derived from the user agent, and a random client token used for
- * rate limiting. It never records IP addresses, exact locations, personal data
- * or any content. Events are created by the public site and read only by
- * verified administrators. The rate limit is a basic anti-spam control, not
- * complete abuse protection.
+ * Records only a public page path, server timestamp, coarse device class
+ * derived from User-Agent, and a random session token used for rate limiting.
+ * Never records IP addresses, exact locations, cookies, or personal data, and
+ * skips private workflow routes (`/portal/`, `/admin/`, `/start-project/`, `/ai-help/`).
  */
 
 export const analyticsLimits = {
@@ -37,6 +35,14 @@ export type AnalyticsEvent = {
   createdAt: unknown;
 };
 
+const PRIVATE_PREFIXES = [
+  "/portal",
+  "/admin",
+  "/start-project",
+  "/ai-help",
+  "/api",
+] as const;
+
 export function deviceFromUserAgent(ua: string): AnalyticsDevice {
   const value = ua || "";
   if (/iPad|Tablet/i.test(value)) return "tablet";
@@ -52,6 +58,14 @@ export function validAnalyticsPath(path: string): boolean {
   if (path.includes("?") || path.includes("#")) return false;
   if (/^https?:\/\//i.test(path)) return false;
   return true;
+}
+
+/** Public indexable routes only — private/auth/intake routes are never tracked. */
+export function isPublicTrackablePath(path: string): boolean {
+  if (!validAnalyticsPath(path)) return false;
+  return !PRIVATE_PREFIXES.some(
+    (prefix) => path === prefix || path.startsWith(`${prefix}/`),
+  );
 }
 
 export function validAnalyticsToken(token: string): boolean {
@@ -89,8 +103,8 @@ export function newClientToken(): string {
 }
 
 /**
- * Record one page view. Uses a server timestamp and a per-token rate limit
- * document. Returns true if the event was accepted by Firestore.
+ * Record one public page view into top-level `pageViews/{eventId}` with
+ * per-token rate limit in `analyticsLimits/{token}`.
  */
 export async function recordPageView(
   db: Firestore,
@@ -98,10 +112,10 @@ export async function recordPageView(
   device: AnalyticsDevice,
   token: string,
 ): Promise<boolean> {
-  if (!validAnalyticsPath(path) || !validAnalyticsToken(token)) return false;
+  if (!isPublicTrackablePath(path) || !validAnalyticsToken(token)) return false;
   const eventId = `${token}-${Date.now().toString(36)}`;
   const batch = writeBatch(db);
-  batch.set(doc(db, "analytics", "pageViews", eventId), {
+  batch.set(doc(db, "pageViews", eventId), {
     path,
     device,
     token,
@@ -115,14 +129,14 @@ export async function recordPageView(
   return true;
 }
 
-/** Admin: read the latest page views (bounded). */
+/** Admin: read the latest bounded page views from `pageViews`. */
 export async function readLatestPageViews(
   db: Firestore,
   max = 50,
 ): Promise<AnalyticsEvent[]> {
   const snap = await getDocs(
     query(
-      collection(db, "analytics", "pageViews"),
+      collection(db, "pageViews"),
       orderBy("createdAt", "desc"),
       limit(max),
     ),

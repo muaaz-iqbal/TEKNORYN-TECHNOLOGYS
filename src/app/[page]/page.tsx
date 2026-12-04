@@ -1,5 +1,6 @@
 import { pageBanners } from "@/lib/banners";
 import { businessEmail } from "@/lib/enquiries";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -25,7 +26,16 @@ import { WorkGallery } from "@/components/work-gallery";
 import { PricingCards } from "@/components/pricing";
 import { GeoPricing } from "@/components/geo-pricing";
 import { RequirementChat } from "@/features/assistant/requirement-chat";
-import { services, steps, articles, policies, faqs } from "@/lib/content";
+import {
+  services,
+  steps,
+  articles,
+  policies,
+  faqs,
+  founderPhotos,
+  parentBrand,
+  aurionShowcase,
+} from "@/lib/content";
 import { jsonLd, canonicalOrigin, pageMetadata } from "@/lib/site";
 import { FounderProfile } from "@/components/founder-profile";
 
@@ -69,25 +79,26 @@ const pageInfo: Record<
       "TEKNORYN TECHNOLOGIES is a founder-led software engineering studio by Muaaz Iqbal focused on turning real problems into practical digital products.",
   },
   founder: {
-    label: "MEET THE FOUNDER",
+    label: "MEET THE FOUNDER · MIZANORA ECOSYSTEM",
     title: "Muaaz Iqbal",
     description:
-      "Muaaz Iqbal — Founder & Lead Developer of TEKNORYN TECHNOLOGIES. Full-stack Next.js, AI, and Android engineer from Kasur, Punjab, Pakistan behind Mizanora, BarakatWave TV, Asaan Lang, and SIRAVEX.",
+      "Muaaz Iqbal — Founder & Lead Engineer of TEKNORYN TECHNOLOGIES and Mizanora, and creator of AURION 3.1 on Hugging Face. Full-stack Next.js, AI, and Android developer in Kasur, Punjab, Pakistan.",
     keywords: [
       "Muaaz Iqbal",
       "Muaaz Iqbal Founder",
       "Muaaz Iqbal TEKNORYN",
       "Muaaz Iqbal Mizanora",
+      "Muaaz Iqbal AURION",
+      "Muaaz Iqbal Hugging Face",
       "Muaaz Iqbal Kasur",
       "Muaaz Iqbal Android developer",
-      "Muaaz Iqbal full stack developer",
     ],
   },
   pricing: {
-    label: "PRICING & PROPOSALS",
-    title: "A clear scope. A considered quote.",
+    label: "LOWEST TRANSPARENT PRICING & PROPOSALS",
+    title: "A clear scope. Market-lowest direct rates.",
     description:
-      "Every project is different. Review transparent regional starting bands and request an agreed proposal in PKR, USD, or your local currency.",
+      "Starter websites from PKR 13,500 ($135 USD), stores from PKR 49,500 ($495), and AI chatbots from PKR 36,000 ($360) with our 10% first-project welcome offer.",
   },
   contact: {
     label: "LET’S TALK",
@@ -96,22 +107,22 @@ const pageInfo: Record<
       "Tell us what you are trying to solve. You do not need to know the technology or have every requirement figured out.",
   },
   insights: {
-    label: "INSIGHTS & ENGINEERING GUIDES",
-    title: "A little clarity goes a long way.",
+    label: "TECH, CODING, AI & COMPUTER ENGINEERING BLOG",
+    title: "Engineering clarity across modern tech.",
     description:
-      "Practical engineering notes on AI technologies, Android & Next.js development, regional pricing, and product planning by TEKNORYN TECHNOLOGIES.",
+      "15 in-depth guides on AURION 3.1 & local GGUF AI, emerging 2027 software technologies, computer engineering, TypeScript/Kotlin/Python coding, Search Console SEO, and transparent pricing.",
   },
   faq: {
     label: "FREQUENTLY ASKED QUESTIONS",
     title: "Good questions. Straight answers.",
     description:
-      "A practical introduction to our process, estimates, confidentiality, and approach to AI-assisted delivery.",
+      "A practical introduction to our process, lowest regional pricing, Mizanora & AURION ecosystem, confidentiality, and ownership.",
   },
   policies: {
-    label: "TRUST & RESPONSIBILITY",
-    title: "Clear expectations matter.",
+    label: "TRUST, PRIVACY & SECURITY GOVERNANCE",
+    title: "Clear commitments. Written down.",
     description:
-      "Draft policy templates for professional legal review. They are not finalized agreements and must be approved before commercial launch.",
+      "Complete operational Privacy, Information Security, Cookie/Storage, AI Governance, Refund, IP Ownership, NDA, and Service Agreement policies for TEKNORYN TECHNOLOGIES.",
   },
   assistant: {
     label: "PLAN WITH THE ASSISTANT",
@@ -137,27 +148,19 @@ export async function generateMetadata({
   if (!p) return {};
   if (page === "founder") {
     return pageMetadata(
-      "Muaaz Iqbal — Founder & Lead Developer",
+      "Muaaz Iqbal — Founder of TEKNORYN & Mizanora · Creator of AURION AI",
       p.description,
       "/founder",
       false,
       {
         ogType: "profile",
         keywords: p.keywords,
-        images: [
-          {
-            url: "/brand/founder/muaaz-formal.jpeg",
-            width: 960,
-            height: 1280,
-            alt: "Muaaz Iqbal — Founder & Lead Developer of TEKNORYN TECHNOLOGIES",
-          },
-          {
-            url: "/brand/founder/muaaz-black.jpeg",
-            width: 960,
-            height: 1280,
-            alt: "Muaaz Iqbal — Full-Stack, AI & Android Engineer",
-          },
-        ],
+        images: founderPhotos.map((photo) => ({
+          url: photo.src,
+          width: 960,
+          height: 960,
+          alt: photo.alt,
+        })),
       },
     );
   }
@@ -306,12 +309,62 @@ export default async function PublicPage({
                   toward an agreed outcome.
                 </p>
                 <p>
-                  The company is founded by <strong>Muaaz Iqbal</strong> in
-                  Kasur, Punjab, serving clients in Pakistan and worldwide. Work
-                  is human-led and may be AI-assisted, with a named engineer
-                  responsible for communication, quality, approvals, and
-                  delivery.
+                  The company is an official engineering venture under{" "}
+                  <a
+                    href={parentBrand.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link"
+                    style={{ display: "inline" }}
+                  >
+                    Mizanora (mizanoraorg.web.app)
+                  </a>
+                  , founded by <strong>Muaaz Iqbal</strong> in Kasur, Punjab,
+                  serving clients in Pakistan and worldwide. Work is human-led
+                  and intelligently AI-assisted (including{" "}
+                  <a
+                    href={aurionShowcase.founderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link"
+                    style={{ display: "inline" }}
+                  >
+                    AURION 3.1
+                  </a>
+                  ), with a named engineer responsible for communication,
+                  quality, approvals, and delivery.
                 </p>
+                <div
+                  className="panel"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 14,
+                    padding: "16px 18px",
+                    margin: "18px 0",
+                  }}
+                >
+                  <Image
+                    src={parentBrand.logo}
+                    alt="Mizanora official gold emblem"
+                    width={52}
+                    height={52}
+                    style={{
+                      borderRadius: 12,
+                      border: "1px solid rgba(235, 190, 92, 0.45)",
+                      flexShrink: 0,
+                    }}
+                  />
+                  <div>
+                    <strong style={{ display: "block", fontSize: 15 }}>
+                      Part of the Mizanora Technology Ecosystem
+                    </strong>
+                    <span style={{ fontSize: 13, color: "var(--muted)" }}>
+                      Connecting halal commerce, AURION open-weights AI, and
+                      accessible client software engineering.
+                    </span>
+                  </div>
+                </div>
                 <h2>Care over claims.</h2>
                 <p>
                   We do not promise every idea is feasible. We do not present
@@ -380,10 +433,10 @@ export default async function PublicPage({
                     "@id": `${canonicalOrigin}/founder/#person`,
                     name: "Muaaz Iqbal",
                     url: `${canonicalOrigin}/founder/`,
-                    image: [
-                      `${canonicalOrigin}/brand/founder/muaaz-formal.jpeg`,
-                      `${canonicalOrigin}/brand/founder/muaaz-black.jpeg`,
-                    ],
+                    image: founderPhotos.map(
+                      (photo) => `${canonicalOrigin}${photo.src}`,
+                    ),
+                    birthDate: "2009-11-27",
                     jobTitle:
                       "Founder & Lead Full-Stack, AI & Android Developer",
                     worksFor: {
@@ -391,9 +444,21 @@ export default async function PublicPage({
                       "@id": `${canonicalOrigin}/#organization`,
                       name: "TEKNORYN TECHNOLOGIES",
                       url: `${canonicalOrigin}/`,
+                      parentOrganization: {
+                        "@type": "Organization",
+                        name: parentBrand.name,
+                        url: parentBrand.url,
+                      },
+                    },
+                    alumniOf: {
+                      "@type": "CollegeOrUniversity",
+                      name: "Islamia Graduate College, Kasur",
                     },
                     sameAs: [
                       "https://github.com/muaaz-iqbal",
+                      parentBrand.url,
+                      aurionShowcase.founderUrl,
+                      aurionShowcase.orgUrl,
                       "https://mizanora.vercel.app",
                       "https://barakatwave.vercel.app",
                     ],
@@ -404,8 +469,9 @@ export default async function PublicPage({
                       "Android App Development",
                       "Kotlin",
                       "Jetpack Compose",
-                      "Firebase",
-                      "AI Agents & Automation",
+                      "AURION 3.1 Multimodal AI",
+                      "GGUF Quantization & Ollama",
+                      "Firebase & Vercel",
                       "Urdu-first Software",
                     ],
                     address: {
@@ -581,20 +647,38 @@ export default async function PublicPage({
 
         {page === "policies" && (
           <>
-            <div className="notice notice-warning">
-              <Info size={20} />
+            <div className="notice">
+              <ShieldCheck size={20} />
               <p>
-                <strong>Legal review required before launch.</strong> These are
-                working templates, not legal advice. Business contact, governing
-                law, retention periods, commercial terms, and provider
-                disclosures must be finalized by an appropriately qualified
-                professional.
+                <strong>
+                  Active Studio Governance (Effective December 4, 2026).
+                </strong>{" "}
+                Transparent privacy, security, storage, AI governance, refund,
+                confidentiality, and intellectual property commitments for{" "}
+                <strong>TEKNORYN TECHNOLOGIES</strong> (under{" "}
+                <a
+                  href={parentBrand.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Mizanora
+                </a>
+                ). Also available via machine-readable{" "}
+                <a href="/.well-known/security.txt">
+                  <code>/.well-known/security.txt</code>
+                </a>
+                .
               </p>
             </div>
             <div className="policy-list">
               {policies.map((p) => (
                 <Link href={`/policies/${p.slug}/`} key={p.slug}>
-                  {p.title}
+                  <span>
+                    <strong style={{ display: "block" }}>{p.title}</strong>
+                    <small style={{ color: "var(--muted)", fontWeight: 400 }}>
+                      {p.summary}
+                    </small>
+                  </span>
                   <ArrowUpRight size={17} />
                 </Link>
               ))}

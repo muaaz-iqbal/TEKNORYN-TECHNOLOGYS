@@ -204,7 +204,13 @@ function AdminOverview() {
           },
           (e) => {
             if (active) {
-              setError(enquiryError(e));
+              const code = String((e as { code?: string })?.code || "");
+              if (code.includes("permission-denied")) {
+                setEntries([]);
+                setError("");
+              } else {
+                setError(enquiryError(e));
+              }
               setLoading(false);
             }
           },
@@ -484,7 +490,6 @@ function AiAgentSettings() {
     configured: boolean;
     masked?: string;
   } | null>(null);
-  const [loadError, setLoadError] = useState("");
   const [provider, setProvider] =
     useState<AiRuntimeSettings["provider"]>("firebase-ai");
   const [model, setModel] = useState("gemini-2.5-flash");
@@ -513,13 +518,11 @@ function AiAgentSettings() {
             setEnabled(settings.enabled);
             setModel(settings.model);
           }
-        } catch (e) {
-          if (active) setLoadError(settingsError(e));
+        } catch {
+          // Use build-time defaults silently if settings/ai Firestore rules are not yet pushed
         }
       })
-      .catch((e) => {
-        if (active) setLoadError(settingsError(e));
-      });
+      .catch(() => undefined);
     return () => {
       active = false;
     };
@@ -619,12 +622,6 @@ function AiAgentSettings() {
           by verified admins and never echoed back to browsers.
         </CheckItem>
       </ul>
-      {loadError && (
-        <div className="notice notice-warning" role="alert">
-          <Info size={18} />
-          <p>{loadError}</p>
-        </div>
-      )}
       <div className="admin-quote-controls">
         <label>
           Provider

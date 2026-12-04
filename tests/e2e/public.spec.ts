@@ -574,15 +574,55 @@ test("multi-theme switcher, Android quick app bar, founder portraits and Mizanor
   await expect(
     page.getByRole("heading", { level: 1, name: "Muaaz Iqbal" }),
   ).toBeVisible();
-  await expect(page.locator('img[src*="muaaz-formal.jpeg"]')).toBeVisible();
-  await expect(page.locator('img[src*="muaaz-black.jpeg"]')).toBeVisible();
+  for (const photo of [
+    "muaaz-formal.jpeg",
+    "muaaz-black.jpeg",
+    "muaaz-minar.jpeg",
+    "muaaz-polo.jpeg",
+    "muaaz-shades.jpeg",
+    "muaaz-college.jpeg",
+    "m1-traders.jpeg",
+  ]) {
+    await expect(page.locator(`img[src*="${photo}"]`).first()).toBeVisible();
+  }
+  await expect(
+    page.locator('a[href="https://mizanoraorg.web.app/"]').first(),
+  ).toBeVisible();
+  await expect(
+    page.locator('a[href="https://huggingface.co/muaaziqbal/AURION"]').first(),
+  ).toBeVisible();
 
-  // Verify Mizanora-style XML sitemaps and Founder image sitemap are served
+  // Verify interactive Studio Chat v4 works cleanly with zero page errors
+  await page.goto("/chat/");
+  await page
+    .getByRole("button", { name: "AURION 3.1 & Mizanora", exact: true })
+    .click();
+  await page
+    .getByRole("button", {
+      name: "What models & GGUF sizes are inside AURION 3.1?",
+    })
+    .click();
+  await expect(
+    page.getByText("AURION 3.1 — Everything · Organization Edition").first(),
+  ).toBeVisible();
+  const chatScan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(chatScan.violations, JSON.stringify(chatScan.violations)).toEqual([]);
+
+  // Verify Mizanora-style XML sitemaps, v4 sitemap, Founder image sitemap, and security.txt
   const sitemapIndex = await request.get("/sitemap-index.xml");
   expect(sitemapIndex.ok()).toBeTruthy();
   expect(await sitemapIndex.text()).toContain("sitemaps/founder.xml");
 
   const founderSitemap = await request.get("/sitemaps/founder.xml");
   expect(founderSitemap.ok()).toBeTruthy();
-  expect(await founderSitemap.text()).toContain("muaaz-formal.jpeg");
+  const founderText = await founderSitemap.text();
+  expect(founderText).toContain("muaaz-formal.jpeg");
+  expect(founderText).toContain("muaaz-minar.jpeg");
+  expect(founderText).toContain("m1-traders.jpeg");
+
+  const secTxt = await request.get("/.well-known/security.txt");
+  expect(secTxt.ok()).toBeTruthy();
+  expect(await secTxt.text()).toContain("mezanora.market@gmail.com");
 });

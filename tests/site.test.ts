@@ -88,7 +88,7 @@ test("sitemap includes public catalogue and excludes all private workflow routes
     assert.ok(!urls.some((url) => url.includes(route)));
 });
 
-test("Mizanora-style XML sitemaps, Founder image sitemap, RSS and llms.txt exist", () => {
+test("Mizanora-style XML sitemaps, all 7 Founder portraits, AURION AI, RSS, llms.txt and security.txt exist", () => {
   const indexXml = readFileSync("public/sitemap-index.xml", "utf8");
   assert.match(indexXml, /<sitemapindex/);
   assert.match(
@@ -98,13 +98,34 @@ test("Mizanora-style XML sitemaps, Founder image sitemap, RSS and llms.txt exist
 
   const founderXml = readFileSync("public/sitemaps/founder.xml", "utf8");
   assert.match(founderXml, /xmlns:image=/);
-  assert.match(founderXml, /muaaz-formal\.jpeg/);
-  assert.match(founderXml, /muaaz-black\.jpeg/);
+  assert.ok(!founderXml.includes("image:geo_location"));
+  for (const photo of [
+    "muaaz-formal.jpeg",
+    "muaaz-black.jpeg",
+    "muaaz-minar.jpeg",
+    "muaaz-polo.jpeg",
+    "muaaz-shades.jpeg",
+    "muaaz-college.jpeg",
+    "m1-traders.jpeg",
+    "logo-512.png",
+  ]) {
+    assert.ok(founderXml.includes(photo), `Missing ${photo} in founder.xml`);
+  }
   assert.match(founderXml, /Muaaz Iqbal/);
+
+  const v4Xml = readFileSync("public/sitemap-v4.xml", "utf8");
+  assert.match(v4Xml, /aurion-multimodal-ai-suite-hugging-face/);
+  assert.ok(!v4Xml.includes("image:geo_location"));
 
   const rssXml = readFileSync("public/rss.xml", "utf8");
   assert.match(rssXml, /<rss version="2.0"/);
+  assert.match(rssXml, /AURION 3\.1/);
 
   const llmsTxt = readFileSync("public/llms.txt", "utf8");
   assert.match(llmsTxt, /Muaaz Iqbal/);
+  assert.match(llmsTxt, /mizanoraorg\.web\.app/);
+  assert.match(llmsTxt, /huggingface\.co\/muaaziqbal\/AURION/);
+
+  const securityTxt = readFileSync("public/.well-known/security.txt", "utf8");
+  assert.match(securityTxt, /Contact: mailto:mezanora\.market@gmail\.com/);
 });

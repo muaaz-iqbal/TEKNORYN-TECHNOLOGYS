@@ -9,7 +9,7 @@
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/web.webp</image:loc>
       <image:title>Website Development — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>Website Development by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:caption>Website Development by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -20,7 +20,7 @@
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/systems.webp</image:loc>
       <image:title>Web Applications — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>Web Applications by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:caption>Web Applications by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -31,7 +31,7 @@
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/apps.webp</image:loc>
       <image:title>Mobile &amp; Android Applications — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>Mobile &amp; Android Applications by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:caption>Mobile &amp; Android Applications by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -41,8 +41,19 @@
     <priority>0.88</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/intelligence.webp</image:loc>
-      <image:title>AI &amp; Automation Solutions — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>AI &amp; Automation Solutions by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:title>AI &amp; Workflow Automation — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>AI &amp; Workflow Automation by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/aurion-local-ai/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/intelligence.webp</image:loc>
+      <image:title>Private &amp; Local AI Systems (AURION / GGUF) — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Private &amp; Local AI Systems (AURION / GGUF) by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -52,8 +63,8 @@
     <priority>0.88</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/systems.webp</image:loc>
-      <image:title>Custom Software Engineering — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>Custom Software Engineering by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:title>Custom Software &amp; Computer Engineering — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Custom Software &amp; Computer Engineering by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -63,8 +74,8 @@
     <priority>0.88</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/commerce.webp</image:loc>
-      <image:title>E-commerce Solutions — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>E-commerce Solutions by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:title>E-commerce &amp; Digital Storefronts — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>E-commerce &amp; Digital Storefronts by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -74,8 +85,8 @@
     <priority>0.88</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/conversation.webp</image:loc>
-      <image:title>AI &amp; WhatsApp Chatbots — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>AI &amp; WhatsApp Chatbots by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:title>Website &amp; WhatsApp AI Chatbots — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Website &amp; WhatsApp AI Chatbots by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -86,7 +97,7 @@
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/data.webp</image:loc>
       <image:title>Executive Dashboards &amp; Analytics — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>Executive Dashboards &amp; Analytics by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:caption>Executive Dashboards &amp; Analytics by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -96,8 +107,30 @@
     <priority>0.88</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/cloud.webp</image:loc>
-      <image:title>API &amp; Cloud Integrations — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>API &amp; Cloud Integrations by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:title>API &amp; Webhook Integrations — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>API &amp; Webhook Integrations by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/cloud-devops-engineering/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/cloud.webp</image:loc>
+      <image:title>Cloud, Serverless &amp; DevOps Engineering — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Cloud, Serverless &amp; DevOps Engineering by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teknoryn.web.app/services/streaming-media-systems/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://teknoryn.web.app/art/banners/apps.webp</image:loc>
+      <image:title>Live Streaming, HLS &amp; Media Platforms — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Live Streaming, HLS &amp; Media Platforms by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -108,7 +141,7 @@
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/apps.webp</image:loc>
       <image:title>SaaS MVP Development — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>SaaS MVP Development by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:caption>SaaS MVP Development by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -118,8 +151,8 @@
     <priority>0.88</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/design.webp</image:loc>
-      <image:title>UI/UX Product Redesign — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>UI/UX Product Redesign by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:title>UI/UX Redesign &amp; Accessibility — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>UI/UX Redesign &amp; Accessibility by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -129,8 +162,8 @@
     <priority>0.88</priority>
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/systems.webp</image:loc>
-      <image:title>Code Diagnostics &amp; Bug Fixing — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>Code Diagnostics &amp; Bug Fixing by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:title>Code Audit, Speed &amp; Bug Fixing — TEKNORYN TECHNOLOGIES</image:title>
+      <image:caption>Code Audit, Speed &amp; Bug Fixing by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
   <url>
@@ -141,7 +174,7 @@
     <image:image>
       <image:loc>https://teknoryn.web.app/art/banners/cloud.webp</image:loc>
       <image:title>Technical Architecture Consultation — TEKNORYN TECHNOLOGIES</image:title>
-      <image:caption>Technical Architecture Consultation by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</image:caption>
+      <image:caption>Technical Architecture Consultation by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).</image:caption>
     </image:image>
   </url>
 </urlset>

@@ -104,7 +104,7 @@ service cloud.firestore {
     function analyticsDevice(d) {
       return d in ['desktop', 'mobile', 'tablet', 'unknown'];
     }
-    match /analytics/pageViews/{id} {
+    match /pageViews/{id} {
       allow create: if request.resource.data.keys().hasAll(['path','device','token','createdAt'])
         && request.resource.data.keys().hasOnly(['path','device','token','createdAt'])
         && analyticsPath(request.resource.data.path)

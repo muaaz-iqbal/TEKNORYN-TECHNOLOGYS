@@ -4,6 +4,8 @@ import { extname, join, normalize, resolve } from "node:path";
 import healthHandler from "../api/health.mjs";
 import seoStatusHandler from "../api/seo-status.mjs";
 import quotePreviewHandler from "../api/quote-preview.mjs";
+import analyticsHandler from "../api/analytics.mjs";
+import chatHandler from "../api/chat.mjs";
 
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "0.0.0.0";
@@ -34,6 +36,10 @@ const API_ROUTES = {
   "/api/seo-status/": seoStatusHandler,
   "/api/quote-preview": quotePreviewHandler,
   "/api/quote-preview/": quotePreviewHandler,
+  "/api/analytics": analyticsHandler,
+  "/api/analytics/": analyticsHandler,
+  "/api/chat": chatHandler,
+  "/api/chat/": chatHandler,
 };
 
 function wrapResponse(res) {

@@ -1,0 +1,12 @@
+/* TEAM */
+Founder & Lead Engineer: Muaaz Iqbal
+Parent Ecosystem: Mizanora (https://mizanoraorg.web.app/)
+Flagship AI Suite: AURION 3.1 (https://huggingface.co/muaaziqbal/AURION)
+GitHub: https://github.com/muaaz-iqbal
+Location: Kasur, Punjab, Pakistan (PKT / UTC+5)
+Contact: mezanora.market@gmail.com
+
+/* SITE */
+Canonical URL: https://teknoryn.web.app/
+Standards: HTML5, CSS3, TypeScript, Next.js 16, React 19, WCAG 2.2 AA
+Cloud Runtime: Firebase Hosting Global CDN + Vercel Fluid Compute Functions

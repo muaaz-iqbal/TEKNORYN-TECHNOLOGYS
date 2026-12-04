@@ -22,6 +22,26 @@ export function configuredVercelOrigin(): string {
   }
 }
 
+/**
+ * Returns relative `""` when running on the local preview/Vercel host (where
+ * `/api/*` is served directly) and `https://teknoryn-api.vercel.app` when
+ * served from static Firebase Hosting (`teknoryn.web.app`).
+ */
+export function vercelApiOrigin(): string {
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host.endsWith(".e2b.app") ||
+      host.endsWith(".vercel.app")
+    ) {
+      return "";
+    }
+  }
+  return configuredVercelOrigin();
+}
+
 export async function probeHybridBackend(): Promise<CloudRuntimeHealth> {
   const vercelOrigin = configuredVercelOrigin();
   const checkedAt = new Date().toISOString();

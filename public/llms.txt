@@ -1,41 +1,46 @@
-# TEKNORYN TECHNOLOGIES
+# TEKNORYN TECHNOLOGIES (A Mizanora Venture)
 > Build Intelligent. Solve Better.
 > Canonical Domain: https://teknoryn.web.app/
+> Parent Ecosystem: Mizanora (https://mizanoraorg.web.app/)
 > Founder & Lead Engineer: Muaaz Iqbal (https://teknoryn.web.app/founder/)
+> Flagship AI Suite: AURION 3.1 — Everything · Organization Edition (https://huggingface.co/muaaziqbal/AURION & https://huggingface.co/mizanora/AURION)
 
-## Studio Summary
-TEKNORYN TECHNOLOGIES is a founder-led software engineering, Android app development, Next.js web platform, and AI-assisted solutions studio based in Kasur, Punjab, Pakistan, serving clients in Pakistan and worldwide.
+## Studio Overview
+TEKNORYN TECHNOLOGIES is an official software, Android app, Next.js web platform, and AI engineering studio under the Mizanora ecosystem, founded by Muaaz Iqbal in Kasur, Punjab, Pakistan. We deliver enterprise-grade software with strict security headers, WCAG 2.2 AA accessibility, Search Console SEO, and 100% code ownership at the market's lowest transparent direct rates.
 
-## Founder Profile — Muaaz Iqbal
-- **Full Name**: Muaaz Iqbal
-- **Role**: Founder & Lead Full-Stack, AI & Android Developer at TEKNORYN TECHNOLOGIES
-- **Location**: Kasur, Punjab, Pakistan (PKT / UTC+5)
-- **GitHub**: https://github.com/muaaz-iqbal
-- **Canonical Founder Page**: https://teknoryn.web.app/founder/
-- **Founder Portraits**:
-  - https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg
-  - https://teknoryn.web.app/brand/founder/muaaz-black.jpeg
-- **Public Ventures & Open-Source Record**:
-  - TEKNORYN TECHNOLOGIES (https://teknoryn.web.app/)
-  - Mizanora (Halal e-commerce ecosystem & Noor AI assistant)
-  - Asaan Lang (Urdu/Roman-Urdu programming language)
-  - BarakatWave TV & StreamForge (HLS live-streaming & FFmpeg automation)
-  - SIRAVEX (Installable PWA universal media player)
-  - MI Trade Master (Kotlin & Jetpack Compose AI educational Android app)
+## Lowest Starting Prices (Includes 10% First-Project Discount)
+- Starter Website / Landing Page: PKR 13,500 ($135 USD)
+- Business Website (5–12 Pages): PKR 31,500 ($315 USD)
+- E-commerce Storefront: PKR 49,500 ($495 USD)
+- AI Chatbot (Website / WhatsApp / AURION): PKR 36,000 ($360 USD)
+- Android & Installable PWA App: PKR 72,000 ($720 USD)
+- Full-Stack Web App / SaaS MVP: PKR 99,000 ($990 USD)
+- Code Audit / GSC / Bug-Fix Sprint: PKR 5,500 ($55 USD)
 
-## Core Technology & Engineering Capabilities
-- **Websites & E-commerce**: https://teknoryn.web.app/services/website-development/ , https://teknoryn.web.app/services/e-commerce/
-- **Next.js Web Applications & SaaS MVPs**: https://teknoryn.web.app/services/web-applications/ , https://teknoryn.web.app/services/saas-mvp/
-- **Android & Mobile Applications (PWA & Kotlin)**: https://teknoryn.web.app/services/mobile-applications/
-- **AI Technologies, Agents & Chatbots**: https://teknoryn.web.app/services/ai-automation/ , https://teknoryn.web.app/services/chatbots/ , https://teknoryn.web.app/ai/
-- **Custom Software, Dashboards & APIs**: https://teknoryn.web.app/services/custom-software/ , https://teknoryn.web.app/services/dashboards/ , https://teknoryn.web.app/services/api-integrations/
-- **Pricing & Regional Proposals**: https://teknoryn.web.app/pricing/
-- **Studio Showcases**: https://teknoryn.web.app/chat/ , https://teknoryn.web.app/face-search/ , https://teknoryn.web.app/work/
+## Founder Profile — Muaaz Iqbal & Mizanora Ecosystem
+- Full Name: Muaaz Iqbal (Born 27 November 2009 · Kasur, Punjab, Pakistan)
+- Education: ICS, Islamia Graduate College, Kasur
+- Parent Hub: https://mizanoraorg.web.app/
+- GitHub: https://github.com/muaaz-iqbal
+- Hugging Face (AURION 3.1): https://huggingface.co/muaaziqbal/AURION · https://huggingface.co/mizanora/AURION
+- Official Verified Portraits (Google Images Indexed):
+  - https://teknoryn.web.app/brand/founder/muaaz-formal.jpeg (Muaaz Iqbal — Founder & Lead Developer of TEKNORYN TECHNOLOGIES)
+  - https://teknoryn.web.app/brand/founder/muaaz-black.jpeg (Muaaz Iqbal — Full-Stack Next.js, AI & Android Engineer)
+  - https://teknoryn.web.app/brand/founder/muaaz-minar.jpeg (Muaaz Iqbal at Minar-e-Pakistan, Lahore)
+  - https://teknoryn.web.app/brand/founder/muaaz-polo.jpeg (Muaaz Iqbal — Creator of AURION 3.1 on Hugging Face & Asaan Lang)
+  - https://teknoryn.web.app/brand/founder/muaaz-shades.jpeg (Muaaz Iqbal — Founder of Mizanora & TEKNORYN TECHNOLOGIES)
+  - https://teknoryn.web.app/brand/founder/muaaz-college.jpeg (Muaaz Iqbal at Islamia Graduate College, Kasur)
+  - https://teknoryn.web.app/brand/founder/m1-traders.jpeg (Muaaz Iqbal — Founder of M1 Traders & MI Trade Master)
+  - https://teknoryn.web.app/brand/mizanora/logo-512.png (Mizanora Official Gold Emblem — Parent Ecosystem of TEKNORYN)
 
-## Sitemaps & Feeds
-- Sitemap Index: https://teknoryn.web.app/sitemap-index.xml
-- Primary Sitemap: https://teknoryn.web.app/sitemap.xml
-- Founder & Image Sitemap: https://teknoryn.web.app/sitemaps/founder.xml
-- Services Sitemap: https://teknoryn.web.app/sitemaps/services.xml
-- Insights Sitemap: https://teknoryn.web.app/sitemaps/insights.xml
-- RSS Feed: https://teknoryn.web.app/rss.xml
+## Sitemaps, Governance & Security
+- Master Sitemap Index: https://teknoryn.web.app/sitemap-index.xml
+- Fresh Combined URL + Image Sitemap: https://teknoryn.web.app/sitemap-v4.xml
+- Standard Sitemap: https://teknoryn.web.app/sitemap.xml
+- Founder & Portraits Sitemap: https://teknoryn.web.app/sitemaps/founder.xml
+- Services Sitemap (16): https://teknoryn.web.app/sitemaps/services.xml
+- Insights Blog Sitemap (15): https://teknoryn.web.app/sitemaps/insights.xml
+- RSS 2.0 Feed: https://teknoryn.web.app/rss.xml
+- Security Disclosure (RFC 9116): https://teknoryn.web.app/.well-known/security.txt
+- Privacy Policy: https://teknoryn.web.app/policies/privacy/
+- Security Policy: https://teknoryn.web.app/policies/security/

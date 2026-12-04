@@ -2,11 +2,16 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   deviceFromUserAgent,
+  isPublicTrackablePath,
   newClientToken,
   validAnalyticsEvent,
   validAnalyticsPath,
   validAnalyticsToken,
 } from "../src/lib/analytics";
+import {
+  generateStudioReply,
+  looksLikeCredential,
+} from "../src/features/chat/engine";
 
 test("analytics path validation accepts site paths and rejects unsafe input", () => {
   assert.ok(validAnalyticsPath("/"));
@@ -66,4 +71,31 @@ test("analytics event validation enforces shape and rejects extras", () => {
     }),
   );
   assert.ok(!validAnalyticsEvent(null));
+});
+
+test("public trackable path helper excludes private auth and intake routes", () => {
+  assert.ok(isPublicTrackablePath("/"));
+  assert.ok(isPublicTrackablePath("/founder/"));
+  assert.ok(isPublicTrackablePath("/pricing/"));
+  assert.ok(!isPublicTrackablePath("/portal/"));
+  assert.ok(!isPublicTrackablePath("/admin/"));
+  assert.ok(!isPublicTrackablePath("/start-project/"));
+  assert.ok(!isPublicTrackablePath("/ai-help/"));
+});
+
+test("Studio Chat engine answers AURION, pricing and architecture queries and blocks credentials", () => {
+  const aurion = generateStudioReply(
+    "Tell me about AURION 3.1 on Hugging Face",
+  );
+  assert.match(aurion.title, /AURION 3\.1/);
+  assert.ok(aurion.actions?.some((a) => a.href.includes("huggingface.co")));
+
+  const pricing = generateStudioReply("Website kitne mein banegi?", "pricing");
+  assert.match(pricing.bullets?.join(" ") || "", /13,500/);
+
+  const fakeSecret = "AIza" + "B".repeat(28);
+  assert.ok(looksLikeCredential(fakeSecret));
+  const blocked = generateStudioReply(fakeSecret);
+  assert.match(blocked.title, /Credential Blocked/);
+  assert.ok(!JSON.stringify(blocked).includes(fakeSecret));
 });

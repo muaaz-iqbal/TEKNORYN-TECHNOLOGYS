@@ -3,12 +3,12 @@ import { ChatExperience } from "@/features/chat/chat-experience";
 import { Reveal, ProAmbient, StatCounter } from "@/components/pro-motion";
 import { PageHeading, CTA, ButtonLink, Eyebrow } from "@/components/ui";
 import { pageMetadata, jsonLd, canonicalOrigin } from "@/lib/site";
-import { chatProject, studioStats } from "@/lib/content";
-import { MessageSquare, ShieldCheck, Zap, Sparkles } from "lucide-react";
+import { chatProject, studioStats, aurionShowcase } from "@/lib/content";
+import { ShieldCheck, Zap, Sparkles, ArrowUpRight } from "lucide-react";
 
 export const metadata = pageMetadata(
-  "Studio Chat — latest project showcase",
-  "Studio Chat: a fast, animated conversational experience for project planning. A public showcase of TEKNORYN TECHNOLOGIES' latest chat work — local demo, privacy-first.",
+  "Studio Chat — Interactive AI, Engineering & Lowest-Pricing Concierge",
+  "Ask TEKNORYN Studio Chat in English, Urdu, or Roman Urdu about lowest PKR/USD pricing, Next.js & Android architecture, Mizanora, or AURION 3.1 on Hugging Face.",
   "/chat",
 );
 
@@ -22,7 +22,7 @@ export default function ChatPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "WebApplication",
-            name: "Studio Chat",
+            name: chatProject.name,
             url: `${canonicalOrigin}/chat/`,
             description: chatProject.description,
             applicationCategory: "BusinessApplication",
@@ -37,32 +37,13 @@ export default function ChatPage() {
         }}
       />
       <PageHeading
-        label="LATEST PROJECT · STUDIO CHAT"
-        title="Chat that feels fast. Built to feel like an app."
-        description="An animated, app-like conversational experience for project planning — the studio's latest chat showcase. Try it below; everything runs locally in your browser."
+        label="INTERACTIVE STUDIO CHAT · HYBRID VERCEL + LOCAL ENGINE"
+        title="Ask pricing, architecture, or AURION AI — get real answers fast."
+        description="Switch between Lowest Pricing, Code & Stack, or AURION 3.1 modes, tap a starter prompt in English or Roman Urdu, and export your conversation to Markdown."
         art="conversation"
       />
       <div className="container page-content">
         <Reveal>
-          <div className="notice">
-            <MessageSquare size={19} />
-            <p>
-              <strong>Showcase demo.</strong> Studio Chat is a local experience:
-              replies are canned showcase responses and nothing is sent or
-              stored. The live, consented AI assistant lives at{" "}
-              <Link
-                href="/ai-help/"
-                className="text-link"
-                style={{ display: "inline" }}
-              >
-                AI Help
-              </Link>
-              .
-            </p>
-          </div>
-        </Reveal>
-
-        <Reveal style={{ marginTop: 22 }}>
           <ChatExperience />
         </Reveal>
 
@@ -84,9 +65,9 @@ export default function ChatPage() {
           style={{ marginTop: 34, gridTemplateColumns: "1fr 1fr" }}
         >
           <Reveal className="panel">
-            <Eyebrow>WHY THIS CHAT</Eyebrow>
+            <Eyebrow>BUILT FOR CLARITY</Eyebrow>
             <h2 style={{ fontSize: 17, marginBottom: 10 }}>
-              App-like speed, human-led intent
+              Real numbers, stack guidance &amp; zero errors
             </h2>
             <ul
               className="check-list"
@@ -104,14 +85,24 @@ export default function ChatPage() {
             </ul>
           </Reveal>
           <Reveal className="panel" delay={2}>
-            <Eyebrow>BOUNDARIES</Eyebrow>
+            <Eyebrow>NEED OFFLINE OR CUSTOM AI?</Eyebrow>
             <h2 style={{ fontSize: 17, marginBottom: 10 }}>
-              Bounded, consented, private
+              Powered by Mizanora &amp; AURION 3.1 knowledge
             </h2>
             <p style={{ fontSize: 14, marginTop: 0 }}>
-              The chat surface keeps context bounded, never reads private
-              enquiries, and requires explicit consent before any live AI. This
-              showcase itself runs entirely in your browser.
+              Want this kind of fast bilingual assistant on your own website or
+              WhatsApp — or an air-gapped local GGUF deployment powered by{" "}
+              <a
+                href={aurionShowcase.founderUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+                style={{ display: "inline" }}
+              >
+                AURION 3.1 <ArrowUpRight size={12} />
+              </a>
+              ? Chatbot builds start from <strong>PKR 36,000 ($360 USD)</strong>
+              .
             </p>
             <div
               style={{
@@ -122,8 +113,8 @@ export default function ChatPage() {
               }}
             >
               <ButtonLink href="/start-project/">Start a project</ButtonLink>
-              <ButtonLink href="/ai-help/" secondary>
-                <Sparkles size={15} /> AI Help
+              <ButtonLink href="/ai/" secondary>
+                <Sparkles size={15} /> Explore AURION &amp; AI Catalog
               </ButtonLink>
             </div>
           </Reveal>
@@ -140,8 +131,17 @@ export default function ChatPage() {
         >
           <ShieldCheck size={18} />
           <p style={{ margin: 0, fontSize: 13.5, color: "var(--muted)" }}>
-            No chat transcripts are stored by this showcase. Clearing the
-            conversation only affects this page in your browser.
+            Privacy guarantee: Studio Chat stores zero personal transcripts in
+            any database. Estimates shown are starting launch bands; formal
+            scopes are confirmed in writing via{" "}
+            <Link
+              href="/start-project/"
+              className="text-link"
+              style={{ display: "inline" }}
+            >
+              Start a Project
+            </Link>
+            .
           </p>
         </Reveal>
       </div>

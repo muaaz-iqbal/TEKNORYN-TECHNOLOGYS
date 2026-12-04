@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 /**
- * TEKNORYN TECHNOLOGIES — Mizanora-Grade Static SEO & Sitemap Suite Generator
+ * TEKNORYN TECHNOLOGIES — Mizanora-Grade Static SEO & Sitemap Suite Generator (v4)
  *
- * Generates Google Search Console-ready XML sitemaps, Image sitemaps, RSS 2.0,
- * and AI/LLM discovery files:
- *   /sitemap-index.xml        -> Master sitemap index (submit THIS or /sitemap.xml to GSC)
- *   /sitemaps/pages.xml       -> Core studio, AI, chat, pricing & work pages
- *   /sitemaps/founder.xml     -> Dedicated Muaaz Iqbal Founder profile + Image Sitemap
- *   /sitemaps/services.xml    -> All 13 software, AI, Android, web & coding services + banners
- *   /sitemaps/insights.xml    -> All technical, AI, Android & pricing insight articles
- *   /rss.xml                  -> Valid RSS 2.0 feed
- *   /llms.txt                 -> Structured AI crawler summary (GPTBot, Gemini, Perplexity, Claude)
+ * Generates clean, RFC-9309 & Google Search Console XSD-compliant XML sitemaps,
+ * Image Sitemaps (indexing ALL 7 Muaaz Iqbal photos + Mizanora gold logo),
+ * RSS 2.0, robots.txt, and llms.txt:
+ *   /sitemap-index.xml        -> Clean non-overlapping master sitemap index
+ *   /sitemap.xml              -> Pure standard Sitemap 0.9 URL set (all public URLs)
+ *   /sitemap-v4.xml           -> Fresh cache-bypassing combined URL + Image sitemap
+ *   /sitemaps/pages.xml       -> Core studio, AI, chat, pricing, work & 10 policy pages
+ *   /sitemaps/founder.xml     -> Dedicated Muaaz Iqbal + ALL 7 Portraits + Mizanora Image Sitemap
+ *   /sitemaps/services.xml    -> All 16 engineering services + WebP banners
+ *   /sitemaps/insights.xml    -> All 15 tech, coding, AI & computer-engineering blog articles
+ *   /rss.xml                  -> Valid RSS 2.0 syndication feed
+ *   /llms.txt                 -> Structured AI/LLM discovery summary
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -19,7 +22,7 @@ const rawOrigin =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://teknoryn.web.app";
 const SITE = rawOrigin.replace(/\/+$/, "");
 const LASTMOD = "2026-12-04";
-const BUILD_UTC = "Fri, 04 Dec 2026 08:00:00 GMT";
+const BUILD_UTC = "Fri, 04 Dec 2026 10:30:00 GMT";
 
 const esc = (value = "") =>
   String(value)
@@ -28,6 +31,57 @@ const esc = (value = "") =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
+
+const FOUNDER_IMAGES = [
+  {
+    loc: `${SITE}/brand/founder/muaaz-formal.jpeg`,
+    title: "Muaaz Iqbal — Founder & Lead Developer of TEKNORYN TECHNOLOGIES",
+    caption:
+      "Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES & Mizanora and creator of AURION 3.1 AI in Kasur, Punjab, Pakistan.",
+  },
+  {
+    loc: `${SITE}/brand/founder/muaaz-black.jpeg`,
+    title: "Muaaz Iqbal — Full-Stack Next.js, AI & Android Engineer",
+    caption:
+      "Portrait of Muaaz Iqbal, Pakistani full-stack web, Android, and AI developer.",
+  },
+  {
+    loc: `${SITE}/brand/founder/muaaz-minar.jpeg`,
+    title: "Muaaz Iqbal at Minar-e-Pakistan, Lahore",
+    caption:
+      "Muaaz Iqbal in front of Minar-e-Pakistan in Lahore, Punjab, Pakistan.",
+  },
+  {
+    loc: `${SITE}/brand/founder/muaaz-polo.jpeg`,
+    title: "Muaaz Iqbal — Creator of AURION 3.1 on Hugging Face & Asaan Lang",
+    caption:
+      "Muaaz Iqbal, creator of AURION 3.1 multimodal AI suite on Hugging Face and Asaan Lang.",
+  },
+  {
+    loc: `${SITE}/brand/founder/muaaz-shades.jpeg`,
+    title: "Muaaz Iqbal — Founder of Mizanora & TEKNORYN TECHNOLOGIES",
+    caption:
+      "Outdoor portrait of Muaaz Iqbal, Founder of Mizanora, Muslim Islam Org, and TEKNORYN TECHNOLOGIES.",
+  },
+  {
+    loc: `${SITE}/brand/founder/muaaz-college.jpeg`,
+    title: "Muaaz Iqbal at Islamia Graduate College, Kasur",
+    caption:
+      "Muaaz Iqbal at Islamia Graduate College, Kasur (Intermediate Computer Science).",
+  },
+  {
+    loc: `${SITE}/brand/founder/m1-traders.jpeg`,
+    title: "Muaaz Iqbal — Founder of M1 Traders & MI Trade Master",
+    caption:
+      "Muaaz Iqbal at his M1 Traders analytics desk — builder of MI Trade Master Android software.",
+  },
+  {
+    loc: `${SITE}/brand/mizanora/logo-512.png`,
+    title: "Mizanora Official Gold Emblem — Parent Ecosystem of TEKNORYN",
+    caption:
+      "Official gold emblem of Mizanora (mizanoraorg.web.app), parent ecosystem of TEKNORYN TECHNOLOGIES.",
+  },
+];
 
 const corePages = [
   {
@@ -39,7 +93,7 @@ const corePages = [
         loc: `${SITE}/brand/social.jpg`,
         title: "TEKNORYN TECHNOLOGIES — Build Intelligent. Solve Better.",
         caption:
-          "Official brand identity of TEKNORYN TECHNOLOGIES, software, Android app, and AI engineering studio founded by Muaaz Iqbal.",
+          "Official brand identity of TEKNORYN TECHNOLOGIES (a Mizanora venture founded by Muaaz Iqbal).",
       },
       {
         loc: `${SITE}/brand/app-icon.png`,
@@ -47,95 +101,91 @@ const corePages = [
         caption: "TEKNORYN TECHNOLOGIES official cyan-azure geometric T icon.",
       },
       {
-        loc: `${SITE}/brand/banner-showcase.webp`,
-        title: "TEKNORYN TECHNOLOGIES Studio Banner",
-        caption: "TEKNORYN TECHNOLOGIES — Build Intelligent. Solve Better.",
-      },
-    ],
-  },
-  {
-    path: "/founder/",
-    priority: "0.95",
-    changefreq: "weekly",
-    images: [
-      {
-        loc: `${SITE}/brand/founder/muaaz-formal.jpeg`,
-        title:
-          "Muaaz Iqbal — Founder & Lead Developer of TEKNORYN TECHNOLOGIES",
+        loc: `${SITE}/brand/mizanora/logo-512.png`,
+        title: "Mizanora — Parent Ecosystem of TEKNORYN TECHNOLOGIES",
         caption:
-          "Muaaz Iqbal, Founder of TEKNORYN TECHNOLOGIES & Mizanora — Full-Stack Next.js, AI & Android Developer based in Kasur, Punjab, Pakistan.",
-        geo: "Kasur, Punjab, Pakistan",
-      },
-      {
-        loc: `${SITE}/brand/founder/muaaz-black.jpeg`,
-        title:
-          "Muaaz Iqbal — Software Engineer, Android & AI Developer (TEKNORYN TECHNOLOGIES)",
-        caption:
-          "Portrait of Muaaz Iqbal, Pakistani full-stack web, Android, and AI developer and founder of TEKNORYN TECHNOLOGIES.",
-        geo: "Kasur, Punjab, Pakistan",
+          "Mizanora official gold emblem (https://mizanoraorg.web.app/).",
       },
     ],
   },
   { path: "/services/", priority: "0.95", changefreq: "weekly" },
-  { path: "/pricing/", priority: "0.92", changefreq: "weekly" },
-  { path: "/ai/", priority: "0.90", changefreq: "weekly" },
-  { path: "/chat/", priority: "0.88", changefreq: "weekly" },
+  { path: "/pricing/", priority: "0.94", changefreq: "weekly" },
+  { path: "/ai/", priority: "0.92", changefreq: "weekly" },
+  { path: "/chat/", priority: "0.90", changefreq: "weekly" },
   { path: "/face-search/", priority: "0.82", changefreq: "monthly" },
   { path: "/work/", priority: "0.86", changefreq: "weekly" },
-  {
-    path: "/about/",
-    priority: "0.86",
-    changefreq: "monthly",
-    images: [
-      {
-        loc: `${SITE}/brand/founder/muaaz-formal.jpeg`,
-        title: "Muaaz Iqbal — Founder of TEKNORYN TECHNOLOGIES",
-        caption:
-          "Founder-led engineering studio in Pakistan building websites, Android apps, custom software, and AI-assisted systems.",
-      },
-    ],
-  },
   { path: "/how-we-work/", priority: "0.82", changefreq: "monthly" },
-  { path: "/insights/", priority: "0.88", changefreq: "weekly" },
-  { path: "/assistant/", priority: "0.80", changefreq: "monthly" },
-  { path: "/contact/", priority: "0.84", changefreq: "monthly" },
-  { path: "/faq/", priority: "0.76", changefreq: "monthly" },
-  { path: "/policies/", priority: "0.50", changefreq: "yearly" },
+  { path: "/insights/", priority: "0.92", changefreq: "weekly" },
+  { path: "/assistant/", priority: "0.82", changefreq: "monthly" },
+  { path: "/contact/", priority: "0.86", changefreq: "monthly" },
+  { path: "/faq/", priority: "0.78", changefreq: "monthly" },
+  { path: "/policies/", priority: "0.65", changefreq: "monthly" },
   { path: "/work/orbit-workspace/", priority: "0.76", changefreq: "monthly" },
   { path: "/work/flow-ai/", priority: "0.76", changefreq: "monthly" },
   { path: "/work/forma-store/", priority: "0.76", changefreq: "monthly" },
-  { path: "/policies/privacy/", priority: "0.45", changefreq: "yearly" },
-  { path: "/policies/terms/", priority: "0.45", changefreq: "yearly" },
-  { path: "/policies/cookies/", priority: "0.45", changefreq: "yearly" },
-  { path: "/policies/refunds/", priority: "0.45", changefreq: "yearly" },
+  { path: "/policies/privacy/", priority: "0.60", changefreq: "monthly" },
+  { path: "/policies/security/", priority: "0.60", changefreq: "monthly" },
+  { path: "/policies/terms/", priority: "0.55", changefreq: "monthly" },
+  { path: "/policies/cookies/", priority: "0.55", changefreq: "monthly" },
+  { path: "/policies/refunds/", priority: "0.55", changefreq: "monthly" },
   {
     path: "/policies/service-agreement/",
-    priority: "0.45",
-    changefreq: "yearly",
+    priority: "0.55",
+    changefreq: "monthly",
   },
   {
     path: "/policies/confidentiality/",
-    priority: "0.45",
-    changefreq: "yearly",
+    priority: "0.55",
+    changefreq: "monthly",
   },
-  { path: "/policies/ownership/", priority: "0.45", changefreq: "yearly" },
-  { path: "/policies/ai-disclosure/", priority: "0.45", changefreq: "yearly" },
-  { path: "/policies/acceptable-use/", priority: "0.45", changefreq: "yearly" },
+  { path: "/policies/ownership/", priority: "0.55", changefreq: "monthly" },
+  { path: "/policies/ai-disclosure/", priority: "0.55", changefreq: "monthly" },
+  {
+    path: "/policies/acceptable-use/",
+    priority: "0.55",
+    changefreq: "monthly",
+  },
+];
+
+const founderPages = [
+  {
+    path: "/founder/",
+    priority: "0.98",
+    changefreq: "weekly",
+    images: FOUNDER_IMAGES,
+  },
+  {
+    path: "/about/",
+    priority: "0.88",
+    changefreq: "monthly",
+    images: [FOUNDER_IMAGES[0], FOUNDER_IMAGES[7]],
+  },
 ];
 
 const serviceEntries = [
   ["website-development", "Website Development", "web"],
   ["web-applications", "Web Applications", "systems"],
   ["mobile-applications", "Mobile & Android Applications", "apps"],
-  ["ai-automation", "AI & Automation Solutions", "intelligence"],
-  ["custom-software", "Custom Software Engineering", "systems"],
-  ["e-commerce", "E-commerce Solutions", "commerce"],
-  ["chatbots", "AI & WhatsApp Chatbots", "conversation"],
+  ["ai-automation", "AI & Workflow Automation", "intelligence"],
+  [
+    "aurion-local-ai",
+    "Private & Local AI Systems (AURION / GGUF)",
+    "intelligence",
+  ],
+  ["custom-software", "Custom Software & Computer Engineering", "systems"],
+  ["e-commerce", "E-commerce & Digital Storefronts", "commerce"],
+  ["chatbots", "Website & WhatsApp AI Chatbots", "conversation"],
   ["dashboards", "Executive Dashboards & Analytics", "data"],
-  ["api-integrations", "API & Cloud Integrations", "cloud"],
+  ["api-integrations", "API & Webhook Integrations", "cloud"],
+  [
+    "cloud-devops-engineering",
+    "Cloud, Serverless & DevOps Engineering",
+    "cloud",
+  ],
+  ["streaming-media-systems", "Live Streaming, HLS & Media Platforms", "apps"],
   ["saas-mvp", "SaaS MVP Development", "apps"],
-  ["ui-ux-redesign", "UI/UX Product Redesign", "design"],
-  ["bug-fixing", "Code Diagnostics & Bug Fixing", "systems"],
+  ["ui-ux-redesign", "UI/UX Redesign & Accessibility", "design"],
+  ["bug-fixing", "Code Audit, Speed & Bug Fixing", "systems"],
   ["technical-consultation", "Technical Architecture Consultation", "cloud"],
 ].map(([slug, title, banner]) => ({
   path: `/services/${slug}/`,
@@ -145,12 +195,47 @@ const serviceEntries = [
     {
       loc: `${SITE}/art/banners/${banner}.webp`,
       title: `${title} — TEKNORYN TECHNOLOGIES`,
-      caption: `${title} by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).`,
+      caption: `${title} by TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal under Mizanora).`,
     },
   ],
 }));
 
 const insightEntries = [
+  [
+    "aurion-multimodal-ai-suite-hugging-face",
+    "Inside AURION 3.1 (“Everything”): Building a 40-Model Multimodal AI Suite on Hugging Face.",
+    "How founder Muaaz Iqbal engineered AURION 3.1 under Mizanora — 9 GGUF tiers, 40 models, 119+ languages, and offline Ollama + SQLite memory.",
+  ],
+  [
+    "emerging-software-technologies-2027",
+    "Top Emerging Software & AI Technologies Shaping 2026–2027: Edge AI, WebGPU, Fluid Compute & Agentic Code.",
+    "A practical engineering radar of Edge AI, quantized GGUF SLMs, hybrid static + Fluid Compute, and installable PWAs.",
+  ],
+  [
+    "computer-engineering-systems-architecture",
+    "Computer Engineering Fundamentals for Web & Mobile Builders: Memory, CPU Budgets & 60fps Systems.",
+    "Why CPU cache locality, 16.67ms frame budgets, WebP quantization, and TLS 1.3 latency define real-device performance.",
+  ],
+  [
+    "modern-full-stack-coding-typescript-python-rust",
+    "Modern Full-Stack Coding in 2026: TypeScript, Next.js 16, Python, Kotlin & Domain Languages.",
+    "Choosing TypeScript, React 19, Kotlin Jetpack Compose, Python, and lessons from building Asaan Lang.",
+  ],
+  [
+    "google-search-console-xml-image-sitemap-engineering",
+    "Solving Google Search Console Sitemap & Image Indexing for Static Next.js & Firebase Hosting.",
+    "Fixing GSC fetch issues with RFC-9309 robots.txt, clean XML namespaces, direct HTTP 200 headers, and Image Sitemaps.",
+  ],
+  [
+    "cybersecurity-csp-zero-trust-web-apps",
+    "Zero-Trust Web Security: Host-Pinned CSP, HSTS, App Check & Verified Firestore Rules.",
+    "Hardening client portals, admin centers, and serverless APIs against XSS, privilege escalation, and secret leaks.",
+  ],
+  [
+    "mizanora-ecosystem-teknoryn-story",
+    "The Mizanora Ecosystem: How TEKNORYN TECHNOLOGIES Connects Halal Commerce, AURION AI & Software Craft.",
+    "How Mizanora (mizanoraorg.web.app) unites TEKNORYN TECHNOLOGIES, AURION 3.1 on Hugging Face, and 90+ public builds.",
+  ],
   [
     "a-better-project-brief",
     "A better project starts with a clearer brief.",
@@ -163,23 +248,23 @@ const insightEntries = [
   ],
   [
     "website-pricing-in-pakistan-2026",
-    "Website pricing in Pakistan — a 2026 starting guide.",
-    "What a business website really costs in Pakistan in 2026 and what TEKNORYN launch packages include.",
+    "Website & app pricing in Pakistan — 2026 ultra-low transparent guide.",
+    "How TEKNORYN delivers agency-grade websites starting from PKR 13,500 and stores from PKR 49,500.",
   ],
   [
     "international-pricing-guide-2026",
-    "What websites and apps cost worldwide — and where Pakistan fits.",
-    "US, UK, Gulf and worldwide price bands for websites, stores, apps and MVPs in 2026.",
+    "Global software & website pricing in 2026 — maximum value from Pakistan.",
+    "US, UK, Gulf, and European software price bands — and how TEKNORYN launches starter sites from $135 USD.",
   ],
   [
     "what-we-build-technology-catalogue",
-    "What we build: the full technology catalogue.",
-    "Websites, stores, web apps, Android apps, AI chatbots, WhatsApp automation, dashboards and streaming.",
+    "What we build: the complete 16-service technology catalogue.",
+    "Websites, stores, web apps, Kotlin Android apps, AURION/GGUF private AI, WhatsApp bots, and HLS streaming.",
   ],
   [
     "ai-technologies-modern-software-2026",
     "AI technologies in real software: agents, assistants, and practical boundaries.",
-    "How TEKNORYN TECHNOLOGIES approaches modern AI software engineering with Gemini, Claude, and human review.",
+    "Combining AURION 3.1, Gemini, Claude, structured workflows, and human review.",
   ],
   [
     "android-and-nextjs-app-development-guide",
@@ -188,108 +273,85 @@ const insightEntries = [
   ],
   [
     "muaaz-iqbal-founder-engineering-vision",
-    "Engineering with accountability: Muaaz Iqbal on building TEKNORYN TECHNOLOGIES.",
-    "How founder Muaaz Iqbal brings lessons from Mizanora, Asaan Lang, and full-stack AI & Android coding into TEKNORYN.",
+    "Engineering with accountability: Muaaz Iqbal on Mizanora, AURION & TEKNORYN TECHNOLOGIES.",
+    "How founder Muaaz Iqbal brings lessons from Mizanora, AURION 3.1, and Asaan Lang into TEKNORYN TECHNOLOGIES.",
   ],
 ];
 
-function renderUrlEntry(item) {
-  const imageTags = (item.images || [])
+const insightsSitemapItems = insightEntries.map(([slug, title, summary]) => ({
+  path: `/insights/${slug}/`,
+  priority: "0.86",
+  changefreq: "monthly",
+  images:
+    slug.includes("muaaz-iqbal") ||
+    slug.includes("aurion") ||
+    slug.includes("mizanora")
+      ? [FOUNDER_IMAGES[0], FOUNDER_IMAGES[1], FOUNDER_IMAGES[7]]
+      : [
+          {
+            loc: `${SITE}/brand/social.jpg`,
+            title: `${title} | TEKNORYN TECHNOLOGIES`,
+            caption: summary,
+          },
+        ],
+}));
+
+const allUniqueItems = [
+  ...corePages,
+  ...founderPages,
+  ...serviceEntries,
+  ...insightsSitemapItems,
+];
+
+function renderPureUrlset(items) {
+  const rows = items
     .map(
-      (img) => `
+      (item) => `  <url>
+    <loc>${esc(`${SITE}${item.path}`)}</loc>
+    <lastmod>${LASTMOD}</lastmod>
+    <changefreq>${item.changefreq}</changefreq>
+    <priority>${item.priority}</priority>
+  </url>`,
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${rows}
+</urlset>
+`;
+}
+
+function renderImageUrlset(items) {
+  const rows = items
+    .map((item) => {
+      const imageTags = (item.images || [])
+        .map(
+          (img) => `
     <image:image>
       <image:loc>${esc(img.loc)}</image:loc>
       <image:title>${esc(img.title)}</image:title>
-      <image:caption>${esc(img.caption)}</image:caption>${
-        img.geo
-          ? `\n      <image:geo_location>${esc(img.geo)}</image:geo_location>`
-          : ""
-      }
+      <image:caption>${esc(img.caption)}</image:caption>
     </image:image>`,
-    )
-    .join("");
-  return `  <url>
+        )
+        .join("");
+      return `  <url>
     <loc>${esc(`${SITE}${item.path}`)}</loc>
     <lastmod>${LASTMOD}</lastmod>
     <changefreq>${item.changefreq}</changefreq>
     <priority>${item.priority}</priority>${imageTags}
   </url>`;
-}
-
-function renderUrlset(items) {
+    })
+    .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${items.map(renderUrlEntry).join("\n")}
+${rows}
 </urlset>
 `;
 }
 
-const founderSitemapItems = [
-  corePages.find((p) => p.path === "/founder/"),
-  corePages.find((p) => p.path === "/about/"),
-  {
-    path: "/insights/muaaz-iqbal-founder-engineering-vision/",
-    priority: "0.90",
-    changefreq: "monthly",
-    images: [
-      {
-        loc: `${SITE}/brand/founder/muaaz-formal.jpeg`,
-        title: "Muaaz Iqbal — Founder of TEKNORYN TECHNOLOGIES",
-        caption:
-          "Muaaz Iqbal on founder-led software engineering, AI technologies, Android apps, and Next.js platforms.",
-        geo: "Kasur, Punjab, Pakistan",
-      },
-      {
-        loc: `${SITE}/brand/founder/muaaz-black.jpeg`,
-        title: "Muaaz Iqbal — Full-Stack & Android Developer",
-        caption:
-          "Muaaz Iqbal, creator of Mizanora, Asaan Lang, and founder of TEKNORYN TECHNOLOGIES.",
-        geo: "Kasur, Punjab, Pakistan",
-      },
-    ],
-  },
-];
-
-const insightsSitemapItems = [
-  { path: "/insights/", priority: "0.90", changefreq: "weekly" },
-  ...insightEntries.map(([slug, title, summary]) => ({
-    path: `/insights/${slug}/`,
-    priority: "0.85",
-    changefreq: "monthly",
-    images: [
-      {
-        loc: `${SITE}/brand/social.jpg`,
-        title: `${title} | TEKNORYN TECHNOLOGIES`,
-        caption: summary,
-      },
-    ],
-  })),
-];
-
-const allCombined = [
-  ...corePages,
-  ...serviceEntries,
-  ...insightEntries.map(([slug, title, summary]) => ({
-    path: `/insights/${slug}/`,
-    priority: "0.85",
-    changefreq: "monthly",
-    images: [
-      {
-        loc: `${SITE}/brand/social.jpg`,
-        title: `${title} | TEKNORYN TECHNOLOGIES`,
-        caption: summary,
-      },
-    ],
-  })),
-];
-
 const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>${esc(`${SITE}/sitemap.xml`)}</loc>
-    <lastmod>${LASTMOD}</lastmod>
-  </sitemap>
   <sitemap>
     <loc>${esc(`${SITE}/sitemaps/pages.xml`)}</loc>
     <lastmod>${LASTMOD}</lastmod>
@@ -309,13 +371,52 @@ const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
 </sitemapindex>
 `;
 
+const robotsTxt = `# TEKNORYN TECHNOLOGIES (A Mizanora Venture) — robots.txt
+# ${SITE}/
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /start-project/
+Disallow: /ai-help/
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /start-project/
+Disallow: /ai-help/
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: ${SITE}/sitemap-index.xml
+Sitemap: ${SITE}/sitemap-v4.xml
+Sitemap: ${SITE}/sitemap.xml
+`;
+
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>TEKNORYN TECHNOLOGIES — Insights &amp; Engineering Notes</title>
+    <title>TEKNORYN TECHNOLOGIES — Tech, Coding, AI &amp; Engineering Blog</title>
     <link>${esc(`${SITE}/insights/`)}</link>
     <atom:link href="${esc(`${SITE}/rss.xml`)}" rel="self" type="application/rss+xml"/>
-    <description>Software engineering, AI technologies, Android &amp; Next.js app development, and regional pricing guides from TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</description>
+    <description>AURION 3.1 AI, software &amp; computer engineering, TypeScript/Kotlin/Python coding, Search Console SEO, and lowest transparent pricing guides from TEKNORYN TECHNOLOGIES (under Mizanora, founded by Muaaz Iqbal).</description>
     <language>en</language>
     <lastBuildDate>${BUILD_UTC}</lastBuildDate>
 ${insightEntries
@@ -334,75 +435,79 @@ ${insightEntries
 </rss>
 `;
 
-const llmsTxt = `# TEKNORYN TECHNOLOGIES
+const llmsTxt = `# TEKNORYN TECHNOLOGIES (A Mizanora Venture)
 > Build Intelligent. Solve Better.
 > Canonical Domain: ${SITE}/
+> Parent Ecosystem: Mizanora (https://mizanoraorg.web.app/)
 > Founder & Lead Engineer: Muaaz Iqbal (${SITE}/founder/)
+> Flagship AI Suite: AURION 3.1 — Everything · Organization Edition (https://huggingface.co/muaaziqbal/AURION & https://huggingface.co/mizanora/AURION)
 
-## Studio Summary
-TEKNORYN TECHNOLOGIES is a founder-led software engineering, Android app development, Next.js web platform, and AI-assisted solutions studio based in Kasur, Punjab, Pakistan, serving clients in Pakistan and worldwide.
+## Studio Overview
+TEKNORYN TECHNOLOGIES is an official software, Android app, Next.js web platform, and AI engineering studio under the Mizanora ecosystem, founded by Muaaz Iqbal in Kasur, Punjab, Pakistan. We deliver enterprise-grade software with strict security headers, WCAG 2.2 AA accessibility, Search Console SEO, and 100% code ownership at the market's lowest transparent direct rates.
 
-## Founder Profile — Muaaz Iqbal
-- **Full Name**: Muaaz Iqbal
-- **Role**: Founder & Lead Full-Stack, AI & Android Developer at TEKNORYN TECHNOLOGIES
-- **Location**: Kasur, Punjab, Pakistan (PKT / UTC+5)
-- **GitHub**: https://github.com/muaaz-iqbal
-- **Canonical Founder Page**: ${SITE}/founder/
-- **Founder Portraits**:
-  - ${SITE}/brand/founder/muaaz-formal.jpeg
-  - ${SITE}/brand/founder/muaaz-black.jpeg
-- **Public Ventures & Open-Source Record**:
-  - TEKNORYN TECHNOLOGIES (${SITE}/)
-  - Mizanora (Halal e-commerce ecosystem & Noor AI assistant)
-  - Asaan Lang (Urdu/Roman-Urdu programming language)
-  - BarakatWave TV & StreamForge (HLS live-streaming & FFmpeg automation)
-  - SIRAVEX (Installable PWA universal media player)
-  - MI Trade Master (Kotlin & Jetpack Compose AI educational Android app)
+## Lowest Starting Prices (Includes 10% First-Project Discount)
+- Starter Website / Landing Page: PKR 13,500 ($135 USD)
+- Business Website (5–12 Pages): PKR 31,500 ($315 USD)
+- E-commerce Storefront: PKR 49,500 ($495 USD)
+- AI Chatbot (Website / WhatsApp / AURION): PKR 36,000 ($360 USD)
+- Android & Installable PWA App: PKR 72,000 ($720 USD)
+- Full-Stack Web App / SaaS MVP: PKR 99,000 ($990 USD)
+- Code Audit / GSC / Bug-Fix Sprint: PKR 5,500 ($55 USD)
 
-## Core Technology & Engineering Capabilities
-- **Websites & E-commerce**: ${SITE}/services/website-development/ , ${SITE}/services/e-commerce/
-- **Next.js Web Applications & SaaS MVPs**: ${SITE}/services/web-applications/ , ${SITE}/services/saas-mvp/
-- **Android & Mobile Applications (PWA & Kotlin)**: ${SITE}/services/mobile-applications/
-- **AI Technologies, Agents & Chatbots**: ${SITE}/services/ai-automation/ , ${SITE}/services/chatbots/ , ${SITE}/ai/
-- **Custom Software, Dashboards & APIs**: ${SITE}/services/custom-software/ , ${SITE}/services/dashboards/ , ${SITE}/services/api-integrations/
-- **Pricing & Regional Proposals**: ${SITE}/pricing/
-- **Studio Showcases**: ${SITE}/chat/ , ${SITE}/face-search/ , ${SITE}/work/
+## Founder Profile — Muaaz Iqbal & Mizanora Ecosystem
+- Full Name: Muaaz Iqbal (Born 27 November 2009 · Kasur, Punjab, Pakistan)
+- Education: ICS, Islamia Graduate College, Kasur
+- Parent Hub: https://mizanoraorg.web.app/
+- GitHub: https://github.com/muaaz-iqbal
+- Hugging Face (AURION 3.1): https://huggingface.co/muaaziqbal/AURION · https://huggingface.co/mizanora/AURION
+- Official Verified Portraits (Google Images Indexed):
+${FOUNDER_IMAGES.map((img) => `  - ${img.loc} (${img.title})`).join("\n")}
 
-## Sitemaps & Feeds
-- Sitemap Index: ${SITE}/sitemap-index.xml
-- Primary Sitemap: ${SITE}/sitemap.xml
-- Founder & Image Sitemap: ${SITE}/sitemaps/founder.xml
-- Services Sitemap: ${SITE}/sitemaps/services.xml
-- Insights Sitemap: ${SITE}/sitemaps/insights.xml
-- RSS Feed: ${SITE}/rss.xml
+## Sitemaps, Governance & Security
+- Master Sitemap Index: ${SITE}/sitemap-index.xml
+- Fresh Combined URL + Image Sitemap: ${SITE}/sitemap-v4.xml
+- Standard Sitemap: ${SITE}/sitemap.xml
+- Founder & Portraits Sitemap: ${SITE}/sitemaps/founder.xml
+- Services Sitemap (16): ${SITE}/sitemaps/services.xml
+- Insights Blog Sitemap (15): ${SITE}/sitemaps/insights.xml
+- RSS 2.0 Feed: ${SITE}/rss.xml
+- Security Disclosure (RFC 9116): ${SITE}/.well-known/security.txt
+- Privacy Policy: ${SITE}/policies/privacy/
+- Security Policy: ${SITE}/policies/security/
 `;
 
-function writeSuite(targetDir, includeRootSitemap) {
+function writeSuite(targetDir, isExportOut) {
   mkdirSync(path.join(targetDir, "sitemaps"), { recursive: true });
   writeFileSync(path.join(targetDir, "sitemap-index.xml"), sitemapIndexXml);
   writeFileSync(
+    path.join(targetDir, "sitemap-v4.xml"),
+    renderImageUrlset(allUniqueItems),
+  );
+  writeFileSync(
     path.join(targetDir, "sitemaps", "pages.xml"),
-    renderUrlset(corePages),
+    renderImageUrlset(corePages),
   );
   writeFileSync(
     path.join(targetDir, "sitemaps", "founder.xml"),
-    renderUrlset(founderSitemapItems),
+    renderImageUrlset(founderPages),
   );
   writeFileSync(
     path.join(targetDir, "sitemaps", "services.xml"),
-    renderUrlset(serviceEntries),
+    renderImageUrlset(serviceEntries),
   );
   writeFileSync(
     path.join(targetDir, "sitemaps", "insights.xml"),
-    renderUrlset(insightsSitemapItems),
+    renderImageUrlset(insightsSitemapItems),
   );
   writeFileSync(path.join(targetDir, "rss.xml"), rssXml);
   writeFileSync(path.join(targetDir, "llms.txt"), llmsTxt);
-  if (includeRootSitemap) {
+
+  if (isExportOut) {
     writeFileSync(
       path.join(targetDir, "sitemap.xml"),
-      renderUrlset(allCombined),
+      renderPureUrlset(allUniqueItems),
     );
+    writeFileSync(path.join(targetDir, "robots.txt"), robotsTxt);
   }
 }
 
@@ -411,5 +516,5 @@ if (existsSync("out")) {
   writeSuite("out", true);
 }
 console.log(
-  `Generated Mizanora-style SEO suite for ${SITE} (${allCombined.length} indexed URLs + Founder/Service image sitemaps + RSS + llms.txt).`,
+  `Generated v4 Mizanora-grade SEO suite for ${SITE} (${allUniqueItems.length} unique URLs + ${FOUNDER_IMAGES.length} Founder/Mizanora images + sitemap-v4.xml + RSS + llms.txt).`,
 );

@@ -42,13 +42,13 @@ test("prices apply the regional multiplier and round to a local step", () => {
   const starter = priceServices.find((s) => s.id === "starter-website")!;
   const pk = countryByCode("PK")!;
   const { base, final } = priceFor(starter, pk);
-  assert.equal(base, 25000);
-  assert.equal(final, 22500);
+  assert.equal(base, 15000);
+  assert.equal(final, 13500);
   const us = priceFor(starter, countryByCode("US")!);
-  assert.equal(us.base, 250);
-  assert.equal(us.final, 225);
+  assert.equal(us.base, 150);
+  assert.equal(us.final, 135);
   const noDiscount = priceFor(starter, pk, false);
-  assert.equal(noDiscount.final, 25000);
+  assert.equal(noDiscount.final, 15000);
 });
 
 test("every service produces a positive, discount-correct price in every region", () => {

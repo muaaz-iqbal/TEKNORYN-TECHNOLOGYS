@@ -20,7 +20,14 @@ import {
   Camera,
   Smartphone,
 } from "lucide-react";
-import { services, steps, projects, chatProject } from "@/lib/content";
+import {
+  services,
+  steps,
+  projects,
+  chatProject,
+  parentBrand,
+  aurionShowcase,
+} from "@/lib/content";
 import {
   ButtonLink,
   Eyebrow,
@@ -69,6 +76,12 @@ export default function Home() {
               url: `${canonicalOrigin}/`,
               logo: `${canonicalOrigin}/brand/app-icon.png`,
               image: `${canonicalOrigin}/brand/social.jpg`,
+              parentOrganization: {
+                "@type": "Organization",
+                name: parentBrand.name,
+                url: parentBrand.url,
+                logo: `${canonicalOrigin}${parentBrand.logo}`,
+              },
               founder: {
                 "@type": "Person",
                 "@id": `${canonicalOrigin}/founder/#person`,
@@ -82,7 +95,12 @@ export default function Home() {
                 addressRegion: "Punjab",
                 addressCountry: "PK",
               },
-              sameAs: ["https://github.com/muaaz-iqbal"],
+              sameAs: [
+                "https://github.com/muaaz-iqbal",
+                parentBrand.url,
+                aurionShowcase.founderUrl,
+                aurionShowcase.orgUrl,
+              ],
             },
             {
               "@context": "https://schema.org",
@@ -205,7 +223,7 @@ export default function Home() {
               From your first launch website to an installable Android app or AI
               workflow, we build with clear scope and tested engineering.
             </p>
-            <TextLink href="/services/">Explore all 13 services</TextLink>
+            <TextLink href="/services/">Explore all 16 services</TextLink>
           </div>
         </div>
         <div className="services-grid">
@@ -323,17 +341,35 @@ export default function Home() {
       <section className="why-section">
         <div className="container why-grid">
           <div>
-            <Eyebrow>FOUNDER-LED STUDIO</Eyebrow>
+            <Eyebrow>A MIZANORA VENTURE · FOUNDER-LED STUDIO</Eyebrow>
             <h2>
               A technology partner.
               <br />
               <span>Not a ticket number.</span>
             </h2>
             <p>
-              TEKNORYN TECHNOLOGIES is founded and led by{" "}
-              <strong>Muaaz Iqbal</strong> — full-stack Next.js, Android, and AI
-              developer behind Mizanora, Asaan Lang, and SIRAVEX. Every build is
-              accountable to a real engineer.
+              TEKNORYN TECHNOLOGIES is an official engineering venture under{" "}
+              <a
+                href={parentBrand.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+                style={{ display: "inline" }}
+              >
+                Mizanora
+              </a>
+              , founded and led by <strong>Muaaz Iqbal</strong> — creator of{" "}
+              <a
+                href={aurionShowcase.founderUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+                style={{ display: "inline" }}
+              >
+                AURION 3.1 on Hugging Face
+              </a>
+              , Asaan Lang, and SIRAVEX. Every build is accountable to a real
+              engineer at transparent, market-lowest rates.
             </p>
             <div
               style={{
@@ -341,25 +377,38 @@ export default function Home() {
                 alignItems: "center",
                 gap: 14,
                 margin: "20px 0",
+                flexWrap: "wrap",
               }}
             >
               <Image
                 src="/brand/founder/muaaz-formal.jpeg"
-                alt="Muaaz Iqbal — Founder of TEKNORYN TECHNOLOGIES"
+                alt="Muaaz Iqbal — Founder of TEKNORYN TECHNOLOGIES & Mizanora"
                 width={58}
                 height={58}
                 style={{ borderRadius: 14, objectFit: "cover" }}
               />
+              <Image
+                src={parentBrand.logoSmall}
+                alt="Mizanora official gold emblem"
+                width={46}
+                height={46}
+                style={{
+                  borderRadius: 12,
+                  border: "1px solid rgba(235, 190, 92, 0.4)",
+                }}
+              />
               <div>
                 <strong style={{ display: "block", fontSize: 15 }}>
-                  Muaaz Iqbal
+                  Muaaz Iqbal · Mizanora Ecosystem
                 </strong>
                 <span style={{ fontSize: 12.5, color: "var(--muted)" }}>
                   Founder &amp; Lead Engineer · Kasur, Pakistan
                 </span>
               </div>
             </div>
-            <TextLink href="/founder/">Meet Muaaz Iqbal</TextLink>
+            <TextLink href="/founder/">
+              Meet Muaaz Iqbal &amp; explore all 7 portraits
+            </TextLink>
           </div>
           <div className="values-grid">
             {[

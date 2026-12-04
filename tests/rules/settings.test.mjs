@@ -120,3 +120,23 @@ test("unrelated settings documents and collections stay denied", async () => {
     setDoc(doc(adminDb(), "unrelated", "doc"), { value: "no" }),
   );
 });
+
+test("pageViews accepts bounded anonymous route views and restricts reads to admins", async () => {
+  const publicDb = env.unauthenticatedContext().firestore();
+  const validView = {
+    path: "/founder/",
+    device: "mobile",
+    token: "anon_token_12345",
+    createdAt: serverTimestamp(),
+  };
+  await assertSucceeds(setDoc(doc(publicDb, "pageViews", "view1"), validView));
+  await assertFails(getDoc(doc(publicDb, "pageViews", "view1")));
+  await assertFails(getDoc(doc(db("alice"), "pageViews", "view1")));
+  await assertSucceeds(getDoc(doc(adminDb(), "pageViews", "view1")));
+  await assertFails(
+    setDoc(doc(publicDb, "pageViews", "bad1"), {
+      ...validView,
+      ip: "1.2.3.4",
+    }),
+  );
+});
