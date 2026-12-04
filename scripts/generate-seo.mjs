@@ -406,11 +406,8 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: ${SITE}/sitemap-index.xml
 Sitemap: ${SITE}/sitemap.xml
-Sitemap: ${SITE}/sitemap.txt
-Sitemap: ${SITE}/sitemap-v4.xml
-Sitemap: ${SITE}/rss.xml
+Sitemap: ${SITE}/sitemap-index.xml
 `;
 
 const sitemapTxt =
@@ -484,7 +481,7 @@ ${FOUNDER_IMAGES.map((img) => `  - ${img.loc} (${img.title})`).join("\n")}
 - Security Policy: ${SITE}/policies/security/
 `;
 
-function writeSuite(targetDir, isExportOut) {
+function writeSuite(targetDir) {
   mkdirSync(path.join(targetDir, "sitemaps"), { recursive: true });
   writeFileSync(path.join(targetDir, "sitemap-index.xml"), sitemapIndexXml);
   writeFileSync(
@@ -511,19 +508,16 @@ function writeSuite(targetDir, isExportOut) {
   writeFileSync(path.join(targetDir, "llms.txt"), llmsTxt);
   writeFileSync(path.join(targetDir, "sitemap.txt"), sitemapTxt);
   writeFileSync(path.join(targetDir, `${indexNowKey}.txt`), `${indexNowKey}\n`);
-
-  if (isExportOut) {
-    writeFileSync(
-      path.join(targetDir, "sitemap.xml"),
-      renderPureUrlset(allUniqueItems),
-    );
-    writeFileSync(path.join(targetDir, "robots.txt"), robotsTxt);
-  }
+  writeFileSync(
+    path.join(targetDir, "sitemap.xml"),
+    renderPureUrlset(allUniqueItems),
+  );
+  writeFileSync(path.join(targetDir, "robots.txt"), robotsTxt);
 }
 
-writeSuite("public", false);
+writeSuite("public");
 if (existsSync("out")) {
-  writeSuite("out", true);
+  writeSuite("out");
 }
 console.log(
   `Generated v4 Mizanora-grade SEO suite for ${SITE} (${allUniqueItems.length} unique URLs + ${FOUNDER_IMAGES.length} Founder/Mizanora images + sitemap-v4.xml + RSS + llms.txt).`,
