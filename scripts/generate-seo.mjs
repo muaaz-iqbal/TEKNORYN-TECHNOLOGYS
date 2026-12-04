@@ -406,9 +406,16 @@ User-agent: PerplexityBot
 Allow: /
 
 Sitemap: ${SITE}/sitemap-index.xml
-Sitemap: ${SITE}/sitemap-v4.xml
 Sitemap: ${SITE}/sitemap.xml
+Sitemap: ${SITE}/sitemap.txt
+Sitemap: ${SITE}/sitemap-v4.xml
+Sitemap: ${SITE}/rss.xml
 `;
+
+const sitemapTxt =
+  allUniqueItems.map((item) => `${SITE}${item.path}`).join("\n") + "\n";
+
+const indexNowKey = "8f3c1d7a94b25e6fa07c4d19b6e2a7f5";
 
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -501,6 +508,8 @@ function writeSuite(targetDir, isExportOut) {
   );
   writeFileSync(path.join(targetDir, "rss.xml"), rssXml);
   writeFileSync(path.join(targetDir, "llms.txt"), llmsTxt);
+  writeFileSync(path.join(targetDir, "sitemap.txt"), sitemapTxt);
+  writeFileSync(path.join(targetDir, `${indexNowKey}.txt`), `${indexNowKey}\n`);
 
   if (isExportOut) {
     writeFileSync(

@@ -128,4 +128,19 @@ test("Mizanora-style XML sitemaps, all 7 Founder portraits, AURION AI, RSS, llms
 
   const securityTxt = readFileSync("public/.well-known/security.txt", "utf8");
   assert.match(securityTxt, /Contact: mailto:mezanora\.market@gmail\.com/);
+
+  const sitemapTxt = readFileSync("public/sitemap.txt", "utf8")
+    .trim()
+    .split("\n");
+  assert.ok(sitemapTxt.length >= 55);
+  for (const line of sitemapTxt) {
+    assert.ok(line.startsWith("https://teknoryn.web.app/"));
+    assert.ok(line.endsWith("/"));
+  }
+
+  const firebaseHosting = JSON.parse(
+    readFileSync("firebase.json", "utf8"),
+  ).hosting;
+  assert.equal(firebaseHosting.trailingSlash, undefined);
+  assert.equal(firebaseHosting.cleanUrls, undefined);
 });
