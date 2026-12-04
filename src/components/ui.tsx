@@ -21,6 +21,7 @@ import {
   Compass,
   Check,
 } from "lucide-react";
+
 export const iconMap = {
   globe: Globe2,
   code: Code2,
@@ -36,10 +37,12 @@ export const iconMap = {
   wrench: Wrench,
   compass: Compass,
 };
+
 export function ServiceIcon({ name }: { name: string }) {
   const Icon = iconMap[name as keyof typeof iconMap] || Code2;
-  return <Icon size={23} strokeWidth={1.6} />;
+  return <Icon size={22} strokeWidth={1.75} />;
 }
+
 export function ButtonLink({
   href,
   children,
@@ -54,21 +57,23 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className={`button ${secondary ? "button-secondary" : ""} ${className}`}
+      className={`button ${secondary ? "button-secondary" : ""} ${className}`.trim()}
     >
       {children}
-      <ArrowUpRight size={17} />
+      <ArrowUpRight size={16} />
     </Link>
   );
 }
+
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div className="eyebrow">
-      <span />
+      <span aria-hidden="true" />
       {children}
     </div>
   );
 }
+
 export function PageHeading({
   label,
   title,
@@ -104,6 +109,7 @@ export function PageHeading({
     </div>
   );
 }
+
 export function CheckItem({ children }: { children: React.ReactNode }) {
   return (
     <li>
@@ -112,6 +118,7 @@ export function CheckItem({ children }: { children: React.ReactNode }) {
     </li>
   );
 }
+
 export function CTA() {
   return (
     <section className="container cta-section">
@@ -124,14 +131,24 @@ export function CTA() {
           <br />
           <span>Let’s build the solution.</span>
         </h2>
-        <p>A rough idea is a perfectly good place to start.</p>
+        <p>
+          Whether it is a fast Android app, a Next.js platform, or an AI
+          workflow — start with a simple conversation.
+        </p>
       </div>
-      <ButtonLink href="/start-project">
-        Let’s talk about your project
-      </ButtonLink>
+      <div className="cta-actions">
+        <ButtonLink href="/start-project/">
+          Let’s talk about your project
+        </ButtonLink>
+        <Link className="button button-secondary" href="/pricing/">
+          View regional pricing
+          <ArrowRight size={16} />
+        </Link>
+      </div>
     </section>
   );
 }
+
 export function TextLink({
   href,
   children,

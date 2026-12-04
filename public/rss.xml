@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TEKNORYN TECHNOLOGIES — Insights &amp; Engineering Notes</title>
+    <link>https://teknoryn.web.app/insights/</link>
+    <atom:link href="https://teknoryn.web.app/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Software engineering, AI technologies, Android &amp; Next.js app development, and regional pricing guides from TEKNORYN TECHNOLOGIES (Founded by Muaaz Iqbal).</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 04 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>A better project starts with a clearer brief.</title>
+      <link>https://teknoryn.web.app/insights/a-better-project-brief/</link>
+      <guid isPermaLink="true">https://teknoryn.web.app/insights/a-better-project-brief/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+      <author>mezanora.market@gmail.com (Muaaz Iqbal — TEKNORYN TECHNOLOGIES)</author>
+      <description>You do not need a technical specification to start. You need a useful description of the problem.</description>
+    </item>
+    <item>
+      <title>Where automation helps. Where humans stay.</title>
+      <link>https://teknoryn.web.app/insights/automation-with-human-review/</link>
+      <guid isPermaLink="true">https://teknoryn.web.app/insights/automation-with-human-review/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+      <author>mezanora.market@gmail.com (Muaaz Iqbal — TEKNORYN TECHNOLOGIES)</author>
+      <description>A useful automation has a narrow job, a visible failure state, and someone accountable for the result.</description>
+    </item>
+    <item>
+      <title>Website pricing in Pakistan — a 2026 starting guide.</title>
+      <link>https://teknoryn.web.app/insights/website-pricing-in-pakistan-2026/</link>
+      <guid isPermaLink="true">https://teknoryn.web.app/insights/website-pricing-in-pakistan-2026/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+      <author>mezanora.market@gmail.com (Muaaz Iqbal — TEKNORYN TECHNOLOGIES)</author>
+      <description>What a business website really costs in Pakistan in 2026 and what TEKNORYN launch packages include.</description>
+    </item>
+    <item>
+      <title>What websites and apps cost worldwide — and where Pakistan fits.</title>
+      <link>https://teknoryn.web.app/insights/international-pricing-guide-2026/</link>
+      <guid isPermaLink="true">https://teknoryn.web.app/insights/international-pricing-guide-2026/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+      <author>mezanora.market@gmail.com (Muaaz Iqbal — TEKNORYN TECHNOLOGIES)</author>
+      <description>US, UK, Gulf and worldwide price bands for websites, stores, apps and MVPs in 2026.</description>
+    </item>
+    <item>
+      <title>What we build: the full technology catalogue.</title>
+      <link>https://teknoryn.web.app/insights/what-we-build-technology-catalogue/</link>
+      <guid isPermaLink="true">https://teknoryn.web.app/insights/what-we-build-technology-catalogue/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+      <author>mezanora.market@gmail.com (Muaaz Iqbal — TEKNORYN TECHNOLOGIES)</author>
+      <description>Websites, stores, web apps, Android apps, AI chatbots, WhatsApp automation, dashboards and streaming.</description>
+    </item>
+    <item>
+      <title>AI technologies in real software: agents, assistants, and practical boundaries.</title>
+      <link>https://teknoryn.web.app/insights/ai-technologies-modern-software-2026/</link>
+      <guid isPermaLink="true">https://teknoryn.web.app/insights/ai-technologies-modern-software-2026/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+      <author>mezanora.market@gmail.com (Muaaz Iqbal — TEKNORYN TECHNOLOGIES)</author>
+      <description>How TEKNORYN TECHNOLOGIES approaches modern AI software engineering with Gemini, Claude, and human review.</description>
+    </item>
+    <item>
+      <title>Fast Android apps, PWAs, and Next.js platforms built for real devices.</title>
+      <link>https://teknoryn.web.app/insights/android-and-nextjs-app-development-guide/</link>
+      <guid isPermaLink="true">https://teknoryn.web.app/insights/android-and-nextjs-app-development-guide/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+      <author>mezanora.market@gmail.com (Muaaz Iqbal — TEKNORYN TECHNOLOGIES)</author>
+      <description>Choosing between an installable PWA, a Next.js web application, and a native Kotlin Android build.</description>
+    </item>
+    <item>
+      <title>Engineering with accountability: Muaaz Iqbal on building TEKNORYN TECHNOLOGIES.</title>
+      <link>https://teknoryn.web.app/insights/muaaz-iqbal-founder-engineering-vision/</link>
+      <guid isPermaLink="true">https://teknoryn.web.app/insights/muaaz-iqbal-founder-engineering-vision/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+      <author>mezanora.market@gmail.com (Muaaz Iqbal — TEKNORYN TECHNOLOGIES)</author>
+      <description>How founder Muaaz Iqbal brings lessons from Mizanora, Asaan Lang, and full-stack AI &amp; Android coding into TEKNORYN.</description>
+    </item>
+  </channel>
+</rss>

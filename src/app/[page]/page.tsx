@@ -25,18 +25,30 @@ import { WorkGallery } from "@/components/work-gallery";
 import { PricingCards } from "@/components/pricing";
 import { GeoPricing } from "@/components/geo-pricing";
 import { RequirementChat } from "@/features/assistant/requirement-chat";
-import { services, steps, articles, policies } from "@/lib/content";
-import { jsonLd, origin, pageMetadata } from "@/lib/site";
+import { services, steps, articles, policies, faqs } from "@/lib/content";
+import { jsonLd, canonicalOrigin, pageMetadata } from "@/lib/site";
 import { FounderProfile } from "@/components/founder-profile";
+
 const pageInfo: Record<
   string,
-  { label: string; title: string; description: string }
+  {
+    label: string;
+    title: string;
+    description: string;
+    keywords?: string[];
+  }
 > = {
   services: {
     label: "OUR SERVICES",
     title: "The right technology. For a real need.",
     description:
-      "Websites, applications, and practical automation. Each engagement starts with discovery to agree feasibility, scope, and the right approach.",
+      "Websites, Android & Next.js applications, custom software, and practical AI automation. Each engagement starts with discovery to agree scope and approach.",
+    keywords: [
+      "software development services",
+      "Android app development",
+      "Next.js web development",
+      "AI chatbot development",
+    ],
   },
   work: {
     label: "OUR WORK / CONCEPT GALLERY",
@@ -54,19 +66,28 @@ const pageInfo: Record<
     label: "ABOUT TEKNORYN",
     title: "Thoughtful technology. Human at the core.",
     description:
-      "TEKNORYN TECHNOLOGIES is a founder-led software services company focused on turning real problems into practical digital products.",
+      "TEKNORYN TECHNOLOGIES is a founder-led software engineering studio by Muaaz Iqbal focused on turning real problems into practical digital products.",
   },
   founder: {
     label: "MEET THE FOUNDER",
     title: "Muaaz Iqbal",
     description:
-      "Founder of TEKNORYN TECHNOLOGIES. Full-stack and Android developer from Kasur — commerce, streaming, AI and Urdu-first products, built end-to-end with human accountability.",
+      "Muaaz Iqbal — Founder & Lead Developer of TEKNORYN TECHNOLOGIES. Full-stack Next.js, AI, and Android engineer from Kasur, Punjab, Pakistan behind Mizanora, BarakatWave TV, Asaan Lang, and SIRAVEX.",
+    keywords: [
+      "Muaaz Iqbal",
+      "Muaaz Iqbal Founder",
+      "Muaaz Iqbal TEKNORYN",
+      "Muaaz Iqbal Mizanora",
+      "Muaaz Iqbal Kasur",
+      "Muaaz Iqbal Android developer",
+      "Muaaz Iqbal full stack developer",
+    ],
   },
   pricing: {
     label: "PRICING & PROPOSALS",
     title: "A clear scope. A considered quote.",
     description:
-      "Every project is different. We discuss your needs, constraints, and budget before preparing an agreed proposal in PKR or USD.",
+      "Every project is different. Review transparent regional starting bands and request an agreed proposal in PKR, USD, or your local currency.",
   },
   contact: {
     label: "LET’S TALK",
@@ -75,10 +96,10 @@ const pageInfo: Record<
       "Tell us what you are trying to solve. You do not need to know the technology or have every requirement figured out.",
   },
   insights: {
-    label: "INSIGHTS",
+    label: "INSIGHTS & ENGINEERING GUIDES",
     title: "A little clarity goes a long way.",
     description:
-      "Practical notes on planning useful products, making technology decisions, and working thoughtfully with AI.",
+      "Practical engineering notes on AI technologies, Android & Next.js development, regional pricing, and product planning by TEKNORYN TECHNOLOGIES.",
   },
   faq: {
     label: "FREQUENTLY ASKED QUESTIONS",
@@ -99,10 +120,13 @@ const pageInfo: Record<
       "A guided browser-only planner that turns your idea into a clear project brief, with region-aware budget bands and a 10% first-project discount for new clients.",
   },
 };
+
 export function generateStaticParams() {
   return Object.keys(pageInfo).map((page) => ({ page }));
 }
+
 export const dynamicParams = false;
+
 export async function generateMetadata({
   params,
 }: {
@@ -110,8 +134,38 @@ export async function generateMetadata({
 }) {
   const { page } = await params;
   const p = pageInfo[page];
-  return p ? pageMetadata(p.title, p.description, `/${page}`) : {};
+  if (!p) return {};
+  if (page === "founder") {
+    return pageMetadata(
+      "Muaaz Iqbal — Founder & Lead Developer",
+      p.description,
+      "/founder",
+      false,
+      {
+        ogType: "profile",
+        keywords: p.keywords,
+        images: [
+          {
+            url: "/brand/founder/muaaz-formal.jpeg",
+            width: 960,
+            height: 1280,
+            alt: "Muaaz Iqbal — Founder & Lead Developer of TEKNORYN TECHNOLOGIES",
+          },
+          {
+            url: "/brand/founder/muaaz-black.jpeg",
+            width: 960,
+            height: 1280,
+            alt: "Muaaz Iqbal — Full-Stack, AI & Android Engineer",
+          },
+        ],
+      },
+    );
+  }
+  return pageMetadata(p.title, p.description, `/${page}`, false, {
+    keywords: p.keywords,
+  });
 }
+
 export default async function PublicPage({
   params,
 }: {
@@ -120,34 +174,40 @@ export default async function PublicPage({
   const { page } = await params;
   const info = pageInfo[page];
   if (!info) notFound();
+
   return (
     <>
-      <PageHeading {...info} art={pageBanners[page]} />
+      <PageHeading
+        label={info.label}
+        title={info.title}
+        description={info.description}
+        art={pageBanners[page]}
+      />
       <div className="container page-content">
         {page === "services" && (
           <>
             <div className="notice">
               <Info size={19} />
               <p>
-                This catalogue describes proposed service scopes. Availability,
-                platform support, and feasibility are confirmed during
-                discovery—not promised before review.
+                This catalogue describes proposed service scopes across web,
+                Android, software, and AI engineering. Availability, platform
+                support, and feasibility are confirmed during discovery.
               </p>
             </div>
             <div className="services-grid">
-              {services.map((s, i) => (
+              {services.map((s) => (
                 <Link
                   className="service-card"
-                  href={`/services/${s.slug}`}
+                  href={`/services/${s.slug}/`}
                   key={s.slug}
                 >
                   <div className="service-top">
-                    <span className={`service-icon icon-${i % 6}`}>
+                    <span className="service-icon">
                       <ServiceIcon name={s.icon} />
                     </span>
                     <ArrowUpRight size={18} />
                   </div>
-                  <h2 style={{ fontSize: 19, marginBottom: 12 }}>{s.title}</h2>
+                  <h2 style={{ fontSize: 19, marginBottom: 10 }}>{s.title}</h2>
                   <p>{s.description}</p>
                   <span className="service-learn">
                     Explore this service
@@ -158,6 +218,7 @@ export default async function PublicPage({
             </div>
           </>
         )}
+
         {page === "work" && (
           <>
             <div className="notice">
@@ -165,13 +226,13 @@ export default async function PublicPage({
               <p>
                 <strong>Transparency first.</strong> These static UI studies
                 explore potential directions. No client names, testimonials,
-                performance figures, or commissioned outcomes are claimed. A
-                future case study will require review and client permission.
+                performance figures, or commissioned outcomes are claimed.
               </p>
             </div>
             <WorkGallery />
           </>
         )}
+
         {page === "how-we-work" && (
           <>
             <div className="steps-grid">
@@ -179,21 +240,21 @@ export default async function PublicPage({
                 <div className="step" key={s.number}>
                   <div className="step-line">
                     <span>{s.number}</span>
-                    <i />
+                    <i aria-hidden="true" />
                   </div>
-                  <h2 style={{ fontSize: 24, marginBottom: 15 }}>{s.title}</h2>
+                  <h2 style={{ fontSize: 22, marginBottom: 12 }}>{s.title}</h2>
                   <p>{s.description}</p>
                 </div>
               ))}
             </div>
-            <div className="detail-grid" style={{ marginTop: 55 }}>
+            <div className="detail-grid" style={{ marginTop: 52 }}>
               <div className="prose">
                 <h2>Agree before we build.</h2>
                 <p>
                   Discovery covers your users, the problem, existing systems,
                   constraints, and budget. Unusual requests may need a separate
                   feasibility assessment. If something is outside our capability
-                  or provider terms, we say so.
+                  or provider terms, we say so plainly.
                 </p>
                 <h2>Milestones, not mystery.</h2>
                 <p>
@@ -224,13 +285,14 @@ export default async function PublicPage({
                     <CheckItem key={t}>{t}</CheckItem>
                   ))}
                 </ul>
-                <ButtonLink href="/start-project">
+                <ButtonLink href="/start-project/">
                   Start a project brief
                 </ButtonLink>
               </aside>
             </div>
           </>
         )}
+
         {page === "about" && (
           <>
             <div className="detail-grid">
@@ -244,10 +306,11 @@ export default async function PublicPage({
                   toward an agreed outcome.
                 </p>
                 <p>
-                  The company is founded by Muaaz Iqbal, with an initial focus
-                  on Pakistan and international clients. Work is human-led and
-                  may be AI-assisted, with a person responsible for
-                  communication, quality, approvals, and delivery.
+                  The company is founded by <strong>Muaaz Iqbal</strong> in
+                  Kasur, Punjab, serving clients in Pakistan and worldwide. Work
+                  is human-led and may be AI-assisted, with a named engineer
+                  responsible for communication, quality, approvals, and
+                  delivery.
                 </p>
                 <h2>Care over claims.</h2>
                 <p>
@@ -256,7 +319,7 @@ export default async function PublicPage({
                   judgment. We value clear communication, maintainable software,
                   and honest limits.
                 </p>
-                <TextLink href="/founder">Meet Muaaz Iqbal</TextLink>
+                <TextLink href="/founder/">Meet Muaaz Iqbal</TextLink>
               </div>
               <aside className="panel" style={{ alignSelf: "start" }}>
                 <Eyebrow>OUR STANDARDS</Eyebrow>
@@ -273,7 +336,7 @@ export default async function PublicPage({
                 </ul>
               </aside>
             </div>
-            <div className="content-grid" style={{ marginTop: 50 }}>
+            <div className="content-grid" style={{ marginTop: 48 }}>
               {[
                 [
                   "Listen first",
@@ -296,23 +359,38 @@ export default async function PublicPage({
             </div>
           </>
         )}
+
         {page === "founder" && (
           <>
-            {origin && (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: jsonLd({
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: jsonLd([
+                  {
+                    "@context": "https://schema.org",
+                    "@type": "ProfilePage",
+                    "@id": `${canonicalOrigin}/founder/#profilepage`,
+                    url: `${canonicalOrigin}/founder/`,
+                    name: "Muaaz Iqbal — Founder & Lead Developer of TEKNORYN TECHNOLOGIES",
+                    mainEntity: { "@id": `${canonicalOrigin}/founder/#person` },
+                  },
+                  {
                     "@context": "https://schema.org",
                     "@type": "Person",
-                    "@id": `${origin}/founder/#person`,
+                    "@id": `${canonicalOrigin}/founder/#person`,
                     name: "Muaaz Iqbal",
-                    url: `${origin}/founder/`,
-                    jobTitle: "Founder & Lead Developer",
+                    url: `${canonicalOrigin}/founder/`,
+                    image: [
+                      `${canonicalOrigin}/brand/founder/muaaz-formal.jpeg`,
+                      `${canonicalOrigin}/brand/founder/muaaz-black.jpeg`,
+                    ],
+                    jobTitle:
+                      "Founder & Lead Full-Stack, AI & Android Developer",
                     worksFor: {
                       "@type": "Organization",
+                      "@id": `${canonicalOrigin}/#organization`,
                       name: "TEKNORYN TECHNOLOGIES",
-                      url: origin,
+                      url: `${canonicalOrigin}/`,
                     },
                     sameAs: [
                       "https://github.com/muaaz-iqbal",
@@ -321,11 +399,14 @@ export default async function PublicPage({
                     ],
                     knowsAbout: [
                       "Next.js",
+                      "React",
                       "TypeScript",
-                      "Android development",
+                      "Android App Development",
+                      "Kotlin",
+                      "Jetpack Compose",
                       "Firebase",
-                      "AI agents",
-                      "Urdu-first products",
+                      "AI Agents & Automation",
+                      "Urdu-first Software",
                     ],
                     address: {
                       "@type": "PostalAddress",
@@ -333,19 +414,21 @@ export default async function PublicPage({
                       addressRegion: "Punjab",
                       addressCountry: "PK",
                     },
-                  }),
-                }}
-              />
-            )}
+                  },
+                ]),
+              }}
+            />
             <FounderProfile />
           </>
         )}
+
         {page === "pricing" && (
           <>
             <PricingCards />
             <GeoPricing />
           </>
         )}
+
         {page === "contact" && (
           <div className="detail-grid">
             <div className="prose">
@@ -356,7 +439,7 @@ export default async function PublicPage({
                 Our project brief helps organize the details without needing a
                 technical specification.
               </p>
-              <ButtonLink href="/start-project">
+              <ButtonLink href="/start-project/">
                 Prepare a project brief
               </ButtonLink>
               <div className="contact-options">
@@ -379,8 +462,8 @@ export default async function PublicPage({
               </p>
             </div>
             <aside className="panel">
-              <FileText size={26} color="#5fc7fb" />
-              <h2 style={{ marginTop: 18 }}>A useful first message.</h2>
+              <FileText size={26} />
+              <h2 style={{ marginTop: 16 }}>A useful first message.</h2>
               <ul className="check-list">
                 {[
                   "What is difficult or missing today?",
@@ -397,21 +480,21 @@ export default async function PublicPage({
                 <p>
                   Prepare and review a brief, then explicitly submit it with
                   your verified account. Follow up in your portal’s private
-                  conversation. Save/Download do not submit anything; no
-                  automatic email or attachment upload is promised.
+                  conversation. Save/Download do not submit anything.
                 </p>
               </div>
             </aside>
           </div>
         )}
+
         {page === "assistant" && (
           <div className="detail-grid">
             <div style={{ maxWidth: 760 }}>
               <RequirementChat />
             </div>
             <aside className="panel" style={{ alignSelf: "start" }}>
-              <FileText size={26} color="#5fc7fb" />
-              <h2 style={{ marginTop: 18 }}>How this planner works.</h2>
+              <FileText size={26} />
+              <h2 style={{ marginTop: 16 }}>How this planner works.</h2>
               <ul className="check-list">
                 <CheckItem>
                   Five quick questions — build type, region, budget band,
@@ -438,19 +521,20 @@ export default async function PublicPage({
                 <p>
                   Submitting the formal brief requires a verified account. This
                   planner never collects your IP address or location beyond the
-                  region you pick or that your own browser reports.
+                  region you pick.
                 </p>
               </div>
             </aside>
           </div>
         )}
+
         {page === "insights" && (
           <>
             <div className="content-grid">
               {articles.map((a) => (
                 <Link
                   className="article-card"
-                  href={`/insights/${a.slug}`}
+                  href={`/insights/${a.slug}/`}
                   key={a.slug}
                 >
                   <span className="article-category">{a.category}</span>
@@ -464,16 +548,37 @@ export default async function PublicPage({
               ))}
             </div>
             <p className="pricing-note">
-              These original planning notes are general guidance, not client
-              case studies or claims of measured outcomes.
+              These original engineering and planning guides are general
+              guidance, not client case studies or claims of measured outcomes.
             </p>
           </>
         )}
+
         {page === "faq" && (
-          <div className="prose" style={{ maxWidth: 900 }}>
-            <FAQList />
-          </div>
+          <>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: jsonLd({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: faqs.map(({ q, a }) => ({
+                    "@type": "Question",
+                    name: q,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: a,
+                    },
+                  })),
+                }),
+              }}
+            />
+            <div className="prose" style={{ maxWidth: 900 }}>
+              <FAQList />
+            </div>
+          </>
         )}
+
         {page === "policies" && (
           <>
             <div className="notice notice-warning">
@@ -488,7 +593,7 @@ export default async function PublicPage({
             </div>
             <div className="policy-list">
               {policies.map((p) => (
-                <Link href={`/policies/${p.slug}`} key={p.slug}>
+                <Link href={`/policies/${p.slug}/`} key={p.slug}>
                   {p.title}
                   <ArrowUpRight size={17} />
                 </Link>

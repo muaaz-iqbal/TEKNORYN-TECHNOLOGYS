@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { origin } from "@/lib/site";
+import { canonicalOrigin } from "@/lib/site";
 import { publicSitemapUrls } from "@/lib/sitemap";
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return publicSitemapUrls(origin);
+  return publicSitemapUrls(canonicalOrigin);
 }

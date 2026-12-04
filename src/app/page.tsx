@@ -1,6 +1,7 @@
 import { PossibilityStudio } from "@/features/experience/possibility-studio";
 import { BannerArt } from "@/components/banner-art";
 import Link from "next/link";
+import Image from "next/image";
 import { DecorativeArt } from "@/components/decorative-art";
 import { CraftStudio } from "@/features/experience/craft-studio";
 import { MotionToggle } from "@/features/experience/motion";
@@ -17,6 +18,7 @@ import {
   Command,
   Layers3,
   Camera,
+  Smartphone,
 } from "lucide-react";
 import { services, steps, projects, chatProject } from "@/lib/content";
 import {
@@ -31,42 +33,76 @@ import { FAQList } from "@/components/faq";
 import { ModelShowcase } from "@/components/model-showcase";
 import { DealCards, StatsStrip } from "@/components/deal-cards";
 import { ProAmbient, Reveal } from "@/components/pro-motion";
-import { pageMetadata, jsonLd, origin } from "@/lib/site";
+import { pageMetadata, jsonLd, canonicalOrigin } from "@/lib/site";
+
 export const metadata = pageMetadata(
   "Build Intelligent. Solve Better.",
-  "Websites, apps, and practical AI-assisted solutions. TEKNORYN TECHNOLOGIES turns real business problems into thoughtful digital products.",
+  "Websites, Android apps, Next.js platforms, custom software, and practical AI-assisted solutions. TEKNORYN TECHNOLOGIES — founded by Muaaz Iqbal.",
   "/",
+  false,
+  {
+    keywords: [
+      "TEKNORYN TECHNOLOGIES",
+      "Muaaz Iqbal",
+      "Android app development Pakistan",
+      "Next.js software studio",
+      "AI automation and chatbots",
+    ],
+  },
 );
+
 export default function Home() {
   return (
     <>
       <ProAmbient />
-      {origin && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: jsonLd({
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd([
+            {
               "@context": "https://schema.org",
               "@type": "Organization",
+              "@id": `${canonicalOrigin}/#organization`,
               name: "TEKNORYN TECHNOLOGIES",
-              url: origin,
-              logo: `${origin}/brand/app-icon.png`,
+              alternateName: "Teknoryn",
+              slogan: "Build Intelligent. Solve Better.",
+              url: `${canonicalOrigin}/`,
+              logo: `${canonicalOrigin}/brand/app-icon.png`,
+              image: `${canonicalOrigin}/brand/social.jpg`,
               founder: {
                 "@type": "Person",
+                "@id": `${canonicalOrigin}/founder/#person`,
                 name: "Muaaz Iqbal",
-                url: `${origin}/founder/`,
+                url: `${canonicalOrigin}/founder/`,
+                image: `${canonicalOrigin}/brand/founder/muaaz-formal.jpeg`,
               },
-            }),
-          }}
-        />
-      )}
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Kasur",
+                addressRegion: "Punjab",
+                addressCountry: "PK",
+              },
+              sameAs: ["https://github.com/muaaz-iqbal"],
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${canonicalOrigin}/#website`,
+              name: "TEKNORYN TECHNOLOGIES",
+              url: `${canonicalOrigin}/`,
+              publisher: { "@id": `${canonicalOrigin}/#organization` },
+            },
+          ]),
+        }}
+      />
+
       <section className="hero">
         <DecorativeArt name="vision-ribbon" className="hero-art" eager />
         <div className="hero-ambient" aria-hidden="true" />
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="hero-pill">
-              <span />
+              <span aria-hidden="true" />
               Big ideas. Thoughtfully built.
               <ArrowUpRight size={13} />
             </div>
@@ -78,15 +114,16 @@ export default function Home() {
               <span>Real possibilities.</span>
             </h1>
             <p>
-              We turn ideas and everyday business challenges into websites,
-              apps, and intelligent digital solutions.
+              We turn ideas and everyday business challenges into fast websites,
+              Android apps, Next.js platforms, and intelligent AI-assisted
+              digital solutions.
             </p>
             <p className="hero-subcopy">
               Human-led. AI-assisted. Built around you.
             </p>
             <div className="hero-buttons">
-              <ButtonLink href="/start-project">Start a Project</ButtonLink>
-              <Link className="button button-secondary" href="/work">
+              <ButtonLink href="/start-project/">Start a Project</ButtonLink>
+              <Link className="button button-secondary" href="/work/">
                 Explore Our Work
                 <ArrowRight size={17} />
               </Link>
@@ -111,45 +148,48 @@ export default function Home() {
         <div className="container hero-bottom">
           <span>
             <Globe2 size={15} />
-            Based in Pakistan. Building for the world.
+            Based in Kasur, Pakistan. Building for the world.
           </span>
           <span>
-            <span className="tiny-dot" />
-            Your idea is a good place to start.
-            <ArrowDownIcon />
+            <span className="tiny-dot" aria-hidden="true" />
+            Smooth multi-theme web &amp; Android PWA experience
+            <ArrowRight size={14} className="arrow-down" />
           </span>
           <MotionToggle />
         </div>
       </section>
+
       <section className="capability-strip" aria-label="Our capabilities">
         <div className="container">
           <span>
             <Code2 />
-            Web & App Development
+            Next.js &amp; Web Platforms
           </span>
-          <i />
+          <i aria-hidden="true" />
+          <span>
+            <Smartphone />
+            Android &amp; PWA Apps
+          </span>
+          <i aria-hidden="true" />
           <span>
             <Sparkles />
-            AI & Automation
+            AI &amp; Automation
           </span>
-          <i />
+          <i aria-hidden="true" />
           <span>
             <Layers3 />
             Custom Software
           </span>
-          <i />
+          <i aria-hidden="true" />
           <span>
             <Command />
-            Thoughtful Design
-          </span>
-          <i />
-          <span>
-            <HeartHandshake />
-            Human-first Approach
+            Multi-Theme UI Craft
           </span>
         </div>
       </section>
+
       <PossibilityStudio />
+
       <section className="section container services-section">
         <div className="section-top">
           <div>
@@ -162,25 +202,24 @@ export default function Home() {
           </div>
           <div className="section-top-copy">
             <p>
-              From your first website to your next big platform,
-              <br className="desktop-break" /> we build with purpose, not just
-              features.
+              From your first launch website to an installable Android app or AI
+              workflow, we build with clear scope and tested engineering.
             </p>
-            <TextLink href="/services">Explore all services</TextLink>
+            <TextLink href="/services/">Explore all 13 services</TextLink>
           </div>
         </div>
         <div className="services-grid">
-          {services.slice(0, 6).map((s, i) => (
+          {services.slice(0, 6).map((s) => (
             <Link
               key={s.slug}
               className="service-card"
-              href={`/services/${s.slug}`}
+              href={`/services/${s.slug}/`}
             >
               <div className="service-top">
-                <span className={`service-icon icon-${i}`}>
+                <span className="service-icon">
                   <ServiceIcon name={s.icon} />
                 </span>
-                <ArrowUpRight size={19} />
+                <ArrowUpRight size={18} />
               </div>
               <h3>{s.title}</h3>
               <p>{s.description}</p>
@@ -197,12 +236,13 @@ export default function Home() {
             <b>Not sure what you need?</b> Start with the problem. We’ll figure
             out the right approach together.
           </span>
-          <Link href="/start-project">
+          <Link href="/start-project/">
             Let’s talk
             <ArrowRight size={15} />
           </Link>
         </div>
       </section>
+
       <section className="process-section">
         <div className="container">
           <div className="section-top">
@@ -216,11 +256,10 @@ export default function Home() {
             </div>
             <div className="section-top-copy">
               <p>
-                Good work starts with understanding.
-                <br />
-                Here’s how we get there, together.
+                Good software starts with understanding. Every milestone,
+                budget, and acceptance check is agreed up front.
               </p>
-              <TextLink href="/how-we-work">How we work</TextLink>
+              <TextLink href="/how-we-work/">How we work</TextLink>
             </div>
           </div>
           <div className="steps-grid">
@@ -228,7 +267,7 @@ export default function Home() {
               <div className="step" key={s.number}>
                 <div className="step-line">
                   <span>{s.number}</span>
-                  <i />
+                  <i aria-hidden="true" />
                 </div>
                 <h3>{s.title}</h3>
                 <p>{s.description}</p>
@@ -237,35 +276,38 @@ export default function Home() {
           </div>
         </div>
       </section>
+
       <CraftStudio />
+
       <section className="section container">
         <div className="section-top">
           <div>
             <Eyebrow>IDEAS IN ACTION</Eyebrow>
             <h2>A little of what’s possible.</h2>
             <p className="section-caption">
-              A look at concepts and the kinds of experiences we can explore.
+              Interactive studio concepts exploring clean workspaces, AI
+              routing, and modern commerce interfaces.
             </p>
           </div>
-          <TextLink href="/work">Explore our work</TextLink>
+          <TextLink href="/work/">Explore our work</TextLink>
         </div>
         <div className="project-grid">
           {projects.map((p) => (
             <Link
               className="project-card"
               key={p.slug}
-              href={`/work/${p.slug}`}
+              href={`/work/${p.slug}/`}
             >
               <ProjectPreview kind={p.color} compact />
               <div className="project-card-body">
                 <div>
                   <span className="project-category">
-                    {p.category} <i /> Concept project
+                    {p.category} <i aria-hidden="true" /> Concept project
                   </span>
                   <h3>{p.name}</h3>
                 </div>
                 <span className="round-arrow">
-                  <ArrowUpRight size={19} />
+                  <ArrowUpRight size={18} />
                 </span>
               </div>
               <p>{p.description}</p>
@@ -277,42 +319,69 @@ export default function Home() {
           Concepts, not client claims. Every project above is clearly labelled.
         </p>
       </section>
+
       <section className="why-section">
         <div className="container why-grid">
           <div>
-            <Eyebrow>MORE THAN JUST CODE</Eyebrow>
+            <Eyebrow>FOUNDER-LED STUDIO</Eyebrow>
             <h2>
               A technology partner.
               <br />
               <span>Not a ticket number.</span>
             </h2>
             <p>
-              We’re a founder-led company with a simple belief: the best
-              technology makes things easier for the people using it.
+              TEKNORYN TECHNOLOGIES is founded and led by{" "}
+              <strong>Muaaz Iqbal</strong> — full-stack Next.js, Android, and AI
+              developer behind Mizanora, Asaan Lang, and SIRAVEX. Every build is
+              accountable to a real engineer.
             </p>
-            <TextLink href="/about">Get to know TEKNORYN</TextLink>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 14,
+                margin: "20px 0",
+              }}
+            >
+              <Image
+                src="/brand/founder/muaaz-formal.jpeg"
+                alt="Muaaz Iqbal — Founder of TEKNORYN TECHNOLOGIES"
+                width={58}
+                height={58}
+                style={{ borderRadius: 14, objectFit: "cover" }}
+              />
+              <div>
+                <strong style={{ display: "block", fontSize: 15 }}>
+                  Muaaz Iqbal
+                </strong>
+                <span style={{ fontSize: 12.5, color: "var(--muted)" }}>
+                  Founder &amp; Lead Engineer · Kasur, Pakistan
+                </span>
+              </div>
+            </div>
+            <TextLink href="/founder/">Meet Muaaz Iqbal</TextLink>
           </div>
           <div className="values-grid">
             {[
               {
                 icon: MessagesSquare,
                 title: "We speak human",
-                text: "Clear conversations, honest answers, and a shared understanding of the goal.",
+                text: "Clear conversations in English or Urdu, honest timelines, and shared clarity on the goal.",
               },
               {
                 icon: ShieldCheck,
                 title: "Built with care",
-                text: "Privacy, testing, and maintainability are part of the work, not an afterthought.",
+                text: "Security rules, WCAG accessibility, and clean handover are built into every release.",
               },
               {
                 icon: Sparkles,
                 title: "Smarter, not louder",
-                text: "AI where it helps. Human judgment where it matters. No hype required.",
+                text: "AI where it speeds up real work. Human judgment where consequential decisions happen.",
               },
               {
                 icon: HeartHandshake,
-                title: "Your goals come first",
-                text: "A practical scope, transparent expectations, and a solution that fits.",
+                title: "Tested for real devices",
+                text: "Fast scrolling, lightweight WebP art, and smooth touch UX on everyday Android phones.",
               },
             ].map((v) => (
               <div key={v.title}>
@@ -324,6 +393,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+
       <section className="section container faq-section">
         <div>
           <Eyebrow>A FEW GOOD QUESTIONS</Eyebrow>
@@ -333,14 +403,14 @@ export default function Home() {
             <span>about something?</span>
           </h2>
           <p>
-            Here’s a good place to start.
-            <br />
-            And we’re always open to a conversation.
+            Straight answers on scope, regional pricing, ownership, and how our
+            studio works.
           </p>
-          <TextLink href="/faq">View all FAQs</TextLink>
+          <TextLink href="/faq/">View all FAQs</TextLink>
         </div>
         <FAQList limit={4} />
       </section>
+
       <section className="container ai-home-banner">
         <BannerArt name="intelligence" />
         <div className="ai-home-copy">
@@ -365,6 +435,7 @@ export default function Home() {
           </small>
         </div>
       </section>
+
       <section className="section container">
         <div className="section-top">
           <div>
@@ -377,37 +448,33 @@ export default function Home() {
             <p className="section-caption">
               Muaaz Iqbal’s studio AI catalog — Opus for deep reasoning, Sonnet
               for fast everyday assistant work, and the integrated Gemini path.
-              Owner-selected and consent-gated.
             </p>
           </div>
           <TextLink href="/ai/">View the catalog</TextLink>
         </div>
         <ModelShowcase />
       </section>
+
       <section className="section container">
         <div className="section-top">
           <div>
-            <Eyebrow>LATEST PROJECT · STUDIO CHAT</Eyebrow>
+            <Eyebrow>APP-LIKE EXPERIENCES</Eyebrow>
             <h2>
-              Chat that feels fast.
+              Fast interactive tools.
               <br />
-              <span>Built to feel like an app.</span>
+              <span>Built to feel like native apps.</span>
             </h2>
             <p className="section-caption">
-              An animated, app-like conversational experience for project
-              planning — the studio’s latest chat showcase. Everything runs
-              locally in your browser.
+              Try our browser-local conversational project planner and
+              privacy-first on-device face matching studio.
             </p>
           </div>
-          <TextLink href="/chat/">Open the showcase</TextLink>
+          <TextLink href="/chat/">Open Studio Chat</TextLink>
         </div>
         <div className="project-grid">
           <Reveal href="/chat/" className="project-card-pro" delay={1}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <span
-                className="service-icon icon-3"
-                style={{ width: 46, height: 46, borderRadius: 12 }}
-              >
+              <span className="service-icon">
                 <MessagesSquare size={22} />
               </span>
               <span className="deal-badge">Latest project</span>
@@ -427,20 +494,18 @@ export default function Home() {
               <ArrowUpRight size={13} />
             </span>
           </Reveal>
+
           <Reveal href="/face-search/" className="project-card-pro" delay={2}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <span
-                className="service-icon icon-4"
-                style={{ width: 46, height: 46, borderRadius: 12 }}
-              >
+              <span className="service-icon">
                 <Camera size={22} />
               </span>
-              <span className="deal-badge">Experience</span>
+              <span className="deal-badge">On-Device AI</span>
             </div>
             <h3>Face Search</h3>
             <p>
               A local, privacy-first face matching experience — capture and
-              match entirely on your device.
+              match entirely on your device without uploading frames.
             </p>
             <div className="best-for">
               <span>Camera</span>
@@ -455,8 +520,35 @@ export default function Home() {
               <ArrowUpRight size={13} />
             </span>
           </Reveal>
+
+          <Reveal href="/pricing/" className="project-card-pro" delay={3}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <span className="service-icon">
+                <Globe2 size={22} />
+              </span>
+              <span className="deal-badge">20+ Currencies</span>
+            </div>
+            <h3>Regional Pricing &amp; Quotes</h3>
+            <p>
+              Transparent PKR, USD, AED, SAR, GBP &amp; EUR launch pricing bands
+              with a genuine 10% first-project welcome offer.
+            </p>
+            <div className="best-for">
+              <span>PKR &amp; USD</span>
+              <span>10% New Client Offer</span>
+              <span>Written Scope</span>
+            </div>
+            <span
+              className="service-learn"
+              style={{ display: "inline-flex", marginTop: 16, gap: 6 }}
+            >
+              Explore regional pricing
+              <ArrowUpRight size={13} />
+            </span>
+          </Reveal>
         </div>
       </section>
+
       <section className="section container">
         <div className="section-top">
           <div>
@@ -464,17 +556,18 @@ export default function Home() {
             <h2>
               Offers worth knowing.
               <br />
-              <span>Properly animated, properly real.</span>
+              <span>Transparent and written down.</span>
             </h2>
             <p className="section-caption">
               Every offer below is genuine and confirmed in the written quote —
-              no fake discounts, no inflated sale prices.
+              no fake timers or inflated list prices.
             </p>
           </div>
           <TextLink href="/pricing/">See pricing</TextLink>
         </div>
         <DealCards />
       </section>
+
       <section className="section container">
         <div
           className="section-top"
@@ -491,10 +584,8 @@ export default function Home() {
         </div>
         <StatsStrip />
       </section>
+
       <CTA />
     </>
   );
-}
-function ArrowDownIcon() {
-  return <ArrowRight size={14} className="arrow-down" />;
 }

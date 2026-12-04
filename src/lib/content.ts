@@ -458,6 +458,79 @@ export const articles = [
       ],
     ],
   },
+  {
+    slug: "ai-technologies-modern-software-2026",
+    title:
+      "AI technologies in real software: agents, assistants, and practical boundaries.",
+    category: "AI technologies",
+    read: "6 min read",
+    summary:
+      "How TEKNORYN TECHNOLOGIES approaches modern AI software engineering — combining Gemini, Claude, structured workflows, and human review without hype.",
+    sections: [
+      [
+        "Why practical AI beats noisy demos",
+        "Modern AI technologies can summarize documents, classify enquiries, assist coding, draft Urdu and English responses, and guide visitors through complex choices. Yet an impressive demo is not a reliable product. Real business software requires clear input validation, spending caps, privacy rules, and a person accountable for final decisions.",
+      ],
+      [
+        "Architecture for safe AI applications",
+        "At TEKNORYN TECHNOLOGIES, AI integrations separate model inference from privileged actions. Browser assistants run behind App Check and explicit user consent, while server-side workflows validate schemas before anything touches Cloud Firestore or external APIs.",
+      ],
+      [
+        "Choosing the right model for the job",
+        "Deep reasoning models fit architecture planning and complex document analysis; fast low-latency models fit conversational chat, intake helpers, and everyday team tools. Matching model capability to the task keeps software fast and predictable.",
+      ],
+      [
+        "Human-in-the-loop by default",
+        "Quotes, scope commitments, database mutations, and client deliverables always stay under human review. AI accelerates the craft; human engineering judgment guarantees the outcome.",
+      ],
+    ],
+  },
+  {
+    slug: "android-and-nextjs-app-development-guide",
+    title:
+      "Fast Android apps, PWAs, and Next.js platforms built for real devices.",
+    category: "App development",
+    read: "5 min read",
+    summary:
+      "Choosing between an installable PWA, a Next.js web application, and a native Kotlin Android build — engineered for smooth 60fps performance on everyday phones.",
+    sections: [
+      [
+        "Design for the phone in your user's hand",
+        "Many users in Pakistan and emerging markets browse on mid-range or budget Android phones over variable mobile networks. Smooth scrolling, lightweight WebP visuals, bottom-bar thumb navigation, and instant static delivery make a bigger difference than heavy visual gimmicks.",
+      ],
+      [
+        "When an installable PWA is the smartest first release",
+        "A well-engineered Next.js Progressive Web App installs directly to the Android home screen, launches full-screen, caches core assets, and updates instantly without app-store delays — ideal for portals, catalogues, dashboards, and MVP launches.",
+      ],
+      [
+        "When native Android with Kotlin & Jetpack Compose wins",
+        "When a product relies on deep hardware integration, background services, or Google Play distribution, native Kotlin and Jetpack Compose provide first-class Android performance. Discovery helps pick the right path before writing code.",
+      ],
+    ],
+  },
+  {
+    slug: "muaaz-iqbal-founder-engineering-vision",
+    title:
+      "Engineering with accountability: Muaaz Iqbal on building TEKNORYN TECHNOLOGIES.",
+    category: "Founder & studio",
+    read: "5 min read",
+    summary:
+      "How founder Muaaz Iqbal brings lessons from Mizanora, Asaan Lang, live streaming pipelines, and full-stack Android & AI coding into TEKNORYN TECHNOLOGIES.",
+    sections: [
+      [
+        "From Kasur to global digital products",
+        "Founded by Muaaz Iqbal in Kasur, Punjab, Pakistan, TEKNORYN TECHNOLOGIES grew out of years of shipping real public systems end to end — from the 11,000+ product Mizanora platform and Noor AI assistant to Asaan Lang, SIRAVEX, and automated broadcast tooling.",
+      ],
+      [
+        "New coding workflows, timeless engineering discipline",
+        "Modern coding pairs TypeScript, Next.js 16, Firebase security rules, automated Playwright accessibility suites, and Vercel serverless functions with AI-assisted iteration. Every release is typechecked, linted, security-tested, and verified before deployment.",
+      ],
+      [
+        "Why ownership and clean handover matter",
+        "Every client engagement is structured around transparent written scope, clean repository architecture, documented configuration, and direct founder accountability from first brief to final handover.",
+      ],
+    ],
+  },
 ];
 export const policies = [
   {

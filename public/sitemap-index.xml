@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://teknoryn.web.app/sitemap.xml</loc>
+    <lastmod>2026-12-04</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://teknoryn.web.app/sitemaps/pages.xml</loc>
+    <lastmod>2026-12-04</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://teknoryn.web.app/sitemaps/founder.xml</loc>
+    <lastmod>2026-12-04</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://teknoryn.web.app/sitemaps/services.xml</loc>
+    <lastmod>2026-12-04</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://teknoryn.web.app/sitemaps/insights.xml</loc>
+    <lastmod>2026-12-04</lastmod>
+  </sitemap>
+</sitemapindex>

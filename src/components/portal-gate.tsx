@@ -7,6 +7,7 @@ import {
   Info,
 } from "lucide-react";
 import { ButtonLink } from "./ui";
+
 export function PortalGate({ admin = false }: { admin?: boolean }) {
   return (
     <div className="container page-content">
@@ -46,7 +47,7 @@ export function PortalGate({ admin = false }: { admin?: boolean }) {
               : "There is no active login form to submit credentials to. Please do not send passwords or private attachments through the project brief."}
           </p>
         </div>
-        <ButtonLink href={admin ? "/" : "/start-project"}>
+        <ButtonLink href={admin ? "/" : "/start-project/"}>
           {admin ? "Back to website" : "Prepare a project brief"}
         </ButtonLink>
       </div>

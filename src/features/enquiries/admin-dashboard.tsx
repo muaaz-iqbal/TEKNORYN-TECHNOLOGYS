@@ -24,10 +24,14 @@ import {
   RefreshCw,
   Info,
   BarChart3,
+  Download,
+  Server,
+  KeyRound,
 } from "lucide-react";
 import { useAccount } from "@/features/account/auth-provider";
 import { CheckItem } from "@/components/ui";
 import { enquiryError } from "@/lib/enquiries";
+import { canonicalOrigin } from "@/lib/site";
 import { enquiryDatabase, displayDate } from "./data";
 import {
   countries,
@@ -56,30 +60,25 @@ import {
   AnalyticsPanel,
   VariablesPanel,
   SearchConsolePanel,
+  HybridCloudPanel,
+  SessionClaimsPanel,
 } from "@/features/admin/admin-panels";
 
 type Entry = { id: string; data: DocumentData };
 
 const tabLabels = [
-  ["overview", "Overview", LayoutDashboard],
-  ["analytics", "Analytics", BarChart3],
-  ["quote", "Quote helper", Calculator],
-  ["ai", "AI agent", Sparkles],
-  ["variables", "Variables", Settings2],
-  ["search", "Search console", Search],
-  ["site", "Site status", Globe2],
+  ["overview", "Executive Overview", LayoutDashboard],
+  ["analytics", "Live Analytics", BarChart3],
+  ["quote", "Quote & Proposal Builder", Calculator],
+  ["search", "GSC & Sitemaps", Search],
+  ["cloud", "Vercel + Firebase", Server],
+  ["session", "Session & Claims", KeyRound],
+  ["ai", "AI Agent Vault", Sparkles],
+  ["variables", "Site Variables", Settings2],
+  ["site", "Build Config", Globe2],
 ] as const;
 
 type TabKey = (typeof tabLabels)[number][0];
-
-const selectStyle = {
-  padding: "9px 12px",
-  borderRadius: 10,
-  background: "#0a1830",
-  color: "#e8f2ff",
-  border: "1px solid rgba(120,180,255,.35)",
-  fontSize: 14,
-} as const;
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -100,34 +99,53 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/**
- * Admin-only toolkit mounted above the enquiry inbox. It reuses the same
- * Firestore admin query the inbox already performs (latest 25, strict boolean
- * claim) — no new collections, rules or privileged backends are introduced.
- */
+function downloadTextFile(filename: string, content: string, mime: string) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export function AdminToolkit() {
   const [tab, setTab] = useState<TabKey>("overview");
+
   return (
     <section
       className="panel admin-toolkit"
       aria-labelledby="admin-toolkit-title"
     >
-      <div className="admin-toolkit-heading">
+      <div className="admin-header-bar">
         <div>
           <span className="eyebrow">
             <ShieldCheck size={14} />
-            ADMIN CONTROL PANEL
+            EXECUTIVE ADMIN CONTROL CENTER
           </span>
-          <h2 id="admin-toolkit-title">Everything in one place.</h2>
-          <p>
-            Live enquiry overview, region-aware quote helper and build-time site
-            status — all read-only views over the same protected data.
+          <h2 id="admin-toolkit-title">
+            Studio Operations &amp; Cloud Command.
+          </h2>
+          <p style={{ marginBottom: 0 }}>
+            Real-time CRM pipeline, regional proposal builder, Mizanora-grade
+            Search Console sitemaps, Vercel + Firebase hybrid status, and AI
+            runtime controls.
           </p>
         </div>
+        <div className="admin-badge-cluster">
+          <span className="admin-pill">
+            <ShieldCheck size={13} /> Verified Admin Claim
+          </span>
+          <span className="admin-pill">
+            <Globe2 size={13} /> teknoryn.web.app
+          </span>
+        </div>
       </div>
+
       <div className="filter-tabs" aria-label="Admin panel sections">
         {tabLabels.map(([key, label, Icon]) => (
           <button
+            type="button"
             key={key}
             aria-pressed={tab === key}
             className={tab === key ? "active" : ""}
@@ -138,12 +156,15 @@ export function AdminToolkit() {
           </button>
         ))}
       </div>
+
       {tab === "overview" && <AdminOverview />}
       {tab === "analytics" && <AnalyticsPanel />}
       {tab === "quote" && <QuoteHelper />}
+      {tab === "search" && <SearchConsolePanel />}
+      {tab === "cloud" && <HybridCloudPanel />}
+      {tab === "session" && <SessionClaimsPanel />}
       {tab === "ai" && <AiAgentSettings />}
       {tab === "variables" && <VariablesPanel />}
-      {tab === "search" && <SearchConsolePanel />}
       {tab === "site" && <SiteStatus />}
     </section>
   );
@@ -216,6 +237,43 @@ function AdminOverview() {
 
   const newest = entries[0]?.data.createdAt;
 
+  function exportCsv() {
+    const header = [
+      "id",
+      "status",
+      "ownerEmail",
+      "clientName",
+      "type",
+      "budget",
+    ];
+    const rows = entries.map((e) => [
+      e.id,
+      String(e.data.status || ""),
+      String(e.data.ownerEmail || ""),
+      String(e.data.brief?.name || ""),
+      String(e.data.brief?.type || ""),
+      String(e.data.brief?.budget || ""),
+    ]);
+    const csv = [header, ...rows]
+      .map((r) => r.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(","))
+      .join("\n");
+    downloadTextFile("teknoryn-enquiries-export.csv", csv, "text/csv");
+  }
+
+  function exportJson() {
+    const payload = entries.map((e) => ({
+      id: e.id,
+      status: e.data.status,
+      ownerEmail: e.data.ownerEmail,
+      brief: e.data.brief,
+    }));
+    downloadTextFile(
+      "teknoryn-enquiries-export.json",
+      JSON.stringify(payload, null, 2),
+      "application/json",
+    );
+  }
+
   return (
     <div className="admin-overview">
       {loading && <p role="status">Loading the latest enquiry overview…</p>}
@@ -223,10 +281,11 @@ function AdminOverview() {
         <div className="notice notice-warning" role="alert">
           <Info size={18} />
           <p>
-            {error} The overview needs the deployed admin enquiry rules; without
-            them nothing is displayed and no data is invented.
+            {error} The overview requires deployed Firestore admin rules;
+            without them nothing is fabricated or simulated.
           </p>
           <button
+            type="button"
             className="text-button"
             onClick={() => {
               setError("");
@@ -234,8 +293,7 @@ function AdminOverview() {
               setReload((n) => n + 1);
             }}
           >
-            <RefreshCw size={14} />
-            Retry
+            <RefreshCw size={14} /> Retry
           </button>
         </div>
       )}
@@ -244,30 +302,50 @@ function AdminOverview() {
           <div className="stat-grid">
             <div className="stat-card">
               <strong>{entries.length}</strong>
-              <span>On this page (latest 25)</span>
+              <span>Loaded (latest 25)</span>
             </div>
             <div className="stat-card stat-new">
               <strong>{counts.new}</strong>
-              <span>New enquiries</span>
+              <span>New / Needs Triage</span>
             </div>
             <div className="stat-card">
               <strong>{counts.in_review}</strong>
-              <span>In review</span>
+              <span>In Active Review</span>
             </div>
             <div className="stat-card">
               <strong>{counts.closed}</strong>
-              <span>Closed</span>
+              <span>Completed / Closed</span>
             </div>
             <div className="stat-card">
-              <strong>{newest ? displayDate(newest) : "—"}</strong>
-              <span>Newest enquiry</span>
+              <strong style={{ fontSize: 16 }}>
+                {newest ? displayDate(newest) : "—"}
+              </strong>
+              <span>Latest Submission</span>
             </div>
           </div>
+
+          <div className="admin-ai-actions">
+            <button
+              type="button"
+              className="button button-secondary button-small"
+              disabled={entries.length === 0}
+              onClick={exportCsv}
+            >
+              <Download size={14} /> Export CSV
+            </button>
+            <button
+              type="button"
+              className="button button-secondary button-small"
+              disabled={entries.length === 0}
+              onClick={exportJson}
+            >
+              <Download size={14} /> Export JSON
+            </button>
+          </div>
+
           <p className="auth-small">
-            Counts come live from the same Firestore admin query the inbox uses
-            (latest 25, server-verified admin claim). Use inbox pagination for
-            older pages. No analytics, IP records or unrelated collections are
-            read — those remain denied by the deployed rules.
+            All figures stream live from Firestore with server-verified boolean{" "}
+            <code>admin</code> claims. Zero sample records are ever injected.
           </p>
         </>
       )}
@@ -278,31 +356,43 @@ function AdminOverview() {
 function QuoteHelper() {
   const [code, setCode] = useState("PK");
   const [serviceId, setServiceId] = useState(priceServices[0].id);
+  const [includeDiscount, setIncludeDiscount] = useState(true);
   const [copied, setCopied] = useState(false);
 
   const country: Country = countryByCode(code) || international;
   const service =
     priceServices.find((s) => s.id === serviceId) || priceServices[0];
   const { base, final } = priceFor(service, country);
+  const activePrice = includeDiscount ? final : base;
 
-  const quoteLine = `${service.label}${service.recurring ? " (monthly)" : ""} — ${formatMoney(final, country)} for ${country.flag} ${country.name} (${discountPercent}% first-project discount included; normal rate ${formatMoney(base, country)}). Launch starting point — the final written quote fixes scope, currency and terms.`;
+  const proposalText = [
+    `TEKNORYN TECHNOLOGIES — Regional Scope Estimate`,
+    `Service: ${service.label}${service.recurring ? " (monthly)" : ""}`,
+    `Region: ${country.flag} ${country.name} (${country.currency})`,
+    `Starting Investment: ${formatMoney(activePrice, country)}${
+      includeDiscount
+        ? ` (includes ${discountPercent}% first-project welcome offer; standard rate ${formatMoney(base, country)})`
+        : ""
+    }`,
+    `Next Step: Written milestone scope & timeline confirmation at https://teknoryn.web.app/start-project/`,
+  ].join("\n");
 
   return (
     <div className="admin-quote">
       <p>
-        Prepare an honest regional quote in seconds. Prices come from the same
-        published table as the public pricing page — no invented discounts.
+        Generate a clean, ready-to-send regional proposal block for WhatsApp or
+        email using TEKNORYN’s published pricing table.
       </p>
       <div className="admin-quote-controls">
         <label>
-          Client region
+          Client region &amp; currency
           <select
+            className="admin-select"
             value={code}
             onChange={(e) => {
               setCode(e.target.value);
               setCopied(false);
             }}
-            style={selectStyle}
           >
             {countries.map((c) => (
               <option key={c.code} value={c.code}>
@@ -313,14 +403,14 @@ function QuoteHelper() {
           </select>
         </label>
         <label>
-          Service
+          Service package
           <select
+            className="admin-select"
             value={serviceId}
             onChange={(e) => {
               setServiceId(e.target.value);
               setCopied(false);
             }}
-            style={{ ...selectStyle, maxWidth: 340 }}
           >
             {priceServices.map((s) => (
               <option key={s.id} value={s.id}>
@@ -330,14 +420,26 @@ function QuoteHelper() {
             ))}
           </select>
         </label>
+        <label className="checkbox-field" style={{ marginTop: 28 }}>
+          <input
+            type="checkbox"
+            checked={includeDiscount}
+            onChange={(e) => {
+              setIncludeDiscount(e.target.checked);
+              setCopied(false);
+            }}
+          />
+          <span>Apply {discountPercent}% new-client offer</span>
+        </label>
       </div>
+
       <div className="quote-result" aria-live="polite">
         <div>
-          <strong style={{ fontSize: 22 }}>
-            {formatMoney(final, country)}
+          <strong style={{ fontSize: 24 }}>
+            {formatMoney(activePrice, country)}
           </strong>
-          {base !== final && (
-            <s style={{ marginLeft: 10, opacity: 0.6 }}>
+          {includeDiscount && base !== final && (
+            <s style={{ marginLeft: 10, opacity: 0.7 }}>
               {formatMoney(base, country)}
             </s>
           )}
@@ -345,14 +447,14 @@ function QuoteHelper() {
             className="auth-small"
             style={{ display: "block", marginTop: 6 }}
           >
-            {country.flag} {country.name} · {country.languages} ·{" "}
-            {discountPercent}% first-project discount included
+            {country.flag} {country.name} · {country.languages}
           </span>
         </div>
         <button
+          type="button"
           className="button button-small"
           onClick={async () => {
-            const ok = await copyText(quoteLine);
+            const ok = await copyText(proposalText);
             if (ok) {
               setCopied(true);
               window.setTimeout(() => setCopied(false), 2500);
@@ -361,20 +463,15 @@ function QuoteHelper() {
         >
           {copied ? (
             <>
-              <Check size={14} /> Copied
+              <Check size={14} /> Proposal copied
             </>
           ) : (
             <>
-              <Copy size={14} /> Copy quote line
+              <Copy size={14} /> Copy proposal block
             </>
           )}
         </button>
       </div>
-      <p className="auth-small">
-        Currency amounts are approximations at December 2026 reference rates for
-        planning; the agreed quote currency governs. Renewals (domain, hosting,
-        maintenance) must be disclosed before any renewal.
-      </p>
     </div>
   );
 }
@@ -461,7 +558,7 @@ function AiAgentSettings() {
       const updated = await readAiSettings(db2);
       setAiRuntimeSettings(updated);
       setSaved(updated);
-    }, "Firebase confirmed the AI configuration. Public AI Help honours it for verified users.");
+    }, "Firebase confirmed the AI configuration.");
   }
 
   async function saveKey() {
@@ -470,7 +567,7 @@ function AiAgentSettings() {
       await saveAiSecretKey(db, uid, keyInput);
       setSecret(await readAiSecretStatus(db));
       setKeyInput("");
-    }, "Firebase confirmed the key was stored in the admin-only secret document.");
+    }, "Firebase confirmed the key was stored in settings/aiSecret.");
   }
 
   async function deleteKey() {
@@ -499,7 +596,7 @@ function AiAgentSettings() {
       setTestResult(
         e instanceof Error && e.message
           ? e.message
-          : "The provider did not return an answer. Check App Check, quotas and the model name.",
+          : "Provider did not return an answer. Check App Check & quotas.",
       );
     } finally {
       setTesting(false);
@@ -509,21 +606,17 @@ function AiAgentSettings() {
   return (
     <div className="admin-ai">
       <p>
-        Turn live AI on or off, choose the model, and store an optional direct
-        provider key — without redeploying. Two things live in different places
-        by design:
+        Control live AI availability, model selection, and admin-only vault keys
+        without redeploying.
       </p>
       <ul className="check-list">
         <CheckItem>
-          <strong>Public AI Help (Firebase AI Logic):</strong> the serving
-          Gemini key belongs in Firebase Console → AI Logic, kept server-side
-          behind App Check. This panel only flips the switch and the model.
+          <strong>Public AI Help (Firebase AI Logic):</strong> Serving key stays
+          server-side behind Firebase App Check.
         </CheckItem>
         <CheckItem>
-          <strong>Direct key (admin-only vault):</strong> stored in
-          settings/aiSecret, readable only by verified admins, never displayed
-          back. It cannot power public inference in this static build; it is for
-          a future trusted backend whose server-side reads bypass client rules.
+          <strong>Admin Secret Vault (settings/aiSecret):</strong> Readable only
+          by verified admins and never echoed back to browsers.
         </CheckItem>
       </ul>
       {loadError && (
@@ -536,15 +629,14 @@ function AiAgentSettings() {
         <label>
           Provider
           <select
+            className="admin-select"
             value={provider}
             onChange={(e) => {
               const next = e.target.value as AiRuntimeSettings["provider"];
               setProvider(next);
-              // Jump to the first model of the newly selected provider.
               const first = aiModelCatalog[next].models[0];
               if (first) setModel(first);
             }}
-            style={selectStyle}
             disabled={busy}
           >
             {aiProviders.map((value) => (
@@ -557,10 +649,10 @@ function AiAgentSettings() {
         <label>
           Model
           <select
+            className="admin-select"
             value={model}
             onChange={(e) => setModel(e.target.value)}
             disabled={busy}
-            style={{ ...selectStyle, maxWidth: 320 }}
           >
             {aiModelCatalog[provider].models.map((m) => (
               <option key={m} value={m}>
@@ -569,7 +661,7 @@ function AiAgentSettings() {
             ))}
           </select>
         </label>
-        <label className="checkbox-row" style={{ marginTop: 24 }}>
+        <label className="checkbox-field" style={{ marginTop: 28 }}>
           <input
             type="checkbox"
             checked={enabled}
@@ -581,6 +673,7 @@ function AiAgentSettings() {
       </div>
       <div className="admin-ai-actions">
         <button
+          type="button"
           className="button button-small"
           disabled={busy}
           onClick={() => void saveConfig()}
@@ -588,21 +681,22 @@ function AiAgentSettings() {
           Save AI configuration
         </button>
         <button
+          type="button"
           className="button button-secondary button-small"
           disabled={busy || testing || !enabled || provider !== "firebase-ai"}
           onClick={() => void testInference()}
         >
-          {testing ? "Asking the provider…" : "Test live inference"}
+          {testing ? "Testing…" : "Test live inference"}
         </button>
       </div>
       <p className="auth-small">
-        Stored configuration:{" "}
+        Stored:{" "}
         {saved
           ? `${saved.provider} · ${saved.enabled ? "enabled" : "disabled"} · ${saved.model} · updated ${displayDate(saved.updatedAt)}`
-          : "no runtime configuration saved yet — the build-time environment applies"}
+          : "build-time defaults active"}
         {secret?.configured
-          ? ` · direct key stored (${secret.masked})`
-          : " · no direct key stored"}
+          ? ` · vault key (${secret.masked})`
+          : " · vault empty"}
       </p>
       {testResult && (
         <div className="notice" role="status">
@@ -610,19 +704,20 @@ function AiAgentSettings() {
           <p>{testResult}</p>
         </div>
       )}
-      <h3>Direct provider key (optional)</h3>
+      <h3 style={{ marginTop: 18 }}>Direct provider key vault (optional)</h3>
       <div className="admin-ai-key">
         <input
           type="password"
           value={keyInput}
           onChange={(e) => setKeyInput(e.target.value)}
           maxLength={300}
-          placeholder="AIza… — write-only; existing keys are never shown"
+          placeholder="Write-only key vault — never displayed back"
           disabled={busy}
           autoComplete="off"
           aria-label="Direct provider API key"
         />
         <button
+          type="button"
           className="button button-secondary button-small"
           disabled={busy || !keyInput.trim()}
           onClick={() => void saveKey()}
@@ -630,19 +725,14 @@ function AiAgentSettings() {
           Store key
         </button>
         <button
+          type="button"
           className="button button-secondary button-small"
           disabled={busy || !secret?.configured}
           onClick={() => void deleteKey()}
         >
-          Remove stored key
+          Remove key
         </button>
       </div>
-      <p className="auth-small">
-        Keys are validated for shape only and never logged or echoed. If this
-        key was ever exposed elsewhere, rotate it in Google AI Studio. Storing a
-        key here does not route public traffic through it — public inference
-        requires the Firebase AI Logic provider.
-      </p>
       {notice && (
         <div className="notice" role="status">
           <p>{notice}</p>
@@ -658,44 +748,33 @@ function AiAgentSettings() {
 }
 
 function SiteStatus() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   const aiEnabled = process.env.NEXT_PUBLIC_FIREBASE_AI_ENABLED === "true";
-  const gsc = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
   const businessEmail =
-    process.env.NEXT_PUBLIC_BUSINESS_EMAIL ||
-    "mezanora.market@gmail.com (default)";
+    process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "mezanora.market@gmail.com";
+
   const rows: [string, string, typeof Mail][] = [
-    ["Business email (public contact)", businessEmail, Mail],
-    ["WhatsApp channel", "+92 306 2015326 (wa.me link)", MessageSquare],
+    ["Canonical Production Origin", `${canonicalOrigin}/`, Globe2],
+    ["Public Contact Email", businessEmail, Mail],
+    ["WhatsApp Direct Line", "+92 306 2015326", MessageSquare],
     [
-      "Production origin",
-      siteUrl
-        ? `${siteUrl} — approved origin, indexable`
-        : "Not set — preview mode: noindex, blocked robots, empty sitemap",
-      Globe2,
-    ],
-    [
-      "AI Help live inference",
+      "Build-Time AI Flag",
       aiEnabled
-        ? "Enabled at build time — verify App Check, quotas and consent gate before relying on it"
-        : "OFF by default — written planning guides only; owner must enable with provider review",
+        ? "Enabled at build time"
+        : "OFF by default (controllable via AI Agent Vault tab)",
       Sparkles,
     ],
     [
-      "Google Search Console",
-      gsc
-        ? "Verification tag embedded at build time"
-        : "Not set — set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION and rebuild, then verify in Search Console",
+      "Sitemap & SEO Architecture",
+      "Mizanora-style XML Index + Founder Image Sitemap + RSS 2.0 + llms.txt",
       Search,
     ],
   ];
+
   return (
     <div className="admin-site-status">
       <p>
-        Build-time public configuration of this deployment. These values are
-        compiled into the static export — update `.env.local` or the deploy
-        workflow variables and redeploy to change them. No secrets are shown or
-        stored here.
+        Compiled public environment &amp; architecture summary. No private
+        credentials are embedded in browser code.
       </p>
       <dl className="settings-list">
         {rows.map(([label, value, Icon]) => (
@@ -711,9 +790,9 @@ function SiteStatus() {
       <div className="notice" style={{ marginBottom: 0 }}>
         <Inbox size={18} />
         <p>
-          Owner workflows (admin claim grant/revoke, enquiry rules deployment)
-          run through the protected GitHub Actions guides in docs/OWNER-UID.md
-          and docs/ENQUIRIES-LAUNCH.md — never through this browser panel.
+          Admin claim grants and Firestore rule releases run exclusively through
+          out-of-band owner scripts (<code>scripts/admin-claims.mjs</code>) and
+          GitHub Actions.
         </p>
       </div>
     </div>

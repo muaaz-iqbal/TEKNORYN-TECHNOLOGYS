@@ -22,6 +22,7 @@ import {
   Info,
   UserRound,
   Check,
+  Sparkles,
 } from "lucide-react";
 import { AuthProvider, useAccount } from "./auth-provider";
 import { authErrorCode, authErrorMessage } from "@/lib/firebase/auth-policy";
@@ -29,7 +30,10 @@ import { ButtonLink } from "@/components/ui";
 import { EnquiryWorkspace } from "@/features/enquiries/workspace";
 import { AdminToolkit } from "@/features/enquiries/admin-dashboard";
 import { PortalGate } from "@/components/portal-gate";
+import { ThemeSwitcherBar } from "@/features/experience/theme-provider";
+
 type Mode = "signin" | "signup" | "reset";
+
 export function AccountApp({ admin = false }: { admin?: boolean }) {
   return (
     <AuthProvider>
@@ -37,6 +41,7 @@ export function AccountApp({ admin = false }: { admin?: boolean }) {
     </AuthProvider>
   );
 }
+
 function AccountWorkspace({ admin }: { admin: boolean }) {
   const account = useAccount();
   const [mode, setMode] = useState<Mode>("signin");
@@ -49,7 +54,9 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
   const [emailAfter, setEmailAfter] = useState(0);
   const [clock, setClock] = useState(0);
   const [savingName, setSavingName] = useState("");
+
   const emailCooling = clock < emailAfter;
+
   useEffect(() => {
     if (!emailAfter) return;
     const timer = window.setTimeout(
@@ -58,6 +65,7 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
     );
     return () => window.clearTimeout(timer);
   }, [emailAfter]);
+
   async function perform(action: () => Promise<void>) {
     if (pending) return;
     setPending(true);
@@ -72,12 +80,14 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
       setPassword("");
     }
   }
+
   function switchMode(next: Mode) {
     setMode(next);
     setError("");
     setNotice("");
     setPassword("");
   }
+
   async function submit(e: FormEvent) {
     e.preventDefault();
     await perform(async () => {
@@ -131,10 +141,15 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
         );
       }
       setNotice(
-        `Welcome to TEKNORYN. Your Firebase account was created. ${warnings.length ? warnings.join(" ") : "Firebase accepted a verification-email request. Check your inbox and spam folder."} This is an in-app welcome; no separate welcome email was sent.`,
+        `Welcome to TEKNORYN. Your Firebase account was created. ${
+          warnings.length
+            ? warnings.join(" ")
+            : "Firebase accepted a verification-email request. Check your inbox and spam folder."
+        } This is an in-app welcome; no separate welcome email was sent.`,
       );
     });
   }
+
   async function verifyEmail() {
     await perform(async () => {
       if (!account.user) throw new Error("Sign in first.");
@@ -148,18 +163,19 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
       const now = Date.now();
       setEmailAfter(now + 60000);
       setClock(now);
-
       setNotice(
         "Firebase accepted the verification-email request. Check your inbox and spam folder; delivery is not guaranteed.",
       );
     });
   }
+
   if (account.status === "unconfigured") return <PortalGate admin={admin} />;
-  if (account.status === "loading")
+
+  if (account.status === "loading") {
     return (
       <section className="container page-content">
         <div className="panel account-loading" role="status">
-          <Image src="/brand/t-icon.webp" width={52} height={48} alt="" />
+          <Image src="/brand/t-mark.webp" width={54} height={49} alt="" />
           <h1>Checking your account…</h1>
           <p>
             No private records are displayed while authentication is loading.
@@ -167,7 +183,9 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
         </div>
       </section>
     );
-  if (account.status === "error")
+  }
+
+  if (account.status === "error") {
     return (
       <section className="container page-content">
         <div className="panel gate-panel">
@@ -175,13 +193,19 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
           <p role="alert" style={{ marginTop: 20 }}>
             {account.error}
           </p>
-          <button className="button" onClick={() => window.location.reload()}>
+          <button
+            type="button"
+            className="button"
+            onClick={() => window.location.reload()}
+          >
             Retry initialization
             <RefreshCw size={15} />
           </button>
         </div>
       </section>
     );
+  }
+
   const feedback = (
     <>
       {error && (
@@ -198,25 +222,30 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
       )}
     </>
   );
-  if (!account.user)
+
+  if (!account.user) {
     return (
       <section className="container page-content">
         <div className="auth-shell">
           <aside className="auth-story">
             <div className="eyebrow">
-              <span />
-              YOUR NEXT CHAPTER
+              <span aria-hidden="true" />
+              {admin ? "EXECUTIVE ADMIN GATE" : "CLIENT SESSION PORTAL"}
             </div>
             <h1>
               {admin
                 ? "A secure space for the people behind the work."
                 : "Good work starts with a connection."}
             </h1>
-            <p>One account. A clearer way to work together.</p>
+            <p>
+              {admin
+                ? "Sign in with an owner-verified Firebase account carrying a server-issued boolean admin claim."
+                : "One secure session for your project briefs, direct studio replies, and workspace preferences."}
+            </p>
             <div className="auth-benefits">
               <span>
                 <ShieldCheck size={19} />
-                Firebase-secured account access
+                Firebase-secured session authentication
               </span>
               <span>
                 <LockKeyhole size={19} />
@@ -224,23 +253,23 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
               </span>
               <span>
                 <UserRound size={19} />
-                Human-led. Privacy-minded.
+                Human-led responses by TEKNORYN
               </span>
             </div>
             <div className="notice">
               <Info size={18} />
               <p>
                 Sign in to submit enquiries and follow up in private text
-                conversations. Verify your email before sending. File uploads,
-                payments and automated welcome/notification emails are not
-                included. Service availability depends on the owner’s secure
-                Firebase deployment.
+                conversations. Verify your email before sending. File uploads
+                and automated notification emails are intentionally omitted for
+                privacy.
               </p>
             </div>
           </aside>
+
           <div className="panel auth-panel">
             <div className="auth-heading-icon">
-              <LockKeyhole size={23} />
+              <LockKeyhole size={22} />
             </div>
             <h2>
               {mode === "signup"
@@ -253,12 +282,13 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
             </h2>
             <p>
               {mode === "signup"
-                ? "Create your TEKNORYN account."
-                : "Use your account to continue securely."}
+                ? "Create your TEKNORYN session account."
+                : "Use your verified account to continue securely."}
             </p>
             {feedback}
             <div className="filter-tabs auth-tabs" aria-label="Account action">
               <button
+                type="button"
                 aria-pressed={mode === "signin"}
                 className={mode === "signin" ? "active" : ""}
                 onClick={() => switchMode("signin")}
@@ -267,6 +297,7 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
                 Sign in
               </button>
               <button
+                type="button"
                 aria-pressed={mode === "signup"}
                 className={mode === "signup" ? "active" : ""}
                 onClick={() => switchMode("signup")}
@@ -275,6 +306,7 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
                 Create account
               </button>
               <button
+                type="button"
                 aria-pressed={mode === "reset"}
                 className={mode === "reset" ? "active" : ""}
                 onClick={() => switchMode("reset")}
@@ -283,6 +315,7 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
                 Reset password
               </button>
             </div>
+
             <form onSubmit={submit}>
               {mode === "signup" && (
                 <div className="field">
@@ -330,8 +363,7 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
                   />
                   {mode === "signup" && (
                     <small>
-                      Use at least 12 characters and a unique password. Firebase
-                      may enforce additional project requirements.
+                      Use at least 12 characters and a unique password.
                     </small>
                   )}
                 </div>
@@ -346,11 +378,10 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
                   />
                   <label htmlFor="account-privacy">
                     I have read the{" "}
-                    <Link href="/policies/privacy" className="text-link">
+                    <Link href="/policies/privacy/" className="text-link">
                       privacy draft
                     </Link>{" "}
-                    and understand that project services are still being
-                    configured. Do not share confidential material yet.
+                    and understand not to share confidential credentials here.
                   </label>
                 </div>
               )}
@@ -369,10 +400,12 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
                 <ArrowRight size={16} />
               </button>
             </form>
+
             {mode !== "reset" && (
               <>
                 <div className="auth-divider">or use your Google account</div>
                 <button
+                  type="button"
                   className="button button-secondary auth-submit"
                   disabled={pending}
                   onClick={() =>
@@ -396,20 +429,23 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
             )}
             <p className="auth-small">
               No passwords are logged or persisted by TEKNORYN code.
-              Authentication is handled by Firebase. Analytics is not enabled.
+              Authentication is handled directly by Firebase.
             </p>
           </div>
         </div>
       </section>
     );
+  }
+
   const user = account.user;
+
   return (
     <section className="container page-content">
       <div className="account-top">
         <div>
           <div className="eyebrow">
-            <span />
-            {admin ? "ADMIN ACCESS CHECK" : "YOUR ACCOUNT"}
+            <span aria-hidden="true" />
+            {admin ? "ADMIN ACCESS CHECK" : "ACTIVE SESSION"}
           </div>
           <h1>
             {admin
@@ -421,10 +457,11 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
           <p>
             {admin
               ? "Privileges come from a trusted Firebase custom claim, never an editable profile."
-              : "A small first step toward a better way to work together."}
+              : "Manage your project briefs, studio messages, and workspace appearance."}
           </p>
         </div>
         <button
+          type="button"
           className="button button-secondary"
           disabled={pending}
           onClick={() =>
@@ -445,7 +482,9 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
           Sign out
         </button>
       </div>
+
       {feedback}
+
       {!account.verified && (
         <div className="verification-panel">
           <Mail size={23} />
@@ -457,6 +496,7 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
             </p>
             <div className="review-actions">
               <button
+                type="button"
                 className="button button-small"
                 disabled={pending || emailCooling}
                 onClick={verifyEmail}
@@ -464,6 +504,7 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
                 Request verification email
               </button>
               <button
+                type="button"
                 className="button button-secondary button-small"
                 disabled={pending}
                 onClick={() =>
@@ -488,6 +529,7 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
           </div>
         </div>
       )}
+
       {admin && (
         <div className={`notice ${!account.isAdmin ? "notice-warning" : ""}`}>
           <ShieldCheck size={20} />
@@ -498,12 +540,13 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
           </p>
         </div>
       )}
+
       <div className="account-layout">
         <aside className="panel">
           <div className="account-avatar" aria-hidden="true">
             {(user.displayName || user.email || "T").slice(0, 1).toUpperCase()}
           </div>
-          <h2 style={{ fontSize: 23, marginTop: 18 }}>Your identity</h2>
+          <h2 style={{ fontSize: 22, marginTop: 16 }}>Your identity</h2>
           <dl className="account-details">
             <div>
               <dt>Email</dt>
@@ -529,7 +572,9 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
             passwords, or service-account keys.
           </p>
           <button
+            type="button"
             className="text-button"
+            style={{ marginTop: 14, display: "inline-flex", gap: 6 }}
             disabled={pending}
             onClick={() =>
               perform(async () => {
@@ -543,29 +588,43 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
             <RefreshCw size={12} />
           </button>
         </aside>
+
         <div>
           <div className="welcome-card">
             <div>
               <div className="eyebrow">
-                <span />A HUMAN WELCOME
+                <span aria-hidden="true" />A HUMAN WELCOME
               </div>
               <h2>Good to have you here.</h2>
               <p>
-                You bring the idea. We bring a thoughtful approach. Start by
-                organizing the problem you want to solve.
+                You bring the idea. We bring a thoughtful engineering approach.
+                Start by organizing the problem you want to solve.
               </p>
-              <ButtonLink href="/start-project">
+              <ButtonLink href="/start-project/">
                 Prepare your project brief
               </ButtonLink>
             </div>
-            <Image src="/brand/t-icon.webp" width={105} height={97} alt="" />
+            <Image src="/brand/t-mark.webp" width={88} height={80} alt="" />
           </div>
+
           {account.verified && (!admin || account.isAdmin) && (
             <>
               {admin && <AdminToolkit />}
               <EnquiryWorkspace key={`${user.uid}:${admin}`} admin={admin} />
             </>
           )}
+
+          <div className="panel account-settings">
+            <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <Sparkles size={19} /> Workspace Theme
+            </h2>
+            <p>
+              Choose your preferred color theme across TEKNORYN web and Android
+              PWA sessions.
+            </p>
+            <ThemeSwitcherBar />
+          </div>
+
           <form
             className="panel account-settings"
             onSubmit={(e) => {
@@ -595,7 +654,11 @@ function AccountWorkspace({ admin }: { admin: boolean }) {
                 disabled={pending}
               />
             </div>
-            <button className="button button-small" disabled={pending}>
+            <button
+              type="submit"
+              className="button button-small"
+              disabled={pending}
+            >
               Save display name
             </button>
           </form>

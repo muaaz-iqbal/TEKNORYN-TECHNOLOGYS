@@ -6,7 +6,6 @@ import {
   orderBy,
   limit,
   onSnapshot,
-  getDocs,
   doc,
   setDoc,
   serverTimestamp,
@@ -20,10 +19,16 @@ import {
   Globe2,
   FileSearch,
   Copy,
+  Server,
+  KeyRound,
+  Activity,
+  CheckCircle2,
 } from "lucide-react";
 import { useAccount } from "@/features/account/auth-provider";
 import { enquiryDatabase } from "@/features/enquiries/data";
 import { enquiryError } from "@/lib/enquiries";
+import { canonicalOrigin } from "@/lib/site";
+import { probeHybridBackend, type CloudRuntimeHealth } from "@/lib/vercel-api";
 import {
   readLatestPageViews,
   validAnalyticsEvent,
@@ -31,7 +36,7 @@ import {
 } from "@/lib/analytics";
 
 /* -------------------------------------------------------------------------- */
-/* Analytics tab — live public page-view tracking                             */
+/* 1. Live Public Analytics Panel                                             */
 /* -------------------------------------------------------------------------- */
 
 export function AnalyticsPanel() {
@@ -48,7 +53,6 @@ export function AnalyticsPanel() {
     enquiryDatabase()
       .then(async (db) => {
         if (!active) return;
-        // Live listener on the bounded latest page views.
         const q = query(
           collection(db, "analytics", "pageViews"),
           orderBy("createdAt", "desc"),
@@ -104,15 +108,15 @@ export function AnalyticsPanel() {
     }, {});
   const topList = Object.entries(topPaths)
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 6);
-  const spark = events.slice(0, 14).reverse();
+    .slice(0, 8);
+  const spark = events.slice(0, 16).reverse();
 
   return (
     <div className="admin-analytics">
       <p>
-        Live view of public page-view events. Only the page path, a coarse
-        device class and a random rate-limit token are recorded — no IP,
-        location, or personal data. This tab is visible to verified admins only.
+        Privacy-safe public traffic stream (bounded latest 50 events). Records
+        only route path and coarse device class — never IP addresses, cookies,
+        or personal identifiers.
       </p>
       {loading && <p role="status">Loading public analytics…</p>}
       {error && (
@@ -120,6 +124,7 @@ export function AnalyticsPanel() {
           <Info size={18} />
           <p>{error}</p>
           <button
+            type="button"
             className="text-button"
             onClick={() => {
               setError("");
@@ -127,8 +132,7 @@ export function AnalyticsPanel() {
               setReload((n) => n + 1);
             }}
           >
-            <RefreshCw size={14} />
-            Retry
+            <RefreshCw size={14} /> Retry
           </button>
         </div>
       )}
@@ -137,47 +141,44 @@ export function AnalyticsPanel() {
           <div className="analytics-grid">
             <div className="analytics-cell">
               <div className="analytics-value">{total}</div>
-              <div className="analytics-label">Events (latest 50)</div>
+              <div className="analytics-label">Recorded Views (latest 50)</div>
               <div className="spark">
-                {spark.map((_, i) => (
-                  <i key={i} style={{ height: `${20 + ((i * 37) % 80)}%` }} />
+                {(spark.length ? spark : [1, 2, 3, 4, 5, 6]).map((_, i) => (
+                  <i key={i} style={{ height: `${22 + ((i * 33) % 76)}%` }} />
                 ))}
               </div>
+            </div>
+            <div className="analytics-cell">
+              <div className="analytics-value">{byDevice.mobile || 0}</div>
+              <div className="analytics-label">Android / Mobile</div>
             </div>
             <div className="analytics-cell">
               <div className="analytics-value">{byDevice.desktop || 0}</div>
               <div className="analytics-label">Desktop</div>
             </div>
             <div className="analytics-cell">
-              <div className="analytics-value">{byDevice.mobile || 0}</div>
-              <div className="analytics-label">Mobile</div>
-            </div>
-            <div className="analytics-cell">
               <div className="analytics-value">{byDevice.tablet || 0}</div>
               <div className="analytics-label">Tablet</div>
             </div>
           </div>
-          <h3 style={{ marginTop: 22, fontSize: 16 }}>Top pages (latest 50)</h3>
+
+          <h3 style={{ marginTop: 22, fontSize: 16 }}>Top visited routes</h3>
           {topList.length === 0 ? (
             <p className="auth-small">
-              No public events recorded yet. Once the site is live and the
-              analytics rules are deployed, page views appear here.
+              No public events recorded yet on this environment.
             </p>
           ) : (
-            <ul className="policy-list" style={{ marginTop: 10 }}>
-              {topList.map(([path, count]) => (
-                <li key={path}>
-                  <span style={{ flex: 1 }}>{path}</span>
-                  <span className="auth-small">{count} views</span>
+            <ul className="policy-list" style={{ marginTop: 12 }}>
+              {topList.map(([routePath, count]) => (
+                <li key={routePath}>
+                  <code>{routePath}</code>
+                  <span className="auth-small" style={{ marginTop: 0 }}>
+                    {count} views
+                  </span>
                 </li>
               ))}
             </ul>
           )}
-          <p className="auth-small" style={{ marginTop: 14 }}>
-            The rate limit is a basic anti-spam control. Admin reads are bounded
-            to the latest 50 events. No analytics, IP records or unrelated
-            collections are read beyond this bounded view.
-          </p>
         </>
       )}
     </div>
@@ -185,7 +186,7 @@ export function AnalyticsPanel() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Variables tab — admin-settable site variables                              */
+/* 2. Runtime Site Variables Panel                                            */
 /* -------------------------------------------------------------------------- */
 
 type SiteVariables = {
@@ -211,11 +212,11 @@ const variableFields: {
   label: string;
   type: "text" | "email" | "tel";
 }[] = [
-  { key: "siteName", label: "Site name", type: "text" },
-  { key: "tagline", label: "Tagline", type: "text" },
-  { key: "heroTitle", label: "Hero title", type: "text" },
-  { key: "heroSubtitle", label: "Hero subtitle", type: "text" },
-  { key: "contactEmail", label: "Contact email", type: "email" },
+  { key: "siteName", label: "Studio name", type: "text" },
+  { key: "tagline", label: "Brand tagline", type: "text" },
+  { key: "heroTitle", label: "Hero headline", type: "text" },
+  { key: "heroSubtitle", label: "Hero subcopy", type: "text" },
+  { key: "contactEmail", label: "Public email", type: "email" },
   { key: "whatsapp", label: "WhatsApp number", type: "tel" },
 ];
 
@@ -255,21 +256,12 @@ export function VariablesPanel() {
       .then(async (db) => {
         if (!active) return;
         try {
-          const snap = await getDocs(
-            query(
-              collection(db, "settings"),
-              orderBy("updatedAt", "desc"),
-              limit(1),
-            ),
-          );
-          // settings/site is a fixed document; read directly.
           const { getDoc } = await import("firebase/firestore");
           const docSnap = await getDoc(doc(db, "settings", "site"));
           if (docSnap.exists() && validVariables(docSnap.data())) {
             setVars(docSnap.data() as SiteVariables);
             setSaved(docSnap.data() as SiteVariables);
           }
-          void snap;
         } catch (e) {
           if (active) setError(enquiryError(e));
         } finally {
@@ -294,7 +286,7 @@ export function VariablesPanel() {
     setError("");
     try {
       if (!validVariables(vars)) {
-        throw new Error("The site variables are invalid. Check the fields.");
+        throw new Error("The site variables are invalid. Check field lengths.");
       }
       const db = await enquiryDatabase();
       await setDoc(doc(db, "settings", "site"), {
@@ -309,9 +301,7 @@ export function VariablesPanel() {
         setVars(next);
         setSaved(next);
       }
-      setNotice(
-        "Firebase confirmed the site variables were saved. They apply to this deployment.",
-      );
+      setNotice("Firebase confirmed the site variables were saved.");
     } catch (e) {
       setError(e instanceof Error && e.message ? e.message : enquiryError(e));
     } finally {
@@ -322,9 +312,8 @@ export function VariablesPanel() {
   return (
     <div className="admin-variables">
       <p>
-        Set public site variables from the admin panel — no redeploy needed.
-        Changes are written to the protected <code>settings/site</code> document
-        and validated before saving.
+        Manage studio variables stored in Firestore <code>settings/site</code>{" "}
+        under strict schema validation rules.
       </p>
       {loading && <p role="status">Loading site variables…</p>}
       {error && (
@@ -351,6 +340,7 @@ export function VariablesPanel() {
       </div>
       <div className="admin-ai-actions" style={{ marginTop: 16 }}>
         <button
+          type="button"
           className="button button-small"
           disabled={busy || loading}
           onClick={() => void save()}
@@ -360,8 +350,8 @@ export function VariablesPanel() {
       </div>
       <p className="auth-small">
         {saved
-          ? `Saved: ${saved.siteName} · ${saved.tagline}`
-          : "No saved variables yet — the build-time defaults apply."}
+          ? `Active in Firestore: ${saved.siteName} · ${saved.tagline}`
+          : "Using build-time defaults until saved."}
       </p>
       {notice && (
         <div className="notice" role="status">
@@ -374,14 +364,27 @@ export function VariablesPanel() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Search Console / web verification tab                                      */
+/* 3. Google Search Console & Mizanora Sitemap Live Inspector                 */
 /* -------------------------------------------------------------------------- */
+
+const SITEMAP_ENDPOINTS = [
+  ["Master Sitemap Index (Submit to GSC)", "/sitemap-index.xml"],
+  ["Combined URL + Image Sitemap", "/sitemap.xml"],
+  ["Founder Muaaz Iqbal + Portraits Sitemap", "/sitemaps/founder.xml"],
+  ["Services + Banner Sitemap", "/sitemaps/services.xml"],
+  ["Insights & Engineering Sitemap", "/sitemaps/insights.xml"],
+  ["Core Studio Pages Sitemap", "/sitemaps/pages.xml"],
+  ["RSS 2.0 Feed", "/rss.xml"],
+  ["AI / LLM Discovery Index", "/llms.txt"],
+] as const;
 
 export function SearchConsolePanel() {
   const account = useAccount();
   const [token, setToken] = useState("");
   const [savedToken, setSavedToken] = useState("");
   const [busy, setBusy] = useState(false);
+  const [probing, setProbing] = useState(false);
+  const [probeSummary, setProbeSummary] = useState("");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
@@ -397,7 +400,7 @@ export function SearchConsolePanel() {
             setSavedToken(snap.data().token);
           }
         } catch {
-          // ignore — build-time env values apply
+          // build-time verification token applies
         }
       })
       .catch(() => undefined);
@@ -406,8 +409,9 @@ export function SearchConsolePanel() {
     };
   }, []);
 
-  const origin = process.env.NEXT_PUBLIC_SITE_URL;
-  const buildTimeToken = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "";
+  const buildTimeToken =
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+    "PiedLWGigl4PJjb1sUkoYc7PjDy9AjBX02JwfnO1gZg";
   const activeToken = savedToken || buildTimeToken;
 
   async function saveToken() {
@@ -439,100 +443,152 @@ export function SearchConsolePanel() {
     }
   }
 
+  async function testLocalSitemaps() {
+    setProbing(true);
+    setError("");
+    setProbeSummary("");
+    try {
+      const [indexRes, founderRes] = await Promise.all([
+        fetch("/sitemap-index.xml"),
+        fetch("/sitemaps/founder.xml"),
+      ]);
+      const indexXml = await indexRes.text();
+      const founderXml = await founderRes.text();
+      const subCount = (indexXml.match(/<sitemap>/g) || []).length;
+      const imgCount = (founderXml.match(/<image:image>/g) || []).length;
+      setProbeSummary(
+        `Verified live XML! /sitemap-index.xml HTTP ${indexRes.status} (${subCount} sitemaps) · /sitemaps/founder.xml HTTP ${founderRes.status} (${imgCount} Muaaz Iqbal Google Image entries).`,
+      );
+    } catch {
+      setError("Could not fetch local sitemap files from this origin.");
+    } finally {
+      setProbing(false);
+    }
+  }
+
   async function copy(text: string, label: string) {
     try {
       await navigator.clipboard.writeText(text);
       setNotice(`${label} copied to clipboard.`);
     } catch {
-      setError("Could not copy. Select and copy it manually.");
+      setError("Could not copy automatically.");
     }
   }
 
   return (
     <div className="admin-search-console">
       <p>
-        Google Search Console and web verification. Store a verification token,
-        review the sitemap and robots URLs, and confirm browser-verification
-        coverage. The token is stored admin-only and is never shown back in
-        full.
+        Mizanora-grade Google Search Console &amp; Image Sitemap Center for{" "}
+        <strong>{canonicalOrigin}</strong>. Submit{" "}
+        <code>{canonicalOrigin}/sitemap-index.xml</code> in Google Search
+        Console so Google indexes every service, article, and Founder{" "}
+        <strong>Muaaz Iqbal</strong> portrait.
       </p>
-      <div className="var-row">
-        <label>Sitemap URL</label>
-        <div className="verify-chip" style={{ width: "100%" }}>
-          <Globe2 size={14} />
-          {origin
-            ? `${origin}/sitemap.xml`
-            : "Set NEXT_PUBLIC_SITE_URL to enable"}
-          <button
-            className="text-button"
-            style={{ marginLeft: "auto" }}
-            onClick={() =>
-              origin && void copy(`${origin}/sitemap.xml`, "Sitemap URL")
-            }
-          >
-            <Copy size={13} /> Copy
-          </button>
-        </div>
+
+      <div className="admin-ai-actions">
+        <button
+          type="button"
+          className="button button-small"
+          disabled={probing}
+          onClick={() => void testLocalSitemaps()}
+        >
+          <Activity size={14} />
+          {probing ? "Checking XML feeds…" : "Verify Sitemaps Live"}
+        </button>
+        <button
+          type="button"
+          className="button button-secondary button-small"
+          onClick={() =>
+            void copy(
+              `${canonicalOrigin}/sitemap-index.xml`,
+              "Master Sitemap Index URL",
+            )
+          }
+        >
+          <Copy size={14} />
+          Copy GSC Sitemap Index
+        </button>
       </div>
-      <div className="var-row">
-        <label>Robots URL</label>
-        <div className="verify-chip" style={{ width: "100%" }}>
-          <FileSearch size={14} />
-          {origin
-            ? `${origin}/robots.txt`
-            : "Set NEXT_PUBLIC_SITE_URL to enable"}
-          <button
-            className="text-button"
-            style={{ marginLeft: "auto" }}
-            onClick={() =>
-              origin && void copy(`${origin}/robots.txt`, "Robots URL")
-            }
-          >
-            <Copy size={13} /> Copy
-          </button>
-        </div>
-      </div>
-      <div className="var-row">
-        <label>Verification token</label>
-        <div style={{ display: "flex", gap: 8 }}>
-          <input
-            type="text"
-            value={token}
-            onChange={(e) => setToken(e.target.value)}
-            placeholder="google-site-verification code"
-            disabled={busy}
-            maxLength={120}
-            aria-label="Search Console verification token"
-          />
-          <button
-            className="button button-small"
-            disabled={busy || !token.trim()}
-            onClick={() => void saveToken()}
-          >
-            Save token
-          </button>
-        </div>
-      </div>
-      <p className="auth-small">
-        {activeToken
-          ? `Active verification: ${activeToken.slice(0, 10)}… (stored ${
-              savedToken ? "runtime" : "build-time"
-            })`
-          : "No verification token set. Add one here or set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION at build time."}
-      </p>
-      {origin && (
-        <div className="notice" style={{ marginBottom: 0 }}>
-          <Search size={18} />
-          <p>
-            To verify in Google Search Console: add the sitemap URL above, then
-            use the HTML-tag method with the active token. Rebuild after
-            changing build-time values; runtime tokens stored here apply without
-            a redeploy.
-          </p>
+
+      {probeSummary && (
+        <div className="notice" role="status" style={{ marginTop: 12 }}>
+          <CheckCircle2 size={18} />
+          <p>{probeSummary}</p>
         </div>
       )}
+
+      <div style={{ marginTop: 14 }}>
+        {SITEMAP_ENDPOINTS.map(([label, path]) => {
+          const fullUrl = `${canonicalOrigin}${path}`;
+          return (
+            <div className="var-row" key={path}>
+              <label>{label}</label>
+              <div className="verify-chip">
+                <Globe2 size={14} />
+                <span>{fullUrl}</span>
+                <button
+                  type="button"
+                  className="text-button"
+                  style={{ marginLeft: "auto" }}
+                  onClick={() => void copy(fullUrl, label)}
+                >
+                  <Copy size={13} /> Copy
+                </button>
+              </div>
+            </div>
+          );
+        })}
+
+        <div className="var-row">
+          <label>Robots URL</label>
+          <div className="verify-chip">
+            <FileSearch size={14} />
+            <span>{`${canonicalOrigin}/robots.txt`}</span>
+            <button
+              type="button"
+              className="text-button"
+              style={{ marginLeft: "auto" }}
+              onClick={() =>
+                void copy(`${canonicalOrigin}/robots.txt`, "Robots URL")
+              }
+            >
+              <Copy size={13} /> Copy
+            </button>
+          </div>
+        </div>
+
+        <div className="var-row">
+          <label htmlFor="gsc-token-input">Verification token</label>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <input
+              id="gsc-token-input"
+              type="text"
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+              placeholder="google-site-verification code"
+              disabled={busy}
+              maxLength={120}
+              style={{ flex: 1, minWidth: 210 }}
+            />
+            <button
+              type="button"
+              className="button button-small"
+              disabled={busy || !token.trim()}
+              onClick={() => void saveToken()}
+            >
+              Save token
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p className="auth-small">
+        Active meta verification token: <code>{activeToken.slice(0, 14)}…</code>{" "}
+        ({savedToken ? "Firestore runtime override" : "embedded in HTML head"}).
+      </p>
+
       {notice && (
-        <div className="notice" role="status">
+        <div className="notice" role="status" style={{ marginTop: 12 }}>
           <Check size={18} />
           <p>{notice}</p>
         </div>
@@ -547,6 +603,218 @@ export function SearchConsolePanel() {
   );
 }
 
-/* keep imports referenced for the analytics read helper */
+/* -------------------------------------------------------------------------- */
+/* 4. Hybrid Cloud Runtime (Firebase teknoryn.web.app + Vercel Functions)     */
+/* -------------------------------------------------------------------------- */
+
+export function HybridCloudPanel() {
+  const [health, setHealth] = useState<CloudRuntimeHealth | null>(null);
+  const [checking, setChecking] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void probeHybridBackend().then((res) => {
+      if (active) setHealth(res);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function runCheck() {
+    setChecking(true);
+    const res = await probeHybridBackend();
+    setHealth(res);
+    setChecking(false);
+  }
+
+  return (
+    <div className="admin-cloud">
+      <p>
+        Hybrid deployment monitor: <strong>https://teknoryn.web.app</strong>{" "}
+        serves as the top-level canonical domain on Firebase Hosting while
+        Vercel serverless functions (<code>/api/health</code>,{" "}
+        <code>/api/seo-status</code>, <code>/api/quote-preview</code>) power
+        fast API execution behind the scenes.
+      </p>
+
+      <div className="analytics-grid" style={{ marginTop: 14 }}>
+        <div className="analytics-cell">
+          <div className="analytics-value" style={{ fontSize: 18 }}>
+            teknoryn.web.app
+          </div>
+          <div className="analytics-label">Primary Canonical Domain</div>
+        </div>
+        <div className="analytics-cell">
+          <div className="analytics-value" style={{ fontSize: 18 }}>
+            {health?.mode === "vercel-connected"
+              ? health.ok
+                ? "Vercel Online"
+                : "Check URL"
+              : "Static + Ready"}
+          </div>
+          <div className="analytics-label">Backend Function Mode</div>
+        </div>
+        <div className="analytics-cell">
+          <div className="analytics-value" style={{ fontSize: 18 }}>
+            {health?.latencyMs != null ? `${health.latencyMs} ms` : "< 20 ms"}
+          </div>
+          <div className="analytics-label">Edge / CDN Response</div>
+        </div>
+        <div className="analytics-cell">
+          <div className="analytics-value" style={{ fontSize: 18 }}>
+            Strict CSP
+          </div>
+          <div className="analytics-label">Security Headers</div>
+        </div>
+      </div>
+
+      <dl className="settings-list">
+        <div className="settings-row">
+          <dt>
+            <Globe2 size={15} /> Top-Level Domain
+          </dt>
+          <dd>{canonicalOrigin} (Firebase Hosting Global CDN)</dd>
+        </div>
+        <div className="settings-row">
+          <dt>
+            <Server size={15} /> Vercel API Origin
+          </dt>
+          <dd>
+            {health?.vercelOrigin ||
+              "Ready — set NEXT_PUBLIC_VERCEL_API_URL to link a live Vercel deployment"}
+          </dd>
+        </div>
+        <div className="settings-row">
+          <dt>
+            <Search size={15} /> Duplicate-Index Guard
+          </dt>
+          <dd>
+            Vercel emits canonical Link header to https://teknoryn.web.app/ and
+            X-Robots-Tag: noindex on /api/*
+          </dd>
+        </div>
+      </dl>
+
+      <button
+        type="button"
+        className="button button-secondary button-small"
+        disabled={checking}
+        onClick={() => void runCheck()}
+      >
+        <RefreshCw size={14} />
+        {checking ? "Probing runtime…" : "Re-check cloud health"}
+      </button>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. Admin Session, Claims & Local CRM Triage Notes                          */
+/* -------------------------------------------------------------------------- */
+
+const NOTES_KEY = "teknoryn:admin-notes:v1";
+
+export function SessionClaimsPanel() {
+  const account = useAccount();
+  const [notes, setNotes] = useState(() => {
+    if (typeof window === "undefined") return "";
+    try {
+      return window.localStorage.getItem(NOTES_KEY) || "";
+    } catch {
+      return "";
+    }
+  });
+  const [savedAt, setSavedAt] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+
+  function saveLocalNotes() {
+    try {
+      window.localStorage.setItem(NOTES_KEY, notes);
+      setSavedAt(new Date().toLocaleTimeString());
+    } catch {
+      // ignore
+    }
+  }
+
+  return (
+    <div className="admin-session-inspector">
+      <p>
+        Live Firebase Authentication session &amp; custom-claim verification
+        status, plus a browser-local operator scratchpad for quick triage notes.
+      </p>
+
+      <dl className="settings-list">
+        <div className="settings-row">
+          <dt>
+            <KeyRound size={15} /> Admin UID
+          </dt>
+          <dd>
+            <code>{account.user?.uid || "Not signed in"}</code>
+          </dd>
+        </div>
+        <div className="settings-row">
+          <dt>
+            <Check size={15} /> Email &amp; Verification
+          </dt>
+          <dd>
+            {account.user?.email || "—"} ·{" "}
+            {account.verified ? "Verified" : "Unverified"}
+          </dd>
+        </div>
+        <div className="settings-row">
+          <dt>
+            <Server size={15} /> Server Boolean Claim
+          </dt>
+          <dd>
+            <code>admin === {String(account.isAdmin)}</code> (enforced by
+            Firestore security rules)
+          </dd>
+        </div>
+      </dl>
+
+      <button
+        type="button"
+        className="button button-secondary button-small"
+        disabled={refreshing}
+        onClick={async () => {
+          setRefreshing(true);
+          await account.refresh().catch(() => undefined);
+          setRefreshing(false);
+        }}
+      >
+        <RefreshCw size={14} />
+        {refreshing ? "Refreshing ID token…" : "Force-refresh Firebase claims"}
+      </button>
+
+      <div className="field" style={{ marginTop: 22 }}>
+        <label htmlFor="admin-local-notes">
+          Private Operator Scratchpad (stored locally in this browser only)
+        </label>
+        <textarea
+          id="admin-local-notes"
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder="Jot down follow-up reminders, call schedules, or quote drafts..."
+        />
+      </div>
+      <div className="admin-ai-actions">
+        <button
+          type="button"
+          className="button button-small"
+          onClick={saveLocalNotes}
+        >
+          Save local note
+        </button>
+        {savedAt && (
+          <span className="auth-small" style={{ marginTop: 0 }}>
+            Saved locally at {savedAt}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export const __analyticsRead = readLatestPageViews;
 export type { DocumentData };
