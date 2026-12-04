@@ -236,7 +236,11 @@ function synthesize(prompt, mode = "general") {
 export default function handler(req, res) {
   const started = Date.now();
   const origin = req.headers?.origin || "";
-  if (ALLOWED_ORIGINS.has(origin) || origin.endsWith(".e2b.app")) {
+  if (
+    ALLOWED_ORIGINS.has(origin) ||
+    origin.endsWith(".vercel.app") ||
+    origin.endsWith(".e2b.app")
+  ) {
     res.setHeader("Access-Control-Allow-Origin", origin);
   } else {
     res.setHeader("Access-Control-Allow-Origin", "https://teknoryn.web.app");

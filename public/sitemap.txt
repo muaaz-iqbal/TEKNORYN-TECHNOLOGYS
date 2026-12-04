@@ -10,6 +10,7 @@ https://teknoryn.web.app/insights/
 https://teknoryn.web.app/assistant/
 https://teknoryn.web.app/contact/
 https://teknoryn.web.app/faq/
+https://teknoryn.web.app/sitemaps/
 https://teknoryn.web.app/policies/
 https://teknoryn.web.app/work/orbit-workspace/
 https://teknoryn.web.app/work/flow-ai/

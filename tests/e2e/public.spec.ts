@@ -632,3 +632,22 @@ test("multi-theme switcher, Android quick app bar, founder portraits and Mizanor
     "https://teknoryn.web.app/founder/",
   );
 });
+
+test("Mizanora-style /sitemaps/ directory page meets WCAG 2.2 AA", async ({
+  page,
+}) => {
+  await page.goto("/sitemaps/");
+  await expect(
+    page.getByRole("heading", {
+      name: "Sitemaps & Search Indexing Directory",
+      level: 1,
+    }),
+  ).toBeVisible();
+  const sitemapsScan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(
+    sitemapsScan.violations,
+    JSON.stringify(sitemapsScan.violations),
+  ).toEqual([]);
+});

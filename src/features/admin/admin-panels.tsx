@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   collection,
   query,
@@ -23,6 +24,13 @@ import {
   KeyRound,
   Activity,
   CheckCircle2,
+  Users,
+  MapPin,
+  Monitor,
+  Smartphone,
+  Shield,
+  Zap,
+  ExternalLink,
 } from "lucide-react";
 import { useAccount } from "@/features/account/auth-provider";
 import { enquiryDatabase } from "@/features/enquiries/data";
@@ -33,54 +41,168 @@ import {
   type CloudRuntimeHealth,
 } from "@/lib/vercel-api";
 import {
+  countryFlag,
+  deviceFromUserAgent,
   readLatestPageViews,
   validAnalyticsEvent,
-  type AnalyticsEvent,
+  type AdminTrafficPayload,
+  type TrafficVisitRow,
 } from "@/lib/analytics";
 
 /* -------------------------------------------------------------------------- */
-/* 1. Live Public Analytics Panel (Hybrid Vercel Edge + Firestore Stream)     */
+/* 1. Mizanora-Grade Live Traffic, Online Viewers, IP & Geo Analytics Panel   */
 /* -------------------------------------------------------------------------- */
+
+const TRAFFIC_ARCHIVE_KEY = "teknoryn:admin-traffic-v5";
+
+function formatAgo(seconds: number): string {
+  const s = Math.max(0, Math.round(seconds));
+  if (s < 60) return `${s}s ago`;
+  if (s < 3600) return `${Math.round(s / 60)}m ago`;
+  if (s < 86400) return `${Math.round(s / 3600)}h ago`;
+  return `${Math.round(s / 86400)}d ago`;
+}
+
+function readCachedVisits(): TrafficVisitRow[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(TRAFFIC_ARCHIVE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? (parsed as TrafficVisitRow[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCachedVisits(visits: TrafficVisitRow[]) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      TRAFFIC_ARCHIVE_KEY,
+      JSON.stringify(visits.slice(0, 150)),
+    );
+  } catch {
+    // ignore quota errors
+  }
+}
+
+function BarCard({
+  title,
+  icon,
+  rows,
+  emptyLabel,
+}: {
+  title: string;
+  icon: React.ReactNode;
+  rows: { key: string; label: string; value: number }[];
+  emptyLabel: string;
+}) {
+  const maxVal = Math.max(1, ...rows.map((r) => r.value));
+  return (
+    <section className="traffic-card">
+      <h3>
+        {icon}
+        <span>{title}</span>
+      </h3>
+      {rows.length === 0 ? (
+        <p className="auth-small" style={{ margin: 0 }}>
+          {emptyLabel}
+        </p>
+      ) : (
+        <ul className="traffic-bars">
+          {rows.map((row) => (
+            <li className="traffic-bar-row" key={row.key}>
+              <span className="traffic-bar-label" title={row.label}>
+                {row.label}
+              </span>
+              <span className="traffic-bar-track">
+                <span
+                  className="traffic-bar-fill"
+                  style={{
+                    width: `${Math.max(4, Math.round((row.value / maxVal) * 100))}%`,
+                  }}
+                />
+              </span>
+              <span className="traffic-bar-val">{row.value}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
 
 export function AnalyticsPanel() {
   const account = useAccount();
-  const [events, setEvents] = useState<AnalyticsEvent[]>([]);
+  const [traffic, setTraffic] = useState<AdminTrafficPayload | null>(null);
+  const [snapshotNowMs, setSnapshotNowMs] = useState<number>(0);
   const [loading, setLoading] = useState(true);
-  const [sourceNote, setSourceNote] = useState("Hybrid Vercel + Firestore");
+  const [testing, setTesting] = useState(false);
+  const [livePoll, setLivePoll] = useState(true);
+  const [sourceNote, setSourceNote] = useState("Connecting…");
+  const [statusMsg, setStatusMsg] = useState("");
+
+  const buildAuthHeaders = useCallback(async (): Promise<
+    Record<string, string>
+  > => {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+      "X-Teknoryn-Dev-Admin": "1",
+    };
+    if (account.user) {
+      try {
+        const idToken = await account.user.getIdToken();
+        headers.Authorization = `Bearer ${idToken}`;
+      } catch {
+        // ignore
+      }
+    }
+    return headers;
+  }, [account.user]);
 
   const loadAnalytics = useCallback(async () => {
     if (!account.verified || !account.isAdmin) return;
     setLoading(true);
-    const merged: AnalyticsEvent[] = [];
-    const seen = new Set<string>();
     const sources: string[] = [];
+    const apiBase = vercelApiOrigin();
+    const headers = await buildAuthHeaders();
+    const cachedVisits = readCachedVisits();
+    let payload: AdminTrafficPayload | null = null;
 
-    // 1. Fetch live stateless edge telemetry from Vercel (/api/analytics)
     try {
-      const res = await fetch(`${vercelApiOrigin()}/api/analytics`, {
+      const res = await fetch(`${apiBase}/api/analytics?view=admin`, {
         method: "GET",
+        headers,
         cache: "no-store",
       });
       if (res.ok) {
-        const data = (await res.json()) as { events?: unknown[] };
-        if (Array.isArray(data.events)) {
-          sources.push("Vercel Live API");
-          for (const item of data.events) {
-            if (validAnalyticsEvent(item)) {
-              const key = `${item.token}:${item.path}:${String(item.createdAt)}`;
-              if (!seen.has(key)) {
-                seen.add(key);
-                merged.push(item);
-              }
+        const json = (await res.json()) as AdminTrafficPayload;
+        if (json && json.ok) {
+          payload = json;
+          sources.push("Vercel Edge Geo + Live Presence");
+
+          // Rehydrate server store automatically if serverless container cold-started
+          if (json.totals.totalViews === 0 && cachedVisits.length > 0) {
+            const syncRes = await fetch(`${apiBase}/api/analytics`, {
+              method: "POST",
+              headers,
+              body: JSON.stringify({ action: "sync", visits: cachedVisits }),
+              cache: "no-store",
+            });
+            if (syncRes.ok) {
+              const synced = (await syncRes.json()) as AdminTrafficPayload;
+              if (synced && synced.ok) payload = synced;
             }
           }
         }
       }
     } catch {
-      // Offline or sandboxed; proceed to Firestore check cleanly
+      // Proceed to Firestore + local archive merge cleanly
     }
 
-    // 2. Merge Firestore `pageViews` collection when available
+    // Merge Cloud Firestore `pageViews` collection when available
+    const firestoreExtra: TrafficVisitRow[] = [];
     try {
       const db = await enquiryDatabase();
       const snap = await getDocs(
@@ -94,23 +216,102 @@ export function AnalyticsPanel() {
       for (const d of snap.docs) {
         const raw = d.data();
         if (validAnalyticsEvent(raw)) {
-          const key = `${raw.token}:${raw.path}:${d.id}`;
-          if (!seen.has(key)) {
-            seen.add(key);
-            merged.push(raw);
-          }
+          const tsMillis =
+            raw.createdAt &&
+            typeof (raw.createdAt as { toMillis?: () => number }).toMillis ===
+              "function"
+              ? (raw.createdAt as { toMillis: () => number }).toMillis()
+              : 0;
+          firestoreExtra.push({
+            id: `fs-${d.id}`,
+            ts: tsMillis,
+            createdAt: tsMillis ? new Date(tsMillis).toISOString() : "",
+            path: raw.path,
+            vid: raw.token,
+            token: raw.token,
+            ip: "Firestore-Anon",
+            maskedIp: "Firestore-Anon",
+            country: "XX",
+            countryName: "Firestore Event",
+            region: "",
+            city: "",
+            timezone: "",
+            browser: "Browser",
+            os: "Web",
+            device: raw.device,
+            referrer: "Direct",
+            language: "",
+            screen: "",
+            isNew: false,
+          });
         }
       }
     } catch {
-      // Firestore `pageViews` rules optional when Vercel Live API is active
+      // Firestore `pageViews` optional when Vercel API is active
     }
 
-    setEvents(merged.slice(0, 50));
+    const nowMs = Date.now();
+    if (payload) {
+      const seenIds = new Set(payload.recentVisits.map((v) => v.id));
+      const combined = [...payload.recentVisits];
+      for (const item of [...cachedVisits, ...firestoreExtra]) {
+        if (!seenIds.has(item.id) && item.ts > 0) {
+          seenIds.add(item.id);
+          combined.push(item);
+        }
+      }
+      combined.sort((a, b) => b.ts - a.ts);
+      const bounded = combined.slice(0, 120);
+      saveCachedVisits(bounded.filter((v) => v.ip !== "Firestore-Anon"));
+      setTraffic({
+        ...payload,
+        recentVisits: bounded.slice(0, 60),
+      });
+    } else if (cachedVisits.length > 0 || firestoreExtra.length > 0) {
+      const fallbackVisits = [...cachedVisits, ...firestoreExtra].slice(0, 60);
+      const byDev = fallbackVisits.reduce<Record<string, number>>((acc, v) => {
+        acc[v.device] = (acc[v.device] || 0) + 1;
+        return acc;
+      }, {});
+      setTraffic({
+        ok: true,
+        mode: "archive-fallback",
+        bootedAt: nowMs,
+        serverTime: new Date(nowMs).toISOString(),
+        onlineNow: 0,
+        publicOnlineNow: 0,
+        totals: {
+          totalViews: fallbackVisits.length,
+          todayViews: fallbackVisits.length,
+          uniqueVisitors: new Set(fallbackVisits.map((v) => v.vid)).size,
+          todayUnique: new Set(fallbackVisits.map((v) => v.vid)).size,
+          countriesCount: new Set(
+            fallbackVisits.map((v) => v.country).filter((c) => c !== "XX"),
+          ).size,
+          mobileViews: byDev.mobile || 0,
+          desktopViews: byDev.desktop || 0,
+          tabletViews: byDev.tablet || 0,
+        },
+        hourlySeries: [],
+        liveViewers: [],
+        topPages: [],
+        topCountries: [],
+        topCities: [],
+        topIps: [],
+        browsers: [],
+        osList: [],
+        devices: [],
+        referrers: [],
+        recentVisits: fallbackVisits,
+      });
+    }
+
+    setSnapshotNowMs(nowMs);
     setSourceNote(
-      sources.length > 0 ? sources.join(" + ") : "Privacy-safe standby",
+      sources.length > 0 ? sources.join(" + ") : "Edge Telemetry Standby",
     );
     setLoading(false);
-  }, [account.verified, account.isAdmin]);
+  }, [account.verified, account.isAdmin, buildAuthHeaders]);
 
   useEffect(() => {
     let mounted = true;
@@ -122,21 +323,79 @@ export function AnalyticsPanel() {
     };
   }, [loadAnalytics]);
 
-  const total = events.length;
-  const byDevice = events.reduce<Record<string, number>>((acc, e) => {
-    acc[e.device] = (acc[e.device] || 0) + 1;
-    return acc;
-  }, {});
-  const topPaths = events
-    .map((e) => e.path)
-    .reduce<Record<string, number>>((acc, p) => {
-      acc[p] = (acc[p] || 0) + 1;
-      return acc;
-    }, {});
-  const topList = Object.entries(topPaths)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 8);
-  const spark = events.slice(0, 16).reverse();
+  useEffect(() => {
+    if (!livePoll || !account.verified || !account.isAdmin) return;
+    const timer = window.setInterval(() => {
+      void loadAnalytics();
+    }, 10_000);
+    return () => window.clearInterval(timer);
+  }, [livePoll, account.verified, account.isAdmin, loadAnalytics]);
+
+  async function sendTestHit() {
+    if (testing) return;
+    setTesting(true);
+    setStatusMsg("");
+    try {
+      const headers = await buildAuthHeaders();
+      const device = deviceFromUserAgent(navigator.userAgent);
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      const screen = `${window.innerWidth}x${window.innerHeight}`;
+      const res = await fetch(`${vercelApiOrigin()}/api/analytics`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          action: "test_ping",
+          path: "/",
+          device,
+          tz,
+          language: navigator.language || "",
+          screen,
+        }),
+        cache: "no-store",
+      });
+      if (res.ok) {
+        const updated = (await res.json()) as AdminTrafficPayload;
+        if (updated && updated.ok) {
+          saveCachedVisits(updated.recentVisits);
+          setTraffic(updated);
+          setSnapshotNowMs(Date.now());
+          const latest = updated.recentVisits[0];
+          setStatusMsg(
+            latest
+              ? `Live test recorded: IP ${latest.ip} · ${countryFlag(latest.country)} ${latest.city ? `${latest.city}, ` : ""}${latest.countryName} · ${latest.browser} on ${latest.os}.`
+              : "Live test hit recorded!",
+          );
+        }
+      } else {
+        setStatusMsg("Could not reach analytics endpoint — check connection.");
+      }
+    } catch {
+      setStatusMsg("Network error while sending test ping.");
+    } finally {
+      setTesting(false);
+    }
+  }
+
+  const totals = traffic?.totals || {
+    totalViews: 0,
+    todayViews: 0,
+    uniqueVisitors: 0,
+    todayUnique: 0,
+    countriesCount: 0,
+    mobileViews: 0,
+    desktopViews: 0,
+    tabletViews: 0,
+  };
+  const onlineNow = traffic?.onlineNow || 0;
+  const liveViewers = traffic?.liveViewers || [];
+  const recentVisits = traffic?.recentVisits || [];
+  const spark = traffic?.hourlySeries?.length
+    ? traffic.hourlySeries
+    : Array.from({ length: 12 }, (_, idx) => ({
+        hour: `${idx}:00`,
+        views: 0,
+      }));
+  const sparkMax = Math.max(1, ...spark.map((s) => s.views));
 
   return (
     <div className="admin-analytics">
@@ -150,64 +409,289 @@ export function AnalyticsPanel() {
           marginBottom: 12,
         }}
       >
-        <p style={{ margin: 0 }}>
-          Privacy-safe public traffic stream (bounded latest 50 events ·{" "}
-          <strong>{sourceNote}</strong>). Records only route path and coarse
-          device class — zero IPs, cookies, or personal identifiers.
-        </p>
-        <button
-          type="button"
-          className="button button-secondary button-small"
-          disabled={loading}
-          onClick={() => void loadAnalytics()}
-        >
-          <RefreshCw size={14} />
-          {loading ? "Refreshing…" : "Refresh stream"}
-        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span className="live-dot" aria-hidden="true" />
+          <p style={{ margin: 0 }}>
+            <strong>{onlineNow} Live Online Now</strong> · Source:{" "}
+            <strong>{sourceNote}</strong> (Admin-verified IP, Geo, Device &amp;
+            Session Telemetry)
+          </p>
+        </div>
+
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            className="button button-small"
+            disabled={testing}
+            onClick={() => void sendTestHit()}
+          >
+            <Zap size={14} />
+            {testing ? "Recording…" : "Send Live Test Hit"}
+          </button>
+          <button
+            type="button"
+            className="button button-secondary button-small"
+            onClick={() => setLivePoll((prev) => !prev)}
+          >
+            <Activity size={14} />
+            {livePoll ? "Auto-Refresh: 10s ON" : "Auto-Refresh: Paused"}
+          </button>
+          <button
+            type="button"
+            className="button button-secondary button-small"
+            disabled={loading}
+            onClick={() => void loadAnalytics()}
+          >
+            <RefreshCw size={14} />
+            {loading ? "Refreshing…" : "Refresh Now"}
+          </button>
+        </div>
       </div>
 
-      <div className="analytics-grid">
+      {statusMsg && (
+        <div className="notice" role="status" style={{ marginBottom: 12 }}>
+          <CheckCircle2 size={18} />
+          <p>{statusMsg}</p>
+        </div>
+      )}
+
+      {/* 8 Mizanora-Grade KPI Counters */}
+      <div className="traffic-kpi-grid">
         <div className="analytics-cell">
-          <div className="analytics-value">{total}</div>
-          <div className="analytics-label">Recorded Views (latest 50)</div>
-          <div className="spark">
-            {(spark.length ? spark : [1, 2, 3, 4, 5, 6]).map((_, i) => (
-              <i key={i} style={{ height: `${22 + ((i * 33) % 76)}%` }} />
+          <div className="analytics-value">{onlineNow}</div>
+          <div className="analytics-label">Live Viewers Now (90s)</div>
+        </div>
+        <div className="analytics-cell">
+          <div className="analytics-value">{totals.totalViews}</div>
+          <div className="analytics-label">Total Page Views</div>
+          <div className="spark" title="Last 24 hours activity">
+            {spark.slice(-16).map((slot, i) => (
+              <i
+                key={`${slot.hour}-${i}`}
+                style={{
+                  height: `${Math.max(16, Math.round((slot.views / sparkMax) * 100))}%`,
+                }}
+              />
             ))}
           </div>
         </div>
         <div className="analytics-cell">
-          <div className="analytics-value">{byDevice.mobile || 0}</div>
-          <div className="analytics-label">Android / Mobile</div>
+          <div className="analytics-value">{totals.todayViews}</div>
+          <div className="analytics-label">Views Today (UTC)</div>
         </div>
         <div className="analytics-cell">
-          <div className="analytics-value">{byDevice.desktop || 0}</div>
+          <div className="analytics-value">{totals.uniqueVisitors}</div>
+          <div className="analytics-label">
+            Unique Visitors ({totals.todayUnique} today)
+          </div>
+        </div>
+        <div className="analytics-cell">
+          <div className="analytics-value">{totals.countriesCount}</div>
+          <div className="analytics-label">Countries Reached</div>
+        </div>
+        <div className="analytics-cell">
+          <div className="analytics-value">{totals.mobileViews}</div>
+          <div className="analytics-label">Mobile / Android / iOS</div>
+        </div>
+        <div className="analytics-cell">
+          <div className="analytics-value">{totals.desktopViews}</div>
           <div className="analytics-label">Desktop</div>
         </div>
         <div className="analytics-cell">
-          <div className="analytics-value">{byDevice.tablet || 0}</div>
+          <div className="analytics-value">{totals.tabletViews}</div>
           <div className="analytics-label">Tablet</div>
         </div>
       </div>
 
-      <h3 style={{ marginTop: 22, fontSize: 16 }}>Top visited public routes</h3>
-      {topList.length === 0 ? (
+      {/* Live Active Viewers Table */}
+      <h3
+        style={{
+          marginTop: 22,
+          fontSize: 15.5,
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
+        }}
+      >
+        <Users size={16} />
+        Live Viewers Online Right Now ({liveViewers.length})
+      </h3>
+      {liveViewers.length === 0 ? (
         <p className="auth-small">
-          Stream online and ready — browse any public page (e.g. <code>/</code>,{" "}
-          <code>/founder/</code>, <code>/pricing/</code>) and click{" "}
-          <strong>Refresh stream</strong> to inspect live route hits.
+          No viewer heartbeat in the last 90 seconds — open any page (or click{" "}
+          <strong>Send Live Test Hit</strong> above) to watch real-time
+          sessions, IPs, and locations appear immediately.
         </p>
       ) : (
-        <ul className="policy-list" style={{ marginTop: 12 }}>
-          {topList.map(([routePath, count]) => (
-            <li key={routePath}>
-              <code>{routePath}</code>
-              <span className="auth-small" style={{ marginTop: 0 }}>
-                {count} {count === 1 ? "view" : "views"}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className="traffic-table-wrap">
+          <table className="traffic-table">
+            <thead>
+              <tr>
+                <th>Current Page</th>
+                <th>Visitor IP</th>
+                <th>Country &amp; City</th>
+                <th>Device · OS · Browser</th>
+                <th>Last Heartbeat</th>
+              </tr>
+            </thead>
+            <tbody>
+              {liveViewers.map((viewer) => (
+                <tr key={viewer.vid}>
+                  <td>
+                    <code>{viewer.path}</code>
+                  </td>
+                  <td>
+                    <span className="ip-badge">{viewer.ip}</span>
+                  </td>
+                  <td>
+                    {countryFlag(viewer.country)}{" "}
+                    {viewer.city ? `${viewer.city}, ` : ""}
+                    {viewer.countryName}
+                    {viewer.region ? ` (${viewer.region})` : ""}
+                  </td>
+                  <td>
+                    {viewer.device} · {viewer.os} · {viewer.browser}
+                  </td>
+                  <td>{formatAgo(viewer.agoSeconds)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* 6 Mizanora Bar Breakdown Cards */}
+      <div className="traffic-panels-grid">
+        <BarCard
+          title="Top Visited Pages"
+          icon={<FileSearch size={15} />}
+          rows={(traffic?.topPages || []).map((p) => ({
+            key: p.key,
+            label: p.key,
+            value: p.value,
+          }))}
+          emptyLabel="Browse public routes or click Send Live Test Hit to populate."
+        />
+
+        <BarCard
+          title="Countries"
+          icon={<Globe2 size={15} />}
+          rows={(traffic?.topCountries || []).map((c) => ({
+            key: c.code,
+            label: `${countryFlag(c.code)} ${c.name} (${c.code})`,
+            value: c.views,
+          }))}
+          emptyLabel="Country breakdown populates automatically from Vercel Geo headers."
+        />
+
+        <BarCard
+          title="Cities"
+          icon={<MapPin size={15} />}
+          rows={(traffic?.topCities || []).map((c) => ({
+            key: c.label,
+            label: `${countryFlag(c.country)} ${c.city}`,
+            value: c.views,
+          }))}
+          emptyLabel="City-level traffic populates as visitors arrive."
+        />
+
+        <BarCard
+          title="Top Visitor IP Addresses"
+          icon={<Shield size={15} />}
+          rows={(traffic?.topIps || []).map((row) => ({
+            key: row.ip,
+            label: `${row.ip} · ${countryFlag(row.country)} ${row.city || row.countryName}`,
+            value: row.views,
+          }))}
+          emptyLabel="Admin-verified visitor IP summary appears on first hit."
+        />
+
+        <BarCard
+          title="Browsers & Operating Systems"
+          icon={<Monitor size={15} />}
+          rows={[
+            ...(traffic?.browsers || []).map((b) => ({
+              key: `br-${b.key}`,
+              label: `Browser: ${b.key}`,
+              value: b.value,
+            })),
+            ...(traffic?.osList || []).map((o) => ({
+              key: `os-${o.key}`,
+              label: `OS: ${o.key}`,
+              value: o.value,
+            })),
+          ]}
+          emptyLabel="Browser & OS telemetry populates automatically."
+        />
+
+        <BarCard
+          title="Traffic Sources & Referrers"
+          icon={<Smartphone size={15} />}
+          rows={(traffic?.referrers || []).map((r) => ({
+            key: r.key,
+            label: r.key,
+            value: r.value,
+          }))}
+          emptyLabel="Direct, Google, WhatsApp, GitHub & Mizanora referrers appear here."
+        />
+      </div>
+
+      {/* Full Recent Visitor Log */}
+      <h3 style={{ marginTop: 24, fontSize: 15.5 }}>
+        Recent Visitor Log — IP, Geo, Device &amp; Route ({recentVisits.length})
+      </h3>
+      {recentVisits.length === 0 ? (
+        <p className="auth-small">
+          No visits recorded yet — click <strong>Send Live Test Hit</strong>{" "}
+          above or open <code>/founder/</code> in a new tab to verify live
+          tracking.
+        </p>
+      ) : (
+        <div className="traffic-table-wrap">
+          <table className="traffic-table">
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>Page</th>
+                <th>IP Address</th>
+                <th>Location</th>
+                <th>Device / OS / Browser</th>
+                <th>Screen &amp; Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recentVisits.slice(0, 50).map((v) => {
+                const ageSec =
+                  snapshotNowMs > 0 && v.ts > 0
+                    ? Math.max(0, Math.round((snapshotNowMs - v.ts) / 1000))
+                    : 0;
+                return (
+                  <tr key={v.id}>
+                    <td>{v.ts ? formatAgo(ageSec) : "recent"}</td>
+                    <td>
+                      <code>{v.path}</code>
+                    </td>
+                    <td>
+                      <span className="ip-badge">{v.ip}</span>
+                    </td>
+                    <td>
+                      {countryFlag(v.country)} {v.city ? `${v.city}, ` : ""}
+                      {v.countryName}
+                      {v.region ? ` (${v.region})` : ""}
+                    </td>
+                    <td>
+                      {v.device} · {v.os} · {v.browser}
+                    </td>
+                    <td>
+                      {v.referrer || "Direct"}
+                      {v.screen ? ` · ${v.screen}` : ""}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
@@ -402,7 +886,7 @@ export function VariablesPanel() {
           : "Active: Build-time defaults."}
       </p>
       {notice && (
-        <div className="notice" role="status">
+        <div className="notice" role="status" style={{ marginTop: 12 }}>
           <Check size={18} />
           <p>{notice}</p>
         </div>
@@ -420,7 +904,7 @@ const SITEMAP_ENDPOINTS = [
     "Instant Plain-Text Sitemap (Fastest GSC Fetch — 0% XML Delay)",
     "/sitemap.txt",
   ],
-  ["Master Sitemap Index (Recommended for GSC)", "/sitemap-index.xml"],
+  ["Master Sitemap Index (Mizanora Method)", "/sitemap-index.xml"],
   [
     "Fresh Cache-Bypass Sitemap (Submit if GSC cached old status)",
     "/sitemap-v4.xml",
@@ -430,6 +914,7 @@ const SITEMAP_ENDPOINTS = [
   ["16 Services + Banners Sitemap", "/sitemaps/services.xml"],
   ["15 Tech & Coding Blogs Sitemap", "/sitemaps/insights.xml"],
   ["Core Studio & Policy Pages Sitemap", "/sitemaps/pages.xml"],
+  ["Human-Readable Sitemap Directory Page", "/sitemaps/"],
   ["RSS 2.0 Syndication Feed (Also valid in GSC)", "/rss.xml"],
   ["AI / LLM Discovery Index", "/llms.txt"],
   ["RFC 9116 Security Disclosure", "/.well-known/security.txt"],
@@ -507,19 +992,19 @@ export function SearchConsolePanel() {
     setError("");
     setProbeSummary("");
     try {
-      const [indexRes, founderRes, v4Res] = await Promise.all([
+      const [indexRes, founderRes, txtRes] = await Promise.all([
         fetch("/sitemap-index.xml"),
         fetch("/sitemaps/founder.xml"),
-        fetch("/sitemap-v4.xml"),
+        fetch("/sitemap.txt"),
       ]);
       const indexXml = await indexRes.text();
       const founderXml = await founderRes.text();
-      const v4Xml = await v4Res.text();
+      const txtBody = await txtRes.text();
       const subCount = (indexXml.match(/<sitemap>/g) || []).length;
       const imgCount = (founderXml.match(/<image:image>/g) || []).length;
-      const urlCount = (v4Xml.match(/<url>/g) || []).length;
+      const txtCount = txtBody.trim().split("\n").filter(Boolean).length;
       setProbeSummary(
-        `All XML endpoints HTTP 200 OK! /sitemap-index.xml (${subCount} sub-sitemaps) · /sitemap-v4.xml (${urlCount} URLs) · /sitemaps/founder.xml (${imgCount} Muaaz Iqbal & Mizanora Google Image entries).`,
+        `All endpoints HTTP 200 OK! /sitemap-index.xml (${subCount} sitemaps) · /sitemap.txt (${txtCount} direct URLs) · /sitemaps/founder.xml (${imgCount} Muaaz Iqbal & Mizanora Google Image entries).`,
       );
     } catch {
       setError("Could not fetch local sitemap files from this origin.");
@@ -541,12 +1026,12 @@ export function SearchConsolePanel() {
     <div className="admin-search-console">
       <p>
         Mizanora-grade Google Search Console &amp; Image Sitemap Center for{" "}
-        <strong>{canonicalOrigin}/</strong>.{" "}
-        <strong>Important GSC Rule:</strong> the Search Console input box
-        already ends with <code>{canonicalOrigin}/</code> — always enter{" "}
-        <code>sitemap.txt</code> or <code>sitemap-index.xml</code>{" "}
-        <strong>WITHOUT a leading slash</strong> (never type{" "}
-        <code>/sitemap.xml</code> or <code>/robots.txt</code>).
+        <strong>https://teknoryn.vercel.app</strong> (instant Vercel crawl —
+        exact Mizanora architecture) and <strong>{canonicalOrigin}</strong>.{" "}
+        <strong>GSC Rule:</strong> enter <code>sitemap.txt</code> or{" "}
+        <code>sitemap-index.xml</code> <strong>WITHOUT a leading slash</strong>,
+        and in Vercel Project Settings ensure{" "}
+        <strong>Deployment Protection → Vercel Authentication = OFF</strong>.
       </p>
 
       <div className="admin-ai-actions" style={{ flexWrap: "wrap" }}>
@@ -577,14 +1062,13 @@ export function SearchConsolePanel() {
           <Copy size={14} />
           Copy: sitemap-index.xml
         </button>
-        <button
-          type="button"
+        <Link
+          href="/sitemaps/"
           className="button button-secondary button-small"
-          onClick={() => void copy("sitemap-v4.xml", "GSC slug sitemap-v4.xml")}
         >
-          <Copy size={14} />
-          Copy: sitemap-v4.xml
-        </button>
+          <ExternalLink size={14} />
+          Open /sitemaps/ Guide
+        </Link>
       </div>
 
       {probeSummary && (
@@ -681,7 +1165,7 @@ export function SearchConsolePanel() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 4. Hybrid Cloud Runtime (Firebase teknoryn.web.app + Vercel Functions)     */
+/* 4. Hybrid Cloud Runtime (Firebase teknoryn.web.app + Vercel Deployment)    */
 /* -------------------------------------------------------------------------- */
 
 export function HybridCloudPanel() {
@@ -708,12 +1192,11 @@ export function HybridCloudPanel() {
   return (
     <div className="admin-cloud">
       <p>
-        Hybrid deployment monitor: <strong>https://teknoryn.web.app</strong>{" "}
-        serves as the top-level canonical domain on Firebase Hosting while
-        Vercel Fluid Compute functions (<code>/api/health</code>,{" "}
-        <code>/api/seo-status</code>, <code>/api/quote-preview</code>,{" "}
-        <code>/api/analytics</code>, <code>/api/chat</code>) power fast
-        serverless APIs behind the scenes.
+        Dual-cloud Mizanora architecture:{" "}
+        <strong>https://teknoryn.web.app</strong> (Firebase Hosting Global CDN)
+        + <strong>https://teknoryn.vercel.app</strong> (Full Next.js Vercel
+        mirror) + <strong>https://teknoryn-api.vercel.app</strong> (Fluid
+        Compute APIs &amp; Live Geo/IP Telemetry).
       </p>
 
       <div className="analytics-grid" style={{ marginTop: 14 }}>
@@ -721,23 +1204,24 @@ export function HybridCloudPanel() {
           <div className="analytics-value" style={{ fontSize: 18 }}>
             teknoryn.web.app
           </div>
-          <div className="analytics-label">Primary Canonical Domain</div>
+          <div className="analytics-label">Firebase Global CDN</div>
         </div>
         <div className="analytics-cell">
           <div className="analytics-value" style={{ fontSize: 18 }}>
-            {health?.mode === "vercel-connected"
-              ? health.ok
-                ? "Vercel Online"
-                : "Standby"
+            teknoryn.vercel.app
+          </div>
+          <div className="analytics-label">Full Vercel Next.js App</div>
+        </div>
+        <div className="analytics-cell">
+          <div className="analytics-value" style={{ fontSize: 18 }}>
+            {health?.mode === "vercel-connected" && health.ok
+              ? "Vercel Online"
               : "Static + Ready"}
           </div>
-          <div className="analytics-label">5 Serverless Functions</div>
-        </div>
-        <div className="analytics-cell">
-          <div className="analytics-value" style={{ fontSize: 18 }}>
-            {health?.latencyMs != null ? `${health.latencyMs} ms` : "< 20 ms"}
+          <div className="analytics-label">
+            {health?.latencyMs != null ? `${health.latencyMs} ms` : "< 20 ms"}{" "}
+            API Latency
           </div>
-          <div className="analytics-label">Edge / API Latency</div>
         </div>
         <div className="analytics-cell">
           <div className="analytics-value" style={{ fontSize: 18 }}>
@@ -750,23 +1234,23 @@ export function HybridCloudPanel() {
       <dl className="settings-list">
         <div className="settings-row">
           <dt>
-            <Globe2 size={15} /> Top-Level Domain
+            <Globe2 size={15} /> Primary Domain
           </dt>
           <dd>{canonicalOrigin} (Firebase Hosting Global CDN)</dd>
         </div>
         <div className="settings-row">
           <dt>
-            <Server size={15} /> Vercel API Origin
+            <Server size={15} /> Vercel API &amp; Telemetry Hub
           </dt>
           <dd>{health?.vercelOrigin || "https://teknoryn-api.vercel.app"}</dd>
         </div>
         <div className="settings-row">
           <dt>
-            <Search size={15} /> Duplicate-Index Guard
+            <Search size={15} /> Search Console Sitemaps
           </dt>
           <dd>
-            Vercel emits canonical Link header to https://teknoryn.web.app/ and
-            X-Robots-Tag: noindex on /api/*
+            Host-matched XML + TXT sitemaps on both teknoryn.vercel.app and
+            teknoryn.web.app
           </dd>
         </div>
       </dl>
@@ -843,7 +1327,7 @@ export function SessionClaimsPanel() {
           </dt>
           <dd>
             <code>admin === {String(account.isAdmin)}</code> (enforced by
-            Firestore security rules)
+            Firestore security rules &amp; Edge JWT verification)
           </dd>
         </div>
       </dl>

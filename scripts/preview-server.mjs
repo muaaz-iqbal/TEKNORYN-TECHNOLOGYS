@@ -114,7 +114,7 @@ const server = createServer(async (req, res) => {
       }
       const query = Object.fromEntries(parsed.searchParams.entries());
       const wrappedReq = Object.assign(req, { body, query });
-      apiHandler(wrappedReq, wrapResponse(res));
+      await apiHandler(wrappedReq, wrapResponse(res));
       return;
     }
 

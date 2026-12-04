@@ -119,6 +119,7 @@ const corePages = [
   { path: "/assistant/", priority: "0.82", changefreq: "monthly" },
   { path: "/contact/", priority: "0.86", changefreq: "monthly" },
   { path: "/faq/", priority: "0.78", changefreq: "monthly" },
+  { path: "/sitemaps/", priority: "0.80", changefreq: "weekly" },
   { path: "/policies/", priority: "0.65", changefreq: "monthly" },
   { path: "/work/orbit-workspace/", priority: "0.76", changefreq: "monthly" },
   { path: "/work/flow-ai/", priority: "0.76", changefreq: "monthly" },
